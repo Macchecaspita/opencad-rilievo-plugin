@@ -22,6 +22,13 @@ del rilascio.
   provvisorio `RILIEVO_PROVV_DIAGONALI`. Invio torna alla finestra delle misure
   con i valori compilati; Invio o Esc cancellano i testi e le linee provvisorie.
 
+### Modificato
+- **Spessore muri esterni**: i testi con lo spessore ora stanno fuori dal
+  perimetro, a metà di ogni lato, mentre le linee restano verso l'interno.
+  Le linee della faccia interna dei muri si chiudono negli spigoli come con un
+  raccordo di raggio zero: ognuna arriva fino alla linea del muro accanto, o al
+  lato del perimetro quando quel lato non ha spessore.
+
 ## [0.14.2] - 2026-11-30
 
 > **Progetto hobbistico, realizzato per divertimento e non adatto a un uso

@@ -1202,6 +1202,7 @@ impl InteractiveCommand for ThicknessTool {
     fn on_cursor_move(&mut self, _pt: [f64; 3]) -> Vec<PreviewWire> {
         let n = self.pts.len();
         let mut w = Vec::new();
+        let lines = commands::wall_lines(&self.pts, &self.thick);
         for k in 0..n {
             let (a, b) = (self.pts[k], self.pts[(k + 1) % n]);
             let seg = vec![[a[0], a[1], self.z], [b[0], b[1], self.z]];
@@ -1209,7 +1210,7 @@ impl InteractiveCommand for ThicknessTool {
                 Some(t) => {
                     let col = if t < 0.0 { CYAN } else { GREEN };
                     w.push(PreviewWire::with_color(seg, col));
-                    let (c, d) = self.inner_line(k, t);
+                    let (c, d) = lines[k].unwrap_or_else(|| self.inner_line(k, t));
                     w.push(PreviewWire::with_color(vec![[c[0], c[1], self.z], [d[0], d[1], self.z]], col));
                 }
                 None => w.push(PreviewWire::with_color(seg, ORANGE)),
