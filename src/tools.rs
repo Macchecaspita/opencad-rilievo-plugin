@@ -1481,12 +1481,15 @@ pub struct MeasureDialog {
     /// "Add a door or window" was pressed: after the values are read, go to
     /// the drawing to click the wall.
     add_door: bool,
+    /// "Measures with the mouse" was pressed: after the values are read, go
+    /// to the drawing to click the sides and diagonals.
+    mouse: bool,
 }
 
 impl MeasureDialog {
     /// `saved`: what the user typed last time for these rooms.
     pub fn new(handles: Vec<Handle>, survey: &Survey, saved: &Saved, msg: Option<String>) -> Self {
-        MeasureDialog { handles, survey: survey.clone(), msg, saved: saved.clone(), page: Page::All, draft: HashMap::new(), add_door: false }
+        MeasureDialog { handles, survey: survey.clone(), msg, saved: saved.clone(), page: Page::All, draft: HashMap::new(), add_door: false, mouse: false }
     }
 
     /// Open on the door page for a wall clicked on the drawing.
@@ -1811,6 +1814,22 @@ impl MeasureDialog {
                 Err(e) => format!("⚠ {e}"),
             }));
         }
+        def = def.with_control(DialogControl::Button {
+            id: "mouse".into(),
+            label: tr!(
+                "🖱 Inserisci le misure col mouse (clic su lati e diagonali nel disegno)",
+                "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)",
+                "🖱 Introducir las medidas con el ratón (clic en lados y diagonales en el dibujo)",
+                "🖱 Saisir les mesures à la souris (clic sur côtés et diagonales dans le dessin)",
+                "🖱 Ölçüleri fareyle girin (çizimde kenarlara ve köşegenlere tıklayın)",
+                "🖱 Introduzir as medidas com o rato (clique em lados e diagonais no desenho)",
+                "🖱 Wprowadź pomiary myszą (kliknij boki i przekątne na rysunku)",
+            )
+            .into(),
+            action: None,
+            align_h: None,
+            width: None,
+        });
         // The rooms, one under the other.
         for r in 0..n_rooms {
             let n = self.survey.rooms[r].len();
@@ -2733,6 +2752,11 @@ impl InteractiveCommand for MeasureDialog {
             self.add_door = true;
             return DialogActionResponse::Submit;
         }
+        if self.page == Page::All && event.control_id == "mouse" {
+            // Read what is typed, then go and click the segments.
+            self.mouse = true;
+            return DialogActionResponse::Submit;
+        }
         DialogActionResponse::None
     }
     fn modal_dialog(&self) -> Option<DialogDef> {
@@ -2761,6 +2785,9 @@ impl InteractiveCommand for MeasureDialog {
                 self.page = Page::Done;
                 if std::mem::take(&mut self.add_door) {
                     return deferred("RV_PORTAPICK", self.key());
+                }
+                if std::mem::take(&mut self.mouse) {
+                    return deferred("RV_MISUREMOUSE", self.key());
                 }
                 commands::set_pending(self.handles.clone(), self.saved.clone());
                 CommandStep::Dispatch("RV_VANOAPPLY".into())

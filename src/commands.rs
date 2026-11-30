@@ -95,7 +95,7 @@ fn fetch_room(host: &dyn HostApi, h: Handle) -> Option<Room> {
     }
 }
 
-fn fetch_rooms(host: &dyn HostApi, hs: &[Handle]) -> Option<Vec<Room>> {
+pub(crate) fn fetch_rooms(host: &dyn HostApi, hs: &[Handle]) -> Option<Vec<Room>> {
     hs.iter().map(|&h| fetch_room(host, h)).collect()
 }
 
@@ -953,6 +953,15 @@ pub fn handle(host: &mut dyn HostApi, cmd: &str) -> bool {
         "RV_FOROLATO" => crate::holes::side_picked(host),
         "RV_FOROAPPLY" => crate::holes::apply(host),
         "RV_TRAMEZZE" => crate::partitions::start(host),
+        "RV_MISUREMOUSE" => {
+            let hs = arg.as_deref().map(parse_handles).unwrap_or_default();
+            if !hs.is_empty() {
+                crate::mouse::start(host, &hs);
+            }
+        }
+        "RV_MISURELATO" => crate::mouse::picked(host),
+        "RV_MISUREAPPLY" => crate::mouse::apply(host),
+        "RV_MISUREFINE" => crate::mouse::finish(host),
         "RV_TRAMEZZELATO" => crate::partitions::side_picked(host),
         "RV_TRAMEZZEAPPLY" => crate::partitions::apply(host),
         "RV_LIBRETTO" => match last_book() {
@@ -1184,7 +1193,7 @@ fn open_dialog(host: &mut dyn HostApi, hs: &[Handle], msg: Option<String>) {
 
 /// What the user typed for these rooms, or a fresh start: every side, the
 /// diagonals each room needs, sizes from the drawing.
-fn saved_or_new(host: &dyn HostApi, hs: &[Handle], rooms: &[Room], survey: &Survey) -> Saved {
+pub(crate) fn saved_or_new(host: &dyn HostApi, hs: &[Handle], rooms: &[Room], survey: &Survey) -> Saved {
     let n_sides: usize = rooms.iter().map(|r| r.pts.len()).sum();
     match saved_for(hs) {
         Some(mut s) if s.sides.len() == n_sides => {
@@ -1231,6 +1240,11 @@ fn saved_or_new(host: &dyn HostApi, hs: &[Handle], rooms: &[Room], survey: &Surv
             }
         }
     }
+}
+
+/// Open the measures dialog again on the rooms `hs`, with what was typed.
+pub(crate) fn reopen_dialog(host: &mut dyn HostApi, hs: &[Handle]) {
+    open_dialog_at(host, hs, None, tools::Start::Hub, false);
 }
 
 /// Open the measures dialog on its hub or on a door's page; `labels`

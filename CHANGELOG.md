@@ -12,6 +12,16 @@ del rilascio.
 
 ## [Non rilasciato]
 
+### Aggiunto
+- **[TEST, versione di prova] Misure col mouse** (pulsante 🖱 nella finestra delle misure): i lati dei vani
+  e le diagonali proposte compaiono in marrone; un clic su un segmento apre una
+  finestrella per la sua misura. Il segmento misurato diventa verde e la misura
+  viene scritta a metà segmento, alta il 20% del segmento misurato più corto
+  (minimo 8 cm), sul layer provvisorio `RILIEVO_PROVV_MISURE`. Un clic vicino a
+  uno spigolo traccia una diagonale in più fino a un altro spigolo, sul layer
+  provvisorio `RILIEVO_PROVV_DIAGONALI`. Invio torna alla finestra delle misure
+  con i valori compilati; Invio o Esc cancellano i testi e le linee provvisorie.
+
 ## [0.14.2] - 2026-11-30
 
 > **Progetto hobbistico, realizzato per divertimento e non adatto a un uso
