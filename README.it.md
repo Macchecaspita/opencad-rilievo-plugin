@@ -137,8 +137,8 @@ e pubblica la release.
 
 ## Compatibilità
 
-Compilato contro `ocs_plugin_api` del tag **v2026.46** (Plugin API 23), come
-Raster Tools 0.8.0. Per una versione successiva del CAD, aggiorna `rev` in
+Compilato contro `ocs_plugin_api` del tag **v2026.48** (Plugin API 33).
+Per una versione successiva del CAD, aggiorna `rev` in
 `Cargo.toml` con il commit del nuovo tag e `api_version` in `plugin.toml`.
 
 ## Struttura
