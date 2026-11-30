@@ -80,7 +80,7 @@ pub fn rooms(host: &dyn HostApi) -> Vec<Room> {
         .entities()
         .filter(|e| {
             let l = &e.common().layer;
-            !l.eq_ignore_ascii_case(LAYER_ROOM) && !l.eq_ignore_ascii_case(LAYER_NOTES)
+            !l.eq_ignore_ascii_case(LAYER_ROOM) && !l.eq_ignore_ascii_case(LAYER_NOTES) && !l.eq_ignore_ascii_case(crate::partitions::LAYER_PART)
         })
         .filter_map(room_of)
         .collect()
@@ -95,7 +95,7 @@ fn fetch_room(host: &dyn HostApi, h: Handle) -> Option<Room> {
     }
 }
 
-fn fetch_rooms(host: &dyn HostApi, hs: &[Handle]) -> Option<Vec<Room>> {
+pub(crate) fn fetch_rooms(host: &dyn HostApi, hs: &[Handle]) -> Option<Vec<Room>> {
     hs.iter().map(|&h| fetch_room(host, h)).collect()
 }
 
@@ -308,11 +308,67 @@ pub fn offset_side(pts: &[P2], k: usize, t: f64) -> (P2, P2) {
     ([a[0] + nrm[0] * t, a[1] + nrm[1] * t], [b[0] + nrm[0] * t, b[1] + nrm[1] * t])
 }
 
-/// Where the thickness of side `k` is written: its middle, halfway across the
-/// wall (a negative `t`, towards the outside, puts it outside).
-fn thickness_spot(pts: &[P2], k: usize, t: f64) -> P2 {
+/// Where earlier versions wrote the thickness of side `k`: its middle,
+/// halfway across the wall. Still read back from older drawings.
+fn old_thickness_spot(pts: &[P2], k: usize, t: f64) -> P2 {
     let (c, d) = offset_side(pts, k, t / 2.0);
     [(c[0] + d[0]) / 2.0, (c[1] + d[1]) / 2.0]
+}
+
+/// Height of the thickness written along side `k`: 60 % of the wall,
+/// within the sizes of the drawing.
+fn thickness_text_height(pts: &[P2], t: f64) -> f64 {
+    let n = pts.len();
+    let longest = (0..n).map(|k| solve::dist(pts[k], pts[(k + 1) % n])).fold(0.0f64, f64::max);
+    let h_max = sizes_for(&[pts.to_vec()]).0;
+    (0.6 * t.abs()).min(h_max).max(longest / 400.0)
+}
+
+/// Where the thickness of side `k` is written: its middle, outside the
+/// perimeter, just beyond the wall (the perimeter itself for a wall
+/// inside, the wall's outer line for a wall towards the outside).
+fn thickness_spot(pts: &[P2], k: usize, t: f64) -> P2 {
+    let h = thickness_text_height(pts, t);
+    let (c, d) = offset_side(pts, k, t.min(0.0) - 0.8 * h);
+    [(c[0] + d[0]) / 2.0, (c[1] + d[1]) / 2.0]
+}
+
+/// Crossing of the lines through a–b and c–d; `None` when (nearly) parallel.
+fn line_cross(a: P2, b: P2, c: P2, d: P2) -> Option<P2> {
+    let r = [b[0] - a[0], b[1] - a[1]];
+    let q = [d[0] - c[0], d[1] - c[1]];
+    let den = r[0] * q[1] - r[1] * q[0];
+    let lr = r[0].hypot(r[1]);
+    let lq = q[0].hypot(q[1]);
+    if den.abs() <= 1e-9 * lr * lq || lr == 0.0 || lq == 0.0 {
+        return None;
+    }
+    let u = ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / den;
+    Some([a[0] + u * r[0], a[1] + u * r[1]])
+}
+
+/// The wall lines of the sides with a thickness, each the offset of its side
+/// and joined to its neighbours as by a fillet of radius zero: it runs to
+/// where it meets the next wall line, or the next side itself when that
+/// side has no thickness. Sides in line with the next keep their own end.
+pub fn wall_lines(pts: &[P2], thick: &[Option<f64>]) -> Vec<Option<(P2, P2)>> {
+    let n = pts.len();
+    let off = |k: usize| offset_side(pts, k, thick.get(k).copied().flatten().unwrap_or(0.0));
+    (0..n)
+        .map(|k| {
+            thick.get(k).copied().flatten()?;
+            let (mut a, mut b) = off(k);
+            let (pa, pb) = off((k + n - 1) % n);
+            if let Some(x) = line_cross(pa, pb, a, b) {
+                a = x;
+            }
+            let (na, nb) = off((k + 1) % n);
+            if let Some(x) = line_cross(a, b, na, nb) {
+                b = x;
+            }
+            Some((a, b))
+        })
+        .collect()
 }
 
 /// The direction of a→b, turned so that text along it reads left to right.
@@ -338,17 +394,18 @@ fn write_thickness_labels(host: &mut dyn HostApi, pts: &[P2], z: f64, thick: &[O
         host.remove_entity(h);
     }
     let n = pts.len();
-    let longest = (0..n).map(|k| solve::dist(pts[k], pts[(k + 1) % n])).fold(0.0f64, f64::max);
-    let h_max = sizes_for(&[pts.to_vec()]).0;
+    let lines = wall_lines(pts, thick);
     for (k, t) in thick.iter().enumerate() {
         if let Some(t) = t {
-            // The offset of the side itself, as a real line of the drawing.
-            let (c, d) = offset_side(pts, k, *t);
-            host.add_entity(pline(&[c, d], z, false, LAYER_PERIM));
-            // The thickness, inside the wall and along it: never taller than
-            // 60 % of the wall, so it covers neither the rooms nor their
-            // letters. A minus sign marks a wall towards the outside.
-            let h = (0.6 * t.abs()).min(h_max).max(longest / 400.0);
+            // The offset of the side itself, as a real line of the drawing,
+            // closed at the corners with the next walls (fillet radius 0).
+            if let Some(Some((c, d))) = lines.get(k) {
+                host.add_entity(pline(&[*c, *d], z, false, LAYER_PERIM));
+            }
+            // The thickness, along the side and outside the perimeter, so it
+            // covers neither the rooms nor their letters. A minus sign marks
+            // a wall towards the outside.
+            let h = thickness_text_height(pts, *t);
             let text = format!("{}{}", if *t < 0.0 { "-" } else { "" }, fmt_num(t.abs(), 2));
             let mut e = mtext(&text, thickness_spot(pts, k, *t), z, h, AttachmentPoint::MiddleCenter, LAYER_PERIM);
             if let EntityType::MText(m) = &mut e {
@@ -373,7 +430,7 @@ fn read_thickness_labels(host: &dyn HostApi, pts: &[P2]) -> Vec<Option<f64>> {
         let Some(t) = parse_num(m.value.trim()).filter(|v| *v != 0.0) else { continue };
         let p = [m.insertion_point.x, m.insertion_point.y];
         let best = (0..n)
-            .map(|k| (k, solve::dist(p, thickness_spot(pts, k, t))))
+            .map(|k| (k, solve::dist(p, thickness_spot(pts, k, t)).min(solve::dist(p, old_thickness_spot(pts, k, t)))))
             .min_by(|a, b| a.1.total_cmp(&b.1));
         if let Some((k, d)) = best {
             if d <= solve::dist(pts[k], pts[(k + 1) % n]) / 2.0 {
@@ -668,6 +725,11 @@ pub fn handle(host: &mut dyn HostApi, cmd: &str) -> bool {
                     let mut thick = list;
                     thick.resize(room.pts.len(), None);
                     write_thickness_labels(host, &room.pts, room.z, &thick);
+                    let perim_h = parse_handle(&o);
+                    let (snapped, moved_rooms) = match perim_h {
+                        Some(ph) => crate::partitions::snap_to_perimeter(host, ph, &room.pts, &thick),
+                        None => (0, 0),
+                    };
                     let n = thick.len();
                     let done = thick.iter().filter(|t| t.is_some()).count();
                     let missing: Vec<String> = (0..n).filter(|&k| thick[k].is_none()).map(|k| format!("E{}–E{}", k + 1, (k + 1) % n + 1)).collect();
@@ -682,6 +744,37 @@ pub fn handle(host: &mut dyn HostApi, cmd: &str) -> bool {
                         format!("Nadano grubość {done} z {n} boków obrysu (zapisane na rysunku, warstwa {LAYER_PERIM}). Teraz wybierz pomieszczenia przyciskiem «Pomieszczenia: numery, litery i pomiary»."),
                     );
                     let mut lines = vec![line];
+                    lines.push(if snapped > 0 {
+                        tr!(
+                            format!("Vani adattati al perimetro interno (la faccia interna dei muri): {snapped} lati in {moved_rooms} vani. Ctrl+Z per annullare."),
+                            format!("Rooms fitted to the inner perimeter (the inner face of the walls): {snapped} sides in {moved_rooms} rooms. Ctrl+Z to undo."),
+                            format!("Estancias ajustadas al perímetro interior (la cara interior de los muros): {snapped} lados en {moved_rooms} estancias. Ctrl+Z para deshacer."),
+                            format!("Pièces ajustées au périmètre intérieur (la face intérieure des murs) : {snapped} côtés dans {moved_rooms} pièces. Ctrl+Z pour annuler."),
+                            format!("Odalar iç çevreye (duvarların iç yüzüne) uyduruldu: {moved_rooms} odada {snapped} kenar. Geri almak için Ctrl+Z."),
+                            format!("Compartimentos ajustados ao perímetro interior (a face interior das paredes): {snapped} lados em {moved_rooms} compartimentos. Ctrl+Z para anular."),
+                            format!("Pomieszczenia dopasowane do obrysu wewnętrznego (wewnętrznej strony ścian): {snapped} boków w {moved_rooms} pomieszczeniach. Ctrl+Z, aby cofnąć."),
+                        )
+                    } else {
+                        tr!(
+                            "Nessun lato di vano abbastanza vicino e parallelo al perimetro interno da adattare.",
+                            "No room side near and parallel enough to the inner perimeter to fit.",
+                            "Ningún lado de estancia lo bastante cercano y paralelo al perímetro interior para ajustarlo.",
+                            "Aucun côté de pièce assez proche et parallèle au périmètre intérieur pour être ajusté.",
+                            "İç çevreye uyduracak kadar yakın ve paralel oda kenarı yok.",
+                            "Nenhum lado de compartimento suficientemente próximo e paralelo ao perímetro interior para ajustar.",
+                            "Żaden bok pomieszczenia nie jest dość blisko i równolegle do obrysu wewnętrznego, by go dopasować.",
+                        )
+                        .to_string()
+                    });
+                    lines.push(tr!(
+                        "Ora le tramezze: premi «Avanti» e clicca, una alla volta, il lato del vano da spostare; ti chiederò lo spessore. «Chiudi» per farlo più tardi con il pulsante «Spessori tramezze».",
+                        "Now the partitions: press «Next» and click, one at a time, the side of the room to move; you will be asked the thickness. «Close» to do it later with the «Partition thicknesses» button.",
+                        "Ahora los tabiques: pulse «Siguiente» y haga clic, uno a uno, en el lado de la estancia que se moverá; se le pedirá el espesor. «Cerrar» para hacerlo más tarde con el botón «Espesores de tabiques».",
+                        "Maintenant les cloisons : appuyez sur « Suivant » et cliquez, une à la fois, sur le côté de la pièce à déplacer ; l'épaisseur vous sera demandée. « Fermer » pour le faire plus tard avec le bouton « Épaisseurs des cloisons ».",
+                        "Şimdi bölme duvarlar: «İleri»ye basın ve taşınacak odanın kenarına teker teker tıklayın; kalınlık sorulacak. Daha sonra «Bölme duvar kalınlıkları» düğmesiyle yapmak için «Kapat».",
+                        "Agora os tabiques: prima «Seguinte» e clique, um de cada vez, no lado do compartimento a mover; ser-lhe-á pedida a espessura. «Fechar» para o fazer mais tarde com o botão «Espessuras dos tabiques».",
+                        "Teraz ścianki działowe: naciśnij «Dalej» i klikaj po kolei bok pomieszczenia do przesunięcia; zostaniesz zapytany o grubość. «Zamknij», aby zrobić to później przyciskiem «Grubości ścianek działowych».",
+                    ).to_string());
                     if !missing.is_empty() {
                         let m = missing.join(", ");
                         lines.push(tr!(
@@ -694,7 +787,7 @@ pub fn handle(host: &mut dyn HostApi, cmd: &str) -> bool {
                             format!("⚠ Boki wciąż bez grubości (pomarańczowe): {m}. W razie potrzeby naciśnij ponownie «Grubości ścian zewnętrznych» i kliknij je."),
                         ));
                     }
-                    host.start_interactive(Box::new(tools::ReportDialog::titled(thickness_title(), lines)));
+                    host.start_interactive(Box::new(tools::ReportDialog::titled(thickness_title(), lines).then("RV_TRAMEZZE", tr!("Avanti: tramezze ▸", "Next: partitions ▸", "Siguiente: tabiques ▸", "Suivant : cloisons ▸", "İleri: bölme duvarlar ▸", "Seguinte: tabiques ▸", "Dalej: ścianki działowe ▸").to_string())));
                 }
             }
         }
@@ -916,6 +1009,18 @@ pub fn handle(host: &mut dyn HostApi, cmd: &str) -> bool {
         "RV_FORO" => crate::holes::start(host),
         "RV_FOROLATO" => crate::holes::side_picked(host),
         "RV_FOROAPPLY" => crate::holes::apply(host),
+        "RV_TRAMEZZE" => crate::partitions::start(host),
+        "RV_MISUREMOUSE" => {
+            let hs = arg.as_deref().map(parse_handles).unwrap_or_default();
+            if !hs.is_empty() {
+                crate::mouse::start(host, &hs);
+            }
+        }
+        "RV_MISURELATO" => crate::mouse::picked(host),
+        "RV_MISUREAPPLY" => crate::mouse::apply(host),
+        "RV_MISUREFINE" => crate::mouse::finish(host),
+        "RV_TRAMEZZELATO" => crate::partitions::side_picked(host),
+        "RV_TRAMEZZEAPPLY" => crate::partitions::apply(host),
         "RV_LIBRETTO" => match last_book() {
             Some((_, default)) => host.start_interactive(Box::new(tools::BookDialog::new(default))),
             None => host.push_error(tr!(
@@ -1145,10 +1250,24 @@ fn open_dialog(host: &mut dyn HostApi, hs: &[Handle], msg: Option<String>) {
 
 /// What the user typed for these rooms, or a fresh start: every side, the
 /// diagonals each room needs, sizes from the drawing.
-fn saved_or_new(host: &dyn HostApi, hs: &[Handle], rooms: &[Room], survey: &Survey) -> Saved {
+pub(crate) fn saved_or_new(host: &dyn HostApi, hs: &[Handle], rooms: &[Room], survey: &Survey) -> Saved {
     let n_sides: usize = rooms.iter().map(|r| r.pts.len()).sum();
     match saved_for(hs) {
-        Some(s) if s.sides.len() == n_sides => s,
+        Some(mut s) if s.sides.len() == n_sides => {
+            // Partitions given since: their walls join the rows, with the
+            // thickness, unless the row is already there with one.
+            let longest = rooms.iter().flat_map(|r| (0..r.pts.len()).map(move |i| solve::dist(r.pts[i], r.pts[(i + 1) % r.pts.len()]))).fold(0.0f64, f64::max);
+            let found = survey.clone().with_partitions(crate::partitions::marks(host)).suggest_inner_walls(inner_reach(survey::guess_unit(longest)));
+            for f in found.into_iter().filter(|f| !f[2].is_empty()) {
+                let same = |r: &Vec<String>| r.len() >= 3 && ((r[0].eq_ignore_ascii_case(&f[0]) && r[1].eq_ignore_ascii_case(&f[1])) || (r[0].eq_ignore_ascii_case(&f[1]) && r[1].eq_ignore_ascii_case(&f[0])));
+                match s.inner_walls.iter_mut().find(|r| same(r)) {
+                    Some(r) if r[2].trim().is_empty() => r[2] = f[2].clone(),
+                    Some(_) => {}
+                    None => s.inner_walls.push(f),
+                }
+            }
+            s
+        }
         _ => {
             let all: Vec<P2> = rooms.iter().flat_map(|r| r.pts.iter().copied()).collect();
             let longest = sizes_for(&rooms.iter().map(|r| r.pts.clone()).collect::<Vec<_>>());
@@ -1174,10 +1293,15 @@ fn saved_or_new(host: &dyn HostApi, hs: &[Handle], rooms: &[Room], survey: &Surv
                 outer_t: String::new(),
                 outer_walls: vec![],
                 // Solid walls between rooms, from the hatches drawn in them.
-                inner_walls: survey.clone().with_hatches(hatches(host)).suggest_inner_walls(inner_reach(survey::guess_unit(longest))),
+                inner_walls: survey.clone().with_hatches(hatches(host)).with_partitions(crate::partitions::marks(host)).suggest_inner_walls(inner_reach(survey::guess_unit(longest))),
             }
         }
     }
+}
+
+/// Open the measures dialog again on the rooms `hs`, with what was typed.
+pub(crate) fn reopen_dialog(host: &mut dyn HostApi, hs: &[Handle]) {
+    open_dialog_at(host, hs, None, tools::Start::Hub, false);
 }
 
 /// Open the measures dialog on its hub or on a door's page; `labels`
@@ -1208,7 +1332,7 @@ fn open_dialog_at(host: &mut dyn HostApi, hs: &[Handle], msg: Option<String>, st
     }
     let mut saved = saved;
     let (survey, lost) = add_outer(host, survey, &mut saved);
-    let survey = survey.with_hatches(hatches(host));
+    let survey = survey.with_hatches(hatches(host)).with_partitions(crate::partitions::marks(host));
     let msg = msg.or(lost);
     remember(hs, saved.clone());
     host.start_interactive(Box::new(tools::MeasureDialog::new(hs.to_vec(), &survey, &saved, msg).starting(start)));
@@ -1573,6 +1697,17 @@ fn explain(e: &SolveError, survey: &Survey, measures: &[Measure]) -> String {
                     "przekątne nie usztywniają całego kształtu: część pomieszczenia nadal może się odkształcać".to_string(),
                 )
             };
+            if rooms.len() > 1 && proposed.is_empty() {
+                s += tr!(
+                    ". Oppure, con il perimetro fisso, dai lo spessore delle tramezze attorno a ogni vano con «Spessori tramezze»: ogni tramezza conta come muro tra i due vani",
+                    ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms",
+                    ". O bien, con el perímetro fijo, dé el espesor de los tabiques alrededor de cada estancia con «Espesores de tabiques»: cada tabique cuenta como muro entre las dos estancias",
+                    ". Ou bien, avec le périmètre fixe, donnez l'épaisseur des cloisons autour de chaque pièce avec « Épaisseurs des cloisons » : chaque cloison compte comme un mur entre les deux pièces",
+                    ". Ya da sabit çevreyle, «Bölme duvar kalınlıkları» ile her odanın çevresindeki bölme duvarların kalınlığını verin: her bölme duvar iki oda arasında bir duvar sayılır",
+                    ". Ou então, com o perímetro fixo, dê a espessura dos tabiques à volta de cada compartimento com «Espessuras dos tabiques»: cada tabique conta como parede entre os dois compartimentos",
+                    ". Albo, przy stałym obrysie, nadaj grubość ścianek działowych wokół każdego pomieszczenia przyciskiem «Grubości ścianek działowych»: każda ścianka liczy się jako ściana między dwoma pomieszczeniami",
+                );
+            }
             if !proposed.is_empty() {
                 s += &tr!(format!(". Misura anche: {}", proposed.join(", ")), format!(". Also measure: {}", proposed.join(", ")), format!(". Mida también: {}", proposed.join(", ")), format!(". Mesurez aussi : {}", proposed.join(", ")), format!(". Şunları da ölçün: {}", proposed.join(", ")), format!(". Meça também: {}", proposed.join(", ")), format!(". Zmierz także: {}", proposed.join(", ")));
             }
@@ -2665,6 +2800,29 @@ mod tests {
         assert!(csv.starts_with('\u{feff}'));
         assert!(csv.contains("A–C"));
         assert!(csv.lines().any(|l| l.starts_with("1") && l.contains("12")), "area row: {csv}");
+    }
+
+    #[test]
+    fn wall_lines_meet_at_the_corners() {
+        // 10 × 6 rectangle, walls 0.3 thick inside on three sides.
+        let pts = vec![[0.0, 0.0], [10.0, 0.0], [10.0, 6.0], [0.0, 6.0]];
+        let t = vec![Some(0.3), Some(0.3), Some(0.3), None];
+        let l = wall_lines(&pts, &t);
+        let close = |a: P2, b: P2| solve::dist(a, b) < 1e-9;
+        let (a0, b0) = l[0].unwrap();
+        let (a1, b1) = l[1].unwrap();
+        let (a2, b2) = l[2].unwrap();
+        assert!(l[3].is_none());
+        // Bottom and right walls share their corner, inside the room.
+        assert!(close(b0, a1) && close(b0, [9.7, 0.3]), "{b0:?} {a1:?}");
+        assert!(close(b1, a2) && close(b1, [9.7, 5.7]));
+        // Next to the side with no wall, the line runs to that side itself.
+        assert!(close(a0, [0.0, 0.3]) && close(b2, [0.0, 5.7]), "{a0:?} {b2:?}");
+        // The thickness is written outside the perimeter.
+        let p = thickness_spot(&pts, 0, 0.3);
+        assert!(p[1] < 0.0 && (p[0] - 5.0).abs() < 1e-9, "{p:?}");
+        let p = thickness_spot(&pts, 1, -0.3);
+        assert!(p[0] > 10.3, "{p:?}");
     }
 
     #[test]
