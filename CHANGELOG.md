@@ -12,8 +12,20 @@ del rilascio.
 
 ## [Non rilasciato]
 
+> **Progetto hobbistico, realizzato per divertimento e non adatto a un uso
+> professionale.** Fornito così com'è, senza garanzie: l'autore non si assume alcuna
+> responsabilità per il suo uso né per i risultati. Versione di prova.
+
 ### Aggiunto
-- **[TEST, versione di prova] Misure col mouse** (pulsante 🖱 nella finestra delle misure): i lati dei vani
+- **Spessori tramezze** (pulsante nuovo, `RV_TRAMEZZE`): si clicca il lato del
+  vano da spostare e si scrive lo spessore della tramezza; il lato diventa
+  parallelo a quello del vano accanto, che resta fermo. Le tramezze restano sul
+  disegno (layer `RILIEVO_TRAMEZZE`) e la finestra delle misure le usa come muri
+  tra i due vani, con lo spessore già scritto.
+- **Vani sul filo interno dei muri**: alla fine di «Spessori muri esterni» i
+  lati dei vani vicini e paralleli alla faccia interna dei muri vengono portati
+  su di essa.
+- **Misure col mouse** (pulsante 🖱 nella finestra delle misure): i lati dei vani
   e le diagonali proposte compaiono in marrone; un clic su un segmento apre una
   finestrella per la sua misura. Il segmento misurato diventa verde e la misura
   viene scritta a metà segmento, alta il 20% del segmento misurato più corto
