@@ -12,6 +12,19 @@ del rilascio.
 
 ## [Non rilasciato]
 
+## [0.15.1] - 2026-12-01
+
+> **Progetto hobbistico, realizzato per divertimento e non adatto a un uso
+> professionale.** Fornito così com'è, senza garanzie: l'autore non si assume alcuna
+> responsabilità per il suo uso né per i risultati. Versione di prova.
+
+### Modificato
+- **Misure col mouse** tradotte in tutte le 23 lingue di Open CAD Studio (prima
+  16 lingue mostravano i nuovi testi in inglese).
+- **Manuali** aggiornati in tutte le 23 lingue: nuovi paragrafi su vani sul filo
+  interno e tramezze, misure col mouse, testi degli spessori fuori dal perimetro
+  e linee dei muri chiuse negli spigoli.
+
 ## [0.15.0] - 2026-12-01
 
 > **Progetto hobbistico, realizzato per divertimento e non adatto a un uso

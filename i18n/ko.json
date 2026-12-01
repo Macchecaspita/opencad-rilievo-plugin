@@ -342,5 +342,14 @@
  "Next: partitions ▸": "다음: 칸막이벽 ▸",
  "2b. Rooms on the inner perimeter and partitions": "2b. 내부 윤곽에 맞춘 실과 칸막이벽",
  "When you press Enter in \"2. Outer wall thicknesses\", every room side near and nearly parallel to the inner line of an outer wall is moved onto that line; the corners are found again where the sides next to it cross (Ctrl+Z undoes it). Then «Next: partitions» (or the \"Partition thicknesses\" button): click the side of the room to move (green); the side of the room next door (orange) stays put. Type the partition's thickness: the clicked side becomes parallel to the facing side, at that distance. One partition at a time, Enter to finish.": "\"2. 외벽 두께\"에서 Enter를 누르면 외벽 안쪽 선에 가깝고 거의 평행한 실의 변이 모두 그 선 위로 옮겨집니다; 모서리는 이웃 변이 만나는 곳에서 다시 구합니다 (Ctrl+Z로 되돌림). 그다음 «다음: 칸막이벽» (또는 \"칸막이벽 두께\" 버튼): 옮길 실의 변을 클릭합니다 (초록); 옆 실의 변(주황)은 움직이지 않습니다. 칸막이벽 두께를 입력하면 클릭한 변이 맞은편 변과 평행해지며 그 거리에 놓입니다. 칸막이벽은 하나씩, 끝내려면 Enter.",
- ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": ". 또는 외곽을 고정한 상태에서 «칸막이벽 두께»로 각 실 둘레의 칸막이벽 두께를 입력하십시오: 각 칸막이벽은 두 실 사이의 벽으로 계산됩니다"
+ ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": ". 또는 외곽을 고정한 상태에서 «칸막이벽 두께»로 각 실 둘레의 칸막이벽 두께를 입력하십시오: 각 칸막이벽은 두 실 사이의 벽으로 계산됩니다",
+ "\"{typed}\" is not a valid measure": "\"{typed}\"은(는) 올바른 치수가 아닙니다",
+ "Side {name}": "변 {name}",
+ "Diagonal {name}": "대각선 {name}",
+ "{what}: drawn length {drawn}. Type the measure taken (leave empty to remove it).": "{what}: 도면 길이 {drawn}. 실측값을 입력하십시오 (지우려면 비워 두십시오).",
+ "no side or diagonal there": "그곳에는 변이나 대각선이 없습니다",
+ "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "마우스로 치수 입력 ({done}/{all}): 변이나 대각선을 클릭하십시오 (갈색 = 측정할 것, 초록 = 측정됨). 모서리 근처를 클릭하면 대각선을 추가로 그립니다. 창으로 돌아가려면 Enter, 나가려면 Esc",
+ "Extra diagonal from {from}: click the other corner. Enter to drop it": "{from}에서 추가 대각선: 다른 모서리를 클릭하십시오. 취소하려면 Enter",
+ "Measures with the mouse: type the measure in the window": "마우스로 치수 입력: 창에 치수를 입력하십시오",
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 마우스로 치수 입력 (도면에서 변과 대각선 클릭)"
 }

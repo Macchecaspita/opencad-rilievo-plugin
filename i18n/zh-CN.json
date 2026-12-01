@@ -342,5 +342,14 @@
  "Next: partitions ▸": "下一步：隔墙 ▸",
  "2b. Rooms on the inner perimeter and partitions": "2b. 贴合内轮廓的房间与隔墙",
  "When you press Enter in \"2. Outer wall thicknesses\", every room side near and nearly parallel to the inner line of an outer wall is moved onto that line; the corners are found again where the sides next to it cross (Ctrl+Z undoes it). Then «Next: partitions» (or the \"Partition thicknesses\" button): click the side of the room to move (green); the side of the room next door (orange) stays put. Type the partition's thickness: the clicked side becomes parallel to the facing side, at that distance. One partition at a time, Enter to finish.": "在\"2. 外墙厚度\"中按 Enter 时，凡是靠近且几乎平行于外墙内侧线的房间边都会移到该线上；角点在相邻边的交点处重新求得（Ctrl+Z 撤销）。然后«下一步：隔墙»（或\"隔墙厚度\"按钮）：单击要移动的房间的边（绿色）；相邻房间的边（橙色）保持不动。输入隔墙厚度：单击的边将与对面的边平行，并位于该距离处。每次一道隔墙，按 Enter 结束。",
- ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": "。或者在固定外轮廓的情况下，用«隔墙厚度»输入每个房间周围隔墙的厚度：每道隔墙都算作两个房间之间的墙"
+ ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": "。或者在固定外轮廓的情况下，用«隔墙厚度»输入每个房间周围隔墙的厚度：每道隔墙都算作两个房间之间的墙",
+ "\"{typed}\" is not a valid measure": "“{typed}”不是有效的尺寸",
+ "Side {name}": "边 {name}",
+ "Diagonal {name}": "对角线 {name}",
+ "{what}: drawn length {drawn}. Type the measure taken (leave empty to remove it).": "{what}：图上长度 {drawn}。输入实测值（留空则删除）。",
+ "no side or diagonal there": "那里没有边或对角线",
+ "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "用鼠标输入尺寸（{done}/{all}）：单击一条边或对角线（棕色 = 待测，绿色 = 已测）。在角点附近单击可绘制额外的对角线。按 Enter 返回窗口，按 Esc 退出",
+ "Extra diagonal from {from}: click the other corner. Enter to drop it": "从 {from} 起的额外对角线：单击另一个角点。按 Enter 取消",
+ "Measures with the mouse: type the measure in the window": "用鼠标输入尺寸：在窗口中输入尺寸",
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 用鼠标输入尺寸（在图中单击边和对角线）"
 }

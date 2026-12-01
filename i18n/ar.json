@@ -342,5 +342,14 @@
  "Next: partitions ▸": "التالي: الجدران الفاصلة ▸",
  "2b. Rooms on the inner perimeter and partitions": "2b. الغرف على المحيط الداخلي والجدران الفاصلة",
  "When you press Enter in \"2. Outer wall thicknesses\", every room side near and nearly parallel to the inner line of an outer wall is moved onto that line; the corners are found again where the sides next to it cross (Ctrl+Z undoes it). Then «Next: partitions» (or the \"Partition thicknesses\" button): click the side of the room to move (green); the side of the room next door (orange) stays put. Type the partition's thickness: the clicked side becomes parallel to the facing side, at that distance. One partition at a time, Enter to finish.": "عندما تضغط Enter في \"2. سماكات الجدران الخارجية\"، يُنقل كل ضلع غرفة قريب وموازٍ تقريبًا للخط الداخلي لجدار خارجي إلى هذا الخط؛ وتُحسب الزوايا من جديد حيث تتقاطع الأضلاع المجاورة (Ctrl+Z للتراجع). ثم «التالي: الجدران الفاصلة» (أو زر \"سماكات الجدران الفاصلة\"): انقر على ضلع الغرفة المراد تحريكها (أخضر)؛ يبقى ضلع الغرفة المجاورة (برتقالي) ثابتًا. اكتب سماكة الجدار الفاصل: يصبح الضلع المنقور موازيًا للضلع المقابل على هذه المسافة. جدار فاصل في كل مرة، Enter للإنهاء.",
- ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": ". أو، مع المحيط الثابت، أدخل سماكة الجدران الفاصلة حول كل غرفة بزر «سماكات الجدران الفاصلة»: يُحسب كل جدار فاصل جدارًا بين الغرفتين"
+ ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": ". أو، مع المحيط الثابت، أدخل سماكة الجدران الفاصلة حول كل غرفة بزر «سماكات الجدران الفاصلة»: يُحسب كل جدار فاصل جدارًا بين الغرفتين",
+ "\"{typed}\" is not a valid measure": "\"{typed}\" ليس قياسًا صالحًا",
+ "Side {name}": "الضلع {name}",
+ "Diagonal {name}": "القطر {name}",
+ "{what}: drawn length {drawn}. Type the measure taken (leave empty to remove it).": "{what}: الطول المرسوم {drawn}. اكتب القياس المأخوذ (اتركه فارغًا لحذفه).",
+ "no side or diagonal there": "لا يوجد ضلع أو قطر هناك",
+ "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "القياسات بالفأرة ({done}/{all}): انقر على ضلع أو قطر (البني = للقياس، الأخضر = مَقيس). انقر قرب زاوية لرسم قطر إضافي. Enter للعودة إلى النافذة، Esc للخروج",
+ "Extra diagonal from {from}: click the other corner. Enter to drop it": "قطر إضافي من {from}: انقر على الزاوية الأخرى. Enter للإلغاء",
+ "Measures with the mouse: type the measure in the window": "القياسات بالفأرة: اكتب القياس في النافذة",
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 إدخال القياسات بالفأرة (انقر على الأضلاع والأقطار في الرسم)"
 }

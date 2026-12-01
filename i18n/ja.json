@@ -342,5 +342,14 @@
  "Next: partitions ▸": "次へ: 間仕切り壁 ▸",
  "2b. Rooms on the inner perimeter and partitions": "2b. 内周に合わせた部屋と間仕切り壁",
  "When you press Enter in \"2. Outer wall thicknesses\", every room side near and nearly parallel to the inner line of an outer wall is moved onto that line; the corners are found again where the sides next to it cross (Ctrl+Z undoes it). Then «Next: partitions» (or the \"Partition thicknesses\" button): click the side of the room to move (green); the side of the room next door (orange) stays put. Type the partition's thickness: the clicked side becomes parallel to the facing side, at that distance. One partition at a time, Enter to finish.": "\"2. 外壁の厚さ\" で Enter を押すと、外壁の内側の線に近くほぼ平行な部屋の辺がその線の上に移ります。角は隣の辺と交わる点で求め直します (Ctrl+Z で元に戻せます)。続いて «次へ: 間仕切り壁» (またはボタン \"間仕切り壁の厚さ\"): 動かす部屋の辺をクリックします (緑)。隣の部屋の辺 (オレンジ) は動きません。間仕切り壁の厚さを入力すると、クリックした辺が向かいの辺と平行になり、その間隔に置かれます。間仕切り壁は 1 つずつ、Enter で終了。",
- ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": "。または、外周を固定したうえで «間仕切り壁の厚さ» で各部屋のまわりの間仕切り壁の厚さを入力してください: 各間仕切り壁は 2 つの部屋の間の壁として扱われます"
+ ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": "。または、外周を固定したうえで «間仕切り壁の厚さ» で各部屋のまわりの間仕切り壁の厚さを入力してください: 各間仕切り壁は 2 つの部屋の間の壁として扱われます",
+ "\"{typed}\" is not a valid measure": "「{typed}」は有効な寸法ではありません",
+ "Side {name}": "辺 {name}",
+ "Diagonal {name}": "対角線 {name}",
+ "{what}: drawn length {drawn}. Type the measure taken (leave empty to remove it).": "{what}: 作図上の長さ {drawn}。実測値を入力してください (空欄にすると削除)。",
+ "no side or diagonal there": "そこには辺も対角線もありません",
+ "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "マウスで寸法入力 ({done}/{all}): 辺または対角線をクリック (茶色 = 未測定、緑 = 測定済み)。角の近くをクリックすると追加の対角線を引けます。Enter でウィンドウに戻る、Esc で終了",
+ "Extra diagonal from {from}: click the other corner. Enter to drop it": "{from} からの追加の対角線: もう一方の角をクリック。Enter で取り消し",
+ "Measures with the mouse: type the measure in the window": "マウスで寸法入力: ウィンドウに寸法を入力してください",
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 マウスで寸法を入力 (図面の辺と対角線をクリック)"
 }

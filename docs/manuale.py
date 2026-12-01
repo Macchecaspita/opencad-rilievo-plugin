@@ -478,10 +478,14 @@ def build(lang):
           P(T["h_fix"], h2),
           P(T["p_fix"])]
     s += bullets(T["fix"])
-    s += [P(T["h_hatch"], h2),
+    s += [P(T["p_thick"]),
+          P(T["h_hatch"], h2),
           P(T["p_hatch"])]
     s += bullets(T["hatch"])
-    s += [P(T["p_hatch2"])]
+    s += [P(T["p_hatch2"]),
+          P(T["h_part"], h2),
+          P(T["p_part"])]
+    s += bullets(T["part"])
 
     s += [P(T["h5"], h1),
           P(T["h_dw"], h2),
@@ -496,6 +500,10 @@ def build(lang):
           P(T["p_ext"]),
           P(T["h6"], h1)]
     s += bullets(T["calc"])
+    s += [P(T["h_mouse"], h2),
+          P(T["p_mouse"])]
+    s += bullets(T["mouse"])
+    s += [P(T["p_mouse2"])]
     s += [P(T["h_vals"], h2),
           table(rows(T["t6"]), [56, 36, 72]),
           Spacer(1, 4 * mm),
@@ -590,11 +598,12 @@ def build_html(lang):
     h += [f'<h1>{T["h4"]}</h1>', p(T["p4a"]), svg(plan_door(), fam), p(T["cap4"], "cap"), p(T["p4b"]),
           h_table(T["t4"], [110, 30]), p(T["p4c"]), p(T["p4d"]), h_bullets(T["links"]),
           f'<h2>{T["h_order"]}</h2>', p(T["p_order"]), f'<h2>{T["h_fix"]}</h2>', p(T["p_fix"]),
-          h_bullets(T["fix"]), f'<h2>{T["h_hatch"]}</h2>', p(T["p_hatch"]), h_bullets(T["hatch"]),
-          p(T["p_hatch2"])]
+          h_bullets(T["fix"]), p(T["p_thick"]), f'<h2>{T["h_hatch"]}</h2>', p(T["p_hatch"]), h_bullets(T["hatch"]),
+          p(T["p_hatch2"]), f'<h2>{T["h_part"]}</h2>', p(T["p_part"]), h_bullets(T["part"])]
     h += [f'<h1>{T["h5"]}</h1>', f'<h2>{T["h_dw"]}</h2>', p(T["p_dw"]), f'<h2>{T["h_holes"]}</h2>', p(T["p_holes"]),
           svg(plan_holes(), fam), p(T["cap_holes"], "cap"), h_bullets(T["holes"]), p(T["p_holes2"]), f'<h2>{T["h_ext"]}</h2>', p(T["p_ext"]),
-          f'<h1>{T["h6"]}</h1>', h_bullets(T["calc"]), f'<h2>{T["h_vals"]}</h2>', h_table(T["t6"], [56, 36, 72]),
+          f'<h1>{T["h6"]}</h1>', h_bullets(T["calc"]), f'<h2>{T["h_mouse"]}</h2>', p(T["p_mouse"]),
+          h_bullets(T["mouse"]), p(T["p_mouse2"]), f'<h2>{T["h_vals"]}</h2>', h_table(T["t6"], [56, 36, 72]),
           f'<h2>{T["h_list"]}</h2>', h_bullets(T["list"])]
     h += ['<div class="pb"></div>', f'<h1>{T["ex_h"]}</h1>', p(T["ex_p"]), svg(plan_example(), fam),
           p(T["ex_cap"], "cap"), h_table(T["ex_ties"], [16, 48, 58, 42]), p(T["ex_ties_note"])]
