@@ -342,5 +342,14 @@
  "Next: partitions ▸": "Tiếp: tường ngăn ▸",
  "2b. Rooms on the inner perimeter and partitions": "2b. Phòng theo đường bao trong và tường ngăn",
  "When you press Enter in \"2. Outer wall thicknesses\", every room side near and nearly parallel to the inner line of an outer wall is moved onto that line; the corners are found again where the sides next to it cross (Ctrl+Z undoes it). Then «Next: partitions» (or the \"Partition thicknesses\" button): click the side of the room to move (green); the side of the room next door (orange) stays put. Type the partition's thickness: the clicked side becomes parallel to the facing side, at that distance. One partition at a time, Enter to finish.": "Khi bạn nhấn Enter trong \"2. Độ dày tường ngoài\", mỗi cạnh phòng gần và gần như song song với đường trong của một bức tường ngoài sẽ được đưa lên đường đó; các góc được tính lại tại nơi các cạnh kề cắt nhau (Ctrl+Z để hoàn tác). Sau đó «Tiếp: tường ngăn» (hoặc nút \"Độ dày tường ngăn\"): nhấp vào cạnh của phòng cần dời (xanh lá); cạnh của phòng bên cạnh (cam) giữ nguyên. Nhập độ dày tường ngăn: cạnh đã nhấp sẽ song song với cạnh đối diện, ở khoảng cách đó. Mỗi lần một tường ngăn, Enter để kết thúc.",
- ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": ". Hoặc, với đường bao cố định, nhập độ dày các tường ngăn quanh mỗi phòng bằng «Độ dày tường ngăn»: mỗi tường ngăn được tính là một bức tường giữa hai phòng"
+ ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": ". Hoặc, với đường bao cố định, nhập độ dày các tường ngăn quanh mỗi phòng bằng «Độ dày tường ngăn»: mỗi tường ngăn được tính là một bức tường giữa hai phòng",
+ "\"{typed}\" is not a valid measure": "\"{typed}\" không phải là số đo hợp lệ",
+ "Side {name}": "Cạnh {name}",
+ "Diagonal {name}": "Đường chéo {name}",
+ "{what}: drawn length {drawn}. Type the measure taken (leave empty to remove it).": "{what}: chiều dài trên bản vẽ {drawn}. Nhập số đo thực tế (để trống để xóa).",
+ "no side or diagonal there": "ở đó không có cạnh hay đường chéo nào",
+ "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "Đo bằng chuột ({done}/{all}): nhấp vào một cạnh hoặc đường chéo (nâu = cần đo, xanh lá = đã đo). Nhấp gần một góc để vẽ thêm đường chéo. Enter để quay lại cửa sổ, Esc để thoát",
+ "Extra diagonal from {from}: click the other corner. Enter to drop it": "Đường chéo thêm từ {from}: nhấp vào góc còn lại. Enter để hủy",
+ "Measures with the mouse: type the measure in the window": "Đo bằng chuột: nhập số đo vào cửa sổ",
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Nhập số đo bằng chuột (nhấp vào các cạnh và đường chéo trên bản vẽ)"
 }

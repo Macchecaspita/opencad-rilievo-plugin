@@ -342,5 +342,14 @@
  "Next: partitions ▸": "आगे: विभाजक दीवारें ▸",
  "2b. Rooms on the inner perimeter and partitions": "2b. भीतरी रूपरेखा पर कमरे और विभाजक दीवारें",
  "When you press Enter in \"2. Outer wall thicknesses\", every room side near and nearly parallel to the inner line of an outer wall is moved onto that line; the corners are found again where the sides next to it cross (Ctrl+Z undoes it). Then «Next: partitions» (or the \"Partition thicknesses\" button): click the side of the room to move (green); the side of the room next door (orange) stays put. Type the partition's thickness: the clicked side becomes parallel to the facing side, at that distance. One partition at a time, Enter to finish.": "जब आप \"2. बाहरी दीवारों की मोटाई\" में Enter दबाते हैं, तो बाहरी दीवार की भीतरी रेखा के पास और लगभग समांतर हर कमरे की भुजा उस रेखा पर आ जाती है; कोने वहाँ फिर से निकाले जाते हैं जहाँ पास की भुजाएँ कटती हैं (Ctrl+Z पूर्ववत करता है)। फिर «आगे: विभाजक दीवारें» (या \"विभाजक दीवारों की मोटाई\" बटन): खिसकाए जाने वाले कमरे की भुजा पर क्लिक करें (हरी); बगल के कमरे की भुजा (नारंगी) अपनी जगह रहती है। विभाजक दीवार की मोटाई दर्ज करें: क्लिक की गई भुजा सामने की भुजा के समांतर, उस दूरी पर हो जाती है। एक बार में एक विभाजक दीवार, समाप्त करने के लिए Enter।",
- ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": ". या, स्थिर रूपरेखा के साथ, «विभाजक दीवारों की मोटाई» से हर कमरे के चारों ओर की विभाजक दीवारों की मोटाई दें: हर विभाजक दीवार दोनों कमरों के बीच की दीवार गिनी जाती है"
+ ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": ". या, स्थिर रूपरेखा के साथ, «विभाजक दीवारों की मोटाई» से हर कमरे के चारों ओर की विभाजक दीवारों की मोटाई दें: हर विभाजक दीवार दोनों कमरों के बीच की दीवार गिनी जाती है",
+ "\"{typed}\" is not a valid measure": "\"{typed}\" मान्य माप नहीं है",
+ "Side {name}": "भुजा {name}",
+ "Diagonal {name}": "विकर्ण {name}",
+ "{what}: drawn length {drawn}. Type the measure taken (leave empty to remove it).": "{what}: खींची गई लंबाई {drawn}। लिया गया माप लिखें (हटाने के लिए खाली छोड़ें)।",
+ "no side or diagonal there": "वहाँ कोई भुजा या विकर्ण नहीं है",
+ "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "माउस से माप ({done}/{all}): किसी भुजा या विकर्ण पर क्लिक करें (भूरा = मापना है, हरा = मापा गया)। अतिरिक्त विकर्ण खींचने के लिए किसी कोने के पास क्लिक करें। विंडो पर लौटने के लिए Enter, बाहर निकलने के लिए Esc",
+ "Extra diagonal from {from}: click the other corner. Enter to drop it": "{from} से अतिरिक्त विकर्ण: दूसरे कोने पर क्लिक करें। रद्द करने के लिए Enter",
+ "Measures with the mouse: type the measure in the window": "माउस से माप: विंडो में माप लिखें",
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 माउस से माप दर्ज करें (ड्रॉइंग में भुजाओं और विकर्णों पर क्लिक करें)"
 }

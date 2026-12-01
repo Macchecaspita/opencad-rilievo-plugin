@@ -342,5 +342,14 @@
  "Next: partitions ▸": "Další: příčky ▸",
  "2b. Rooms on the inner perimeter and partitions": "2b. Místnosti na vnitřním obrysu a příčky",
  "When you press Enter in \"2. Outer wall thicknesses\", every room side near and nearly parallel to the inner line of an outer wall is moved onto that line; the corners are found again where the sides next to it cross (Ctrl+Z undoes it). Then «Next: partitions» (or the \"Partition thicknesses\" button): click the side of the room to move (green); the side of the room next door (orange) stays put. Type the partition's thickness: the clicked side becomes parallel to the facing side, at that distance. One partition at a time, Enter to finish.": "Když v \"2. Tloušťky obvodových zdí\" stisknete Enter, každá strana místnosti blízká a téměř rovnoběžná s vnitřní čarou obvodové zdi se přesune na tuto čáru; rohy se určí znovu tam, kde se protínají sousední strany (Ctrl+Z vrátí zpět). Pak «Další: příčky» (nebo tlačítko \"Tloušťky příček\"): klikněte na stranu místnosti, která se má posunout (zelená); strana sousední místnosti (oranžová) zůstane na místě. Zadejte tloušťku příčky: kliknutá strana bude rovnoběžná s protější stranou v této vzdálenosti. Jedna příčka po druhé, Enter pro ukončení.",
- ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": ". Nebo při pevném obrysu zadejte tloušťku příček kolem každé místnosti tlačítkem «Tloušťky příček»: každá příčka se počítá jako zeď mezi dvěma místnostmi"
+ ". Or, with the fixed perimeter, give the thickness of the partitions around each room with «Partition thicknesses»: each partition counts as a wall between the two rooms": ". Nebo při pevném obrysu zadejte tloušťku příček kolem každé místnosti tlačítkem «Tloušťky příček»: každá příčka se počítá jako zeď mezi dvěma místnostmi",
+ "\"{typed}\" is not a valid measure": "„{typed}“ není platná míra",
+ "Side {name}": "Strana {name}",
+ "Diagonal {name}": "Úhlopříčka {name}",
+ "{what}: drawn length {drawn}. Type the measure taken (leave empty to remove it).": "{what}: nakreslená délka {drawn}. Zadejte naměřenou hodnotu (ponechte prázdné pro odstranění).",
+ "no side or diagonal there": "tam není strana ani úhlopříčka",
+ "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "Míry myší ({done}/{all}): klikněte na stranu nebo úhlopříčku (hnědá = k měření, zelená = změřeno). Kliknutím u rohu nakreslíte další úhlopříčku. Enter pro návrat do okna, Esc pro odchod",
+ "Extra diagonal from {from}: click the other corner. Enter to drop it": "Další úhlopříčka z {from}: klikněte na druhý roh. Enter pro zrušení",
+ "Measures with the mouse: type the measure in the window": "Míry myší: zadejte míru v okně",
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Zadat míry myší (klikněte na strany a úhlopříčky ve výkresu)"
 }
