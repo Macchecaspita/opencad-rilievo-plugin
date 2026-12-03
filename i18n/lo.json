@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE: ບໍ່ສາມາດຂຽນຄູ່ມືໃນ {}: {e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE: ເປີດຄູ່ມືການສຳຫຼວດແລ້ວ ({}).",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE: ຄູ່ມືຢູ່ໃນ {} ແຕ່ບໍ່ສາມາດເປີດໄດ້ ({e}): ເປີດມັນດ້ວຍຕົນເອງ.",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… ປ່ຽນພາສາ.",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… ປ່ຽນພາສາ.",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO: ຫ້ອງໜຶ່ງທີ່ເລືອກບໍ່ຢູ່ໃນແບບແຕ້ມແລ້ວ.",
  "RV_VANO: answer in the window": "RV_VANO: ຕອບໃນໜ້າຕ່າງ",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO: ເລືອກສິ່ງທີ່ຈະເຮັດໃນກ່ອງໂຕ້ຕອບ (ເປີດ \"ວິທີເຮັດວຽກ\" ເພື່ອຂໍຄວາມຊ່ວຍເຫຼືອ)",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "ວັດດ້ວຍເມົ້າ ({done}/{all}): ຄລິກດ້ານ ຫຼື ເສັ້ນທະແຍງ (ສີນ້ຳຕານ = ຕ້ອງວັດ, ສີຂຽວ = ວັດແລ້ວ). ຄລິກໃກ້ມຸມເພື່ອແຕ້ມເສັ້ນທະແຍງເພີ່ມ. Enter ເພື່ອກັບໄປໜ້າຕ່າງ, Esc ເພື່ອອອກ",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "ເສັ້ນທະແຍງເພີ່ມຈາກ {from}: ຄລິກມຸມອີກມຸມໜຶ່ງ. Enter ເພື່ອຍົກເລີກ",
  "Measures with the mouse: type the measure in the window": "ວັດດ້ວຍເມົ້າ: ພິມຄ່າວັດໃນໜ້າຕ່າງ",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 ປ້ອນຄ່າວັດດ້ວຍເມົ້າ (ຄລິກດ້ານ ແລະ ເສັ້ນທະແຍງໃນແບບແຕ້ມ)"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 ປ້ອນຄ່າວັດດ້ວຍເມົ້າ (ຄລິກດ້ານ ແລະ ເສັ້ນທະແຍງໃນແບບແຕ້ມ)",
+ "◂ Edit measures": "◂ ແກ້ໄຂການວັດແທກ",
+ "Edit measures": "ແກ້ໄຂການວັດແທກ",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA: ຫ້ອງຂອງການຄຳນວນຄັ້ງສຸດທ້າຍບໍ່ມີຢູ່ໃນແບບແລ້ວ. ເລືອກຫ້ອງອີກຄັ້ງດ້ວຍ «ຫ້ອງ: ເລກ, ຕົວອັກສອນ ແລະ ການວັດແທກ».",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA: ຍັງບໍ່ມີການຄຳນວນໃຫ້ແກ້ໄຂ. ກ່ອນອື່ນໃຫ້ແລ່ນ «ຫ້ອງ: ເລກ, ຕົວອັກສອນ ແລະ ການວັດແທກ» ແລ້ວກົດ ▶ ຄຳນວນ.",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  ຜົນຂອງການຄຳນວນກ່ອນໜ້າຂອງຫ້ອງເຫຼົ່ານີ້ຖືກແທນທີ່ແລ້ວ (Ctrl+Z ເພື່ອກັບຄືນ).",
+ "4b. Editing the measures": "4b. ການແກ້ໄຂການວັດແທກ",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "ຫຼັງການຄຳນວນ, ປ່ອງຢ້ຽມຜົນມີປຸ່ມ \"◂ ແກ້ໄຂການວັດແທກ\" ແລະ ແຖບມີ «ແກ້ໄຂການວັດແທກ» (RV_MODIFICA): ປ່ອງຢ້ຽມການວັດແທກຂອງການຄຳນວນຄັ້ງສຸດທ້າຍຈະເປີດຄືນພ້ອມທຸກຢ່າງທີ່ທ່ານພິມ. ແກ້ສິ່ງທີ່ຈຳເປັນແລ້ວກົດ \"▶ ຄຳນວນ\" ອີກຄັ້ງ: ຜົນກ່ອນໜ້າຂອງຫ້ອງເຫຼົ່ານັ້ນ (ຂະໜາດ, ເສັ້ນທະແຍງ, ຕາຕະລາງ, ເລກ) ຈະຖືກລຶບ ແລະ ແຕ້ມໃໝ່ (Ctrl+Z ເພື່ອກັບຄືນ). ການວັດແທກຖືກເກັບໄວ້ຕາບໃດທີ່ Open CAD Studio ຍັງເປີດຢູ່."
 }

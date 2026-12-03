@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE: příručku nelze zapsat do {}: {e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE: příručka zaměření otevřena ({}).",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE: příručka je v {}, ale nelze ji otevřít ({e}): otevřete ji ručně.",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… změní jazyk.",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… změní jazyk.",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO: vybraná místnost už ve výkresu není.",
  "RV_VANO: answer in the window": "RV_VANO: odpovězte v okně",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO: v dialogu zvolte, co dělat (pro nápovědu otevřete \"Jak to funguje\")",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "Míry myší ({done}/{all}): klikněte na stranu nebo úhlopříčku (hnědá = k měření, zelená = změřeno). Kliknutím u rohu nakreslíte další úhlopříčku. Enter pro návrat do okna, Esc pro odchod",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "Další úhlopříčka z {from}: klikněte na druhý roh. Enter pro zrušení",
  "Measures with the mouse: type the measure in the window": "Míry myší: zadejte míru v okně",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Zadat míry myší (klikněte na strany a úhlopříčky ve výkresu)"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Zadat míry myší (klikněte na strany a úhlopříčky ve výkresu)",
+ "◂ Edit measures": "◂ Upravit míry",
+ "Edit measures": "Upravit míry",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA: místnosti posledního výpočtu už ve výkresu nejsou. Vyberte místnosti znovu tlačítkem «Místnosti: čísla, písmena a míry».",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA: zatím není žádný výpočet k úpravě. Nejprve spusťte «Místnosti: čísla, písmena a míry» a stiskněte ▶ Vypočítat.",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  Výsledek předchozího výpočtu těchto místností byl nahrazen (Ctrl+Z vrátí zpět).",
+ "4b. Editing the measures": "4b. Úprava měr",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "Po výpočtu má okno výsledku tlačítko \"◂ Upravit míry\" a pás karet «Upravit míry» (RV_MODIFICA): okno měr posledního výpočtu se znovu otevře se vším, co jste zadali. Opravte, co je potřeba, a znovu stiskněte \"▶ Vypočítat\": předchozí výsledek těchto místností (kóty, úhlopříčky, tabulka, čísla) se smaže a nakreslí znovu (Ctrl+Z vrátí zpět). Míry zůstávají uložené, dokud je Open CAD Studio otevřené."
 }

@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE: kan de handleiding niet schrijven naar {}: {e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE: opmeethandleiding geopend ({}).",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE: de handleiding staat in {} maar kan niet worden geopend ({e}): open hem met de hand.",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… wijzigt de taal.",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… wijzigt de taal.",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO: een gekozen ruimte staat niet meer in de tekening.",
  "RV_VANO: answer in the window": "RV_VANO: antwoord in het venster",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO: kies in het dialoogvenster wat u wilt doen (open \"Zo werkt het\" voor hulp)",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "Maten met de muis ({done}/{all}): klik op een zijde of diagonaal (bruin = te meten, groen = gemeten). Klik bij een hoek om een extra diagonaal te trekken. Enter terug naar het venster, Esc om te stoppen",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "Extra diagonaal vanaf {from}: klik op de andere hoek. Enter om te annuleren",
  "Measures with the mouse: type the measure in the window": "Maten met de muis: typ de maat in het venster",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Maten invoeren met de muis (klik op zijden en diagonalen in de tekening)"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Maten invoeren met de muis (klik op zijden en diagonalen in de tekening)",
+ "◂ Edit measures": "◂ Maten bewerken",
+ "Edit measures": "Maten bewerken",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA: de ruimtes van de laatste berekening staan niet meer in de tekening. Kies de ruimtes opnieuw met «Ruimtes: nummers, letters en maten».",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA: er is nog geen berekening om te bewerken. Voer eerst «Ruimtes: nummers, letters en maten» uit en druk op ▶ Berekenen.",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  Het resultaat van de vorige berekening van deze ruimtes is vervangen (Ctrl+Z gaat terug).",
+ "4b. Editing the measures": "4b. Maten bewerken",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "Na een berekening heeft het resultaatvenster de knop \"◂ Maten bewerken\" en het lint «Maten bewerken» (RV_MODIFICA): het maatvenster van de laatste berekening gaat weer open met alles wat u had ingevuld. Verbeter wat nodig is en druk opnieuw op \"▶ Berekenen\": het vorige resultaat van die ruimtes (maatvoering, diagonalen, tabel, nummers) wordt gewist en opnieuw getekend (Ctrl+Z gaat terug). De maten blijven bewaard zolang Open CAD Studio open is."
 }

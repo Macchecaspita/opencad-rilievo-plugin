@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE: 매뉴얼을 {}에 쓸 수 없습니다: {e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE: 실측 매뉴얼을 열었습니다 ({}).",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE: 매뉴얼은 {}에 있지만 열 수 없습니다 ({e}): 직접 여세요.",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|…로 언어를 바꿉니다.",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|…로 언어를 바꿉니다.",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO: 선택한 실이 더 이상 도면에 없습니다.",
  "RV_VANO: answer in the window": "RV_VANO: 창에서 답하세요",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO: 대화 상자에서 할 일을 선택하세요 (도움말은 \"사용 방법\"을 여세요)",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "마우스로 치수 입력 ({done}/{all}): 변이나 대각선을 클릭하십시오 (갈색 = 측정할 것, 초록 = 측정됨). 모서리 근처를 클릭하면 대각선을 추가로 그립니다. 창으로 돌아가려면 Enter, 나가려면 Esc",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "{from}에서 추가 대각선: 다른 모서리를 클릭하십시오. 취소하려면 Enter",
  "Measures with the mouse: type the measure in the window": "마우스로 치수 입력: 창에 치수를 입력하십시오",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 마우스로 치수 입력 (도면에서 변과 대각선 클릭)"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 마우스로 치수 입력 (도면에서 변과 대각선 클릭)",
+ "◂ Edit measures": "◂ 측정값 편집",
+ "Edit measures": "측정값 편집",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA: 마지막 계산의 실이 더 이상 도면에 없습니다. «실: 번호, 문자, 측정값»으로 실을 다시 선택하십시오.",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA: 아직 편집할 계산이 없습니다. 먼저 «실: 번호, 문자, 측정값»을 실행하고 ▶ 계산을 누르십시오.",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  이 실들의 이전 계산 결과를 바꾸었습니다 (Ctrl+Z로 되돌리기).",
+ "4b. Editing the measures": "4b. 측정값 편집",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "계산 후 결과 창에는 \"◂ 측정값 편집\" 버튼이, 리본에는 «측정값 편집»(RV_MODIFICA)이 있습니다. 마지막 계산의 측정 창이 입력한 내용 그대로 다시 열립니다. 필요한 부분을 고치고 \"▶ 계산\"을 다시 누르면 해당 실의 이전 결과(치수, 대각선, 표, 번호)가 지워지고 다시 그려집니다 (Ctrl+Z로 되돌리기). 측정값은 Open CAD Studio가 열려 있는 동안 유지됩니다."
 }

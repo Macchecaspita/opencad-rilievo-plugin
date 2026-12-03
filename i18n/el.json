@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE: το εγχειρίδιο δεν μπορεί να γραφτεί στο {}: {e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE: άνοιξε το εγχειρίδιο αποτύπωσης ({}).",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE: το εγχειρίδιο βρίσκεται στο {} αλλά δεν μπορεί να ανοίξει ({e}): ανοίξτε το χειροκίνητα.",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE· το RV_LANG AUTO|it|en|de|zh-CN|… αλλάζει τη γλώσσα.",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE· το RV_LANG AUTO|it|en|de|zh-CN|… αλλάζει τη γλώσσα.",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO: ένας επιλεγμένος χώρος δεν υπάρχει πια στο σχέδιο.",
  "RV_VANO: answer in the window": "RV_VANO: απαντήστε στο παράθυρο",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO: επιλέξτε τι θα γίνει στο παράθυρο διαλόγου (ανοίξτε το \"Πώς λειτουργεί\" για βοήθεια)",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "Μετρήσεις με το ποντίκι ({done}/{all}): κάντε κλικ σε πλευρά ή διαγώνιο (καφέ = προς μέτρηση, πράσινο = μετρημένη). Κλικ κοντά σε γωνία για επιπλέον διαγώνιο. Enter για επιστροφή στο παράθυρο, Esc για έξοδο",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "Επιπλέον διαγώνιος από {from}: κάντε κλικ στην άλλη γωνία. Enter για ακύρωση",
  "Measures with the mouse: type the measure in the window": "Μετρήσεις με το ποντίκι: γράψτε τη μέτρηση στο παράθυρο",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Εισαγωγή μετρήσεων με το ποντίκι (κλικ σε πλευρές και διαγωνίους στο σχέδιο)"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Εισαγωγή μετρήσεων με το ποντίκι (κλικ σε πλευρές και διαγωνίους στο σχέδιο)",
+ "◂ Edit measures": "◂ Επεξεργασία μετρήσεων",
+ "Edit measures": "Επεξεργασία μετρήσεων",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA: οι χώροι του τελευταίου υπολογισμού δεν υπάρχουν πια στο σχέδιο. Επιλέξτε ξανά τους χώρους με «Χώροι: αριθμοί, γράμματα και μετρήσεις».",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA: δεν υπάρχει ακόμη υπολογισμός για επεξεργασία. Εκτελέστε πρώτα «Χώροι: αριθμοί, γράμματα και μετρήσεις» και πατήστε ▶ Υπολογισμός.",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  Το αποτέλεσμα του προηγούμενου υπολογισμού αυτών των χώρων αντικαταστάθηκε (Ctrl+Z για επιστροφή).",
+ "4b. Editing the measures": "4b. Επεξεργασία μετρήσεων",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "Μετά τον υπολογισμό, το παράθυρο αποτελέσματος έχει το κουμπί \"◂ Επεξεργασία μετρήσεων\" και η κορδέλα το «Επεξεργασία μετρήσεων» (RV_MODIFICA): το παράθυρο μετρήσεων του τελευταίου υπολογισμού ανοίγει ξανά με όσα είχατε γράψει. Διορθώστε ό,τι χρειάζεται και πατήστε ξανά \"▶ Υπολογισμός\": το προηγούμενο αποτέλεσμα αυτών των χώρων (διαστάσεις, διαγώνιοι, πίνακας, αριθμοί) διαγράφεται και σχεδιάζεται ξανά (Ctrl+Z για επιστροφή). Οι μετρήσεις διατηρούνται όσο το Open CAD Studio είναι ανοιχτό."
 }

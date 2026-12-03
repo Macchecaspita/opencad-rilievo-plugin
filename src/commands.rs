@@ -453,6 +453,37 @@ static LAST_BOOK: Mutex<Option<(String, String)>> = Mutex::new(None);
 /// polyline, its adjusted corners and the adjusted copy drawn on
 /// RILIEVO_CORRETTO.
 static LAST_RESULT: Mutex<Option<Vec<(Handle, Vec<P2>, Option<Handle>)>>> = Mutex::new(None);
+/// What each calculation drew (adjusted copies, numbers, dimensions,
+/// diagonals, openings, table), by its rooms: a new calculation of the same
+/// rooms deletes it before drawing its own.
+static OUTPUT: Mutex<Option<HashMap<String, Vec<Handle>>>> = Mutex::new(None);
+/// The rooms of the last calculation, for «Edit measures» (RV_MODIFICA).
+static LAST_ROOMS: Mutex<Option<Vec<Handle>>> = Mutex::new(None);
+
+/// Every entity handle in the drawing now.
+fn all_handles(host: &dyn HostApi) -> std::collections::HashSet<Handle> {
+    host.document().entities().map(|e| e.common().handle).collect()
+}
+
+/// Delete what earlier calculations drew for these rooms (or for a part of
+/// them): it is about to be drawn again. Returns how many entities went.
+fn remove_old_output(host: &mut dyn HostApi, hs: &[Handle]) -> usize {
+    let old: Vec<Handle> = {
+        let mut g = OUTPUT.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(map) = g.as_mut() else { return 0 };
+        let keys: Vec<String> = map.keys().filter(|k| output_covered(k, hs)).cloned().collect();
+        keys.iter().filter_map(|k| map.remove(k)).flatten().collect()
+    };
+    // Never the rooms themselves (their polylines may have taken the
+    // computed shape with «replace»).
+    old.into_iter().filter(|h| !hs.contains(h)).filter(|&h| host.remove_entity(h)).count()
+}
+
+/// Whether the calculation stored under `k` was only on rooms among `hs`.
+fn output_covered(k: &str, hs: &[Handle]) -> bool {
+    let ks = parse_handles(k);
+    !ks.is_empty() && ks.iter().all(|h| hs.contains(h))
+}
 
 fn key(hs: &[Handle]) -> String {
     hs.iter().map(|h| hex(*h)).collect::<Vec<_>>().join(",")
@@ -1006,6 +1037,7 @@ pub fn handle(host: &mut dyn HostApi, cmd: &str) -> bool {
             }
         }
         "RV_APPLICA" => apply_to_drawing(host, true),
+        "RV_MODIFICA" => edit_last(host),
         "RV_FORO" => crate::holes::start(host),
         "RV_FOROLATO" => crate::holes::side_picked(host),
         "RV_FOROAPPLY" => crate::holes::apply(host),
@@ -1788,18 +1820,56 @@ fn report_error(host: &mut dyn HostApi, m: &str) {
 
 fn apply(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) {
     REPORT.lock().unwrap_or_else(|e| e.into_inner()).clear();
-    apply_inner(host, hs, saved);
+    let done = apply_inner(host, hs, saved);
     let lines = std::mem::take(&mut *REPORT.lock().unwrap_or_else(|e| e.into_inner()));
     if !lines.is_empty() {
-        host.start_interactive(Box::new(tools::ReportDialog::new(lines)));
+        let mut report = tools::ReportDialog::new(lines);
+        if done {
+            // From the result straight back to the measures, to change them.
+            report = report.then("RV_MODIFICA", edit_label());
+        }
+        host.start_interactive(Box::new(report));
     }
 }
 
-fn apply_inner(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) {
+/// Label of the button that reopens the measures of the last calculation.
+pub(crate) fn edit_label() -> String {
+    tr!("◂ Modifica misure", "◂ Edit measures", "◂ Modificar medidas", "◂ Modifier les mesures", "◂ Ölçüleri düzenle", "◂ Editar medidas", "◂ Edytuj pomiary").to_string()
+}
+
+/// `RV_MODIFICA`: the measures window of the last calculation again, with
+/// everything that was typed; its Calcola redraws the result in place.
+fn edit_last(host: &mut dyn HostApi) {
+    let last = LAST_ROOMS.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    match last {
+        Some(hs) if fetch_rooms(host, &hs).is_some() => reopen_dialog(host, &hs),
+        Some(_) => host.push_error(tr!(
+            "RV_MODIFICA: i vani dell'ultimo calcolo non sono più nel disegno. Scegli di nuovo i vani con «Vani: numeri, lettere e misure».",
+            "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».",
+            "RV_MODIFICA: las estancias del último cálculo ya no están en el dibujo. Elija de nuevo las estancias con «Estancias: números, letras y medidas».",
+            "RV_MODIFICA : les pièces du dernier calcul ne sont plus dans le dessin. Choisissez de nouveau les pièces avec « Pièces : numéros, lettres et mesures ».",
+            "RV_MODIFICA: son hesabın odaları artık çizimde yok. Odaları «Odalar: numaralar, harfler ve ölçüler» ile yeniden seçin.",
+            "RV_MODIFICA: os compartimentos do último cálculo já não estão no desenho. Escolha de novo os compartimentos com «Compartimentos: números, letras e medidas».",
+            "RV_MODIFICA: pomieszczeń z ostatniego obliczenia nie ma już na rysunku. Wybierz je ponownie przyciskiem «Pomieszczenia: numery, litery i pomiary».",
+        )),
+        None => host.push_error(tr!(
+            "RV_MODIFICA: non c'è ancora un calcolo da modificare. Prima esegui «Vani: numeri, lettere e misure» e premi Calcola.",
+            "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.",
+            "RV_MODIFICA: aún no hay ningún cálculo que modificar. Ejecute primero «Estancias: números, letras y medidas» y pulse Calcular.",
+            "RV_MODIFICA : il n'y a pas encore de calcul à modifier. Lancez d'abord « Pièces : numéros, lettres et mesures » et appuyez sur Calculer.",
+            "RV_MODIFICA: henüz düzenlenecek bir hesap yok. Önce «Odalar: numaralar, harfler ve ölçüler» çalıştırın ve Hesapla'ya basın.",
+            "RV_MODIFICA: ainda não há nenhum cálculo para modificar. Execute primeiro «Compartimentos: números, letras e medidas» e prima Calcular.",
+            "RV_MODIFICA: nie ma jeszcze obliczenia do edycji. Najpierw uruchom «Pomieszczenia: numery, litery i pomiary» i naciśnij Oblicz.",
+        )),
+    }
+}
+
+/// Solve and draw; `true` when the result was drawn.
+fn apply_inner(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) -> bool {
     remember(hs, saved.clone());
     let Some(rooms) = fetch_rooms(host, hs) else {
         host.push_error(tr!("RV_VANO: un vano scelto non è più nel disegno.", "RV_VANO: a chosen room is no longer in the drawing.", "RV_VANO: una estancia elegida ya no está en el dibujo.", "RV_VANO : une pièce choisie n'est plus dans le dessin.", "RV_VANO: seçilen bir oda artık çizimde yok.", "RV_VANO: um compartimento escolhido já não está no desenho.", "RV_VANO: wybranego pomieszczenia nie ma już na rysunku."));
-        return;
+        return false;
     };
     let mut saved = saved;
     let (survey, lost) = add_outer(host, Survey::new(rooms.iter().map(|r| r.pts.clone()).collect()), &mut saved);
@@ -1807,14 +1877,14 @@ fn apply_inner(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) {
         remember(hs, saved.clone());
         host.push_error(&format!("RV_VANO: {msg}."));
         open_dialog(host, hs, Some(msg));
-        return;
+        return false;
     }
     let (measures, openings) = match survey.parse(&saved, &parse_num) {
         Ok(p) => (p.measures, p.openings),
         Err(msg) => {
             host.push_error(&format!("RV_VANO: {msg}."));
             open_dialog(host, hs, Some(msg));
-            return;
+            return false;
         }
     };
     let meas: Vec<Meas> = measures.iter().map(|m| m.meas).collect();
@@ -1834,7 +1904,7 @@ fn apply_inner(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) {
             let msg = explain(&e, &survey, &measures);
             host.push_error(&format!("RV_VANO: {msg}."));
             open_dialog(host, hs, Some(msg));
-            return;
+            return false;
         }
     };
 
@@ -1898,6 +1968,10 @@ fn apply_inner(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) {
     let bad: Vec<usize> = (0..measures.len()).filter(|&k| saved.tol > 0.0 && sol.scaled[k].abs() > saved.tol).collect();
 
     host.begin_undo_group("RV_VANO");
+    // A calculation of these rooms done before (measures edited since):
+    // its drawing goes, the new one takes its place.
+    let replaced = remove_old_output(host, hs);
+    let before = all_handles(host);
     ensure_layer(host, LAYER_ROOM, 3);
     ensure_layer(host, LAYER_NOTES, 2);
     remove_labels(host, &rooms, &survey, th);
@@ -1927,6 +2001,9 @@ fn apply_inner(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) {
     if saved.dims {
         dims_failed = dimension(host, &survey, &sol.pts, &measures, th, dec, z);
     }
+    let drawn: Vec<Handle> = all_handles(host).difference(&before).copied().collect();
+    OUTPUT.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new).insert(key(hs), drawn);
+    *LAST_ROOMS.lock().unwrap_or_else(|e| e.into_inner()) = Some(hs.to_vec());
     host.end_undo_group();
     host.set_dirty();
 
@@ -1980,6 +2057,17 @@ fn apply_inner(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) {
             format!("RV_VANO: {nr} pomieszczeń przeliczono z {} pomiarów ({} niezależnych grup) → {dest}.", measures.len(), sol.groups),
         )
     }];
+    if replaced > 0 {
+        lines.push(tr!(
+            "  Il risultato del calcolo precedente di questi vani è stato sostituito (Ctrl+Z per tornare indietro).".to_string(),
+            "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).".to_string(),
+            "  El resultado del cálculo anterior de estas estancias se ha sustituido (Ctrl+Z para volver atrás).".to_string(),
+            "  Le résultat du calcul précédent de ces pièces a été remplacé (Ctrl+Z pour revenir en arrière).".to_string(),
+            "  Bu odaların önceki hesap sonucu değiştirildi (geri dönmek için Ctrl+Z).".to_string(),
+            "  O resultado do cálculo anterior destes compartimentos foi substituído (Ctrl+Z para voltar atrás).".to_string(),
+            "  Wynik poprzedniego obliczenia tych pomieszczeń został zastąpiony (Ctrl+Z, aby cofnąć).".to_string(),
+        ));
+    }
     if nr > 1 && sol.groups > 1 {
         lines.push(tr!(
             "  Alcuni vani non sono collegati tra loro: ciascuno resta al suo posto. Per collegarli aggiungi spessori dei muri e misure attraverso le porte.".to_string(),
@@ -2140,6 +2228,7 @@ fn apply_inner(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) {
             "RV_VANO: aby zapisać dziennik pomiarów (CSV), użyj Dziennik pomiarów (RV_LIBRETTO).",
         ));
     }
+    true
 }
 
 /// Move the corners of the original polylines to the last calculation's
@@ -2734,6 +2823,18 @@ mod tests {
         // A double click (a side of a millimetre) does not shrink the letters.
         let clicked: Vec<P2> = vec![[0.0, 0.0], [4.0, 0.0], [4.0, 3.0], [4.0, 3.001], [0.0, 3.0]];
         assert!((letter_cap(&[clicked]) - 0.45).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_new_calculation_replaces_the_output_of_the_same_rooms() {
+        let (a, b, c) = (Handle::new(0x1A), Handle::new(0x2B), Handle::new(0x3C));
+        // The same rooms, in any order, or a part of them: replaced.
+        assert!(output_covered(&key(&[a, b]), &[a, b]));
+        assert!(output_covered(&key(&[b, a]), &[a, b]));
+        assert!(output_covered(&key(&[a]), &[a, b, c]));
+        // A room left out of the new calculation keeps its result.
+        assert!(!output_covered(&key(&[a, c]), &[a, b]));
+        assert!(!output_covered("", &[a]));
     }
 
     #[test]

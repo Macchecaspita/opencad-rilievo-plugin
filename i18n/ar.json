@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE: تعذّرت كتابة الدليل في {}: {e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE: فُتح دليل الرفع ({}).",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE: الدليل موجود في {} لكن تعذّر فتحه ({e}): افتحه يدويًا.",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE؛ يغيّر RV_LANG AUTO|it|en|de|zh-CN|… اللغة.",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE؛ يغيّر RV_LANG AUTO|it|en|de|zh-CN|… اللغة.",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO: إحدى الغرف المختارة لم تعد في الرسم.",
  "RV_VANO: answer in the window": "RV_VANO: أجب في النافذة",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO: اختر ما تريد فعله في مربع الحوار (افتح \"طريقة العمل\" للمساعدة)",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "القياسات بالفأرة ({done}/{all}): انقر على ضلع أو قطر (البني = للقياس، الأخضر = مَقيس). انقر قرب زاوية لرسم قطر إضافي. Enter للعودة إلى النافذة، Esc للخروج",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "قطر إضافي من {from}: انقر على الزاوية الأخرى. Enter للإلغاء",
  "Measures with the mouse: type the measure in the window": "القياسات بالفأرة: اكتب القياس في النافذة",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 إدخال القياسات بالفأرة (انقر على الأضلاع والأقطار في الرسم)"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 إدخال القياسات بالفأرة (انقر على الأضلاع والأقطار في الرسم)",
+ "◂ Edit measures": "◂ تعديل القياسات",
+ "Edit measures": "تعديل القياسات",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA: لم تعد غرف الحساب الأخير موجودة في الرسم. اختر الغرف مرة أخرى بزر «الغرف: أرقام وحروف وقياسات».",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA: لا يوجد بعد حساب لتعديله. شغّل أولاً «الغرف: أرقام وحروف وقياسات» واضغط ▶ احسب.",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  تم استبدال نتيجة الحساب السابق لهذه الغرف (Ctrl+Z للتراجع).",
+ "4b. Editing the measures": "4b. تعديل القياسات",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "بعد الحساب، تحتوي نافذة النتيجة على الزر \"◂ تعديل القياسات\" ويحتوي الشريط على «تعديل القياسات» (RV_MODIFICA): تُفتح نافذة قياسات الحساب الأخير مجدداً بكل ما كتبته. صحّح ما يلزم واضغط مرة أخرى \"▶ احسب\": تُحذف النتيجة السابقة لتلك الغرف (الأبعاد والأقطار والجدول والأرقام) وتُرسم من جديد (Ctrl+Z للتراجع). تبقى القياسات محفوظة ما دام Open CAD Studio مفتوحاً."
 }

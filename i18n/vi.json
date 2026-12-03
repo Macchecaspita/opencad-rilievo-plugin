@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE: không thể ghi sổ tay vào {}: {e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE: đã mở sổ tay đo đạc ({}).",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE: sổ tay nằm ở {} nhưng không mở được ({e}): hãy mở bằng tay.",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… đổi ngôn ngữ.",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… đổi ngôn ngữ.",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO: một phòng đã chọn không còn trong bản vẽ.",
  "RV_VANO: answer in the window": "RV_VANO: hãy trả lời trong cửa sổ",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO: chọn việc cần làm trong hộp thoại (mở \"Cách hoạt động\" để xem trợ giúp)",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "Đo bằng chuột ({done}/{all}): nhấp vào một cạnh hoặc đường chéo (nâu = cần đo, xanh lá = đã đo). Nhấp gần một góc để vẽ thêm đường chéo. Enter để quay lại cửa sổ, Esc để thoát",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "Đường chéo thêm từ {from}: nhấp vào góc còn lại. Enter để hủy",
  "Measures with the mouse: type the measure in the window": "Đo bằng chuột: nhập số đo vào cửa sổ",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Nhập số đo bằng chuột (nhấp vào các cạnh và đường chéo trên bản vẽ)"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Nhập số đo bằng chuột (nhấp vào các cạnh và đường chéo trên bản vẽ)",
+ "◂ Edit measures": "◂ Sửa số đo",
+ "Edit measures": "Sửa số đo",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA: các phòng của lần tính cuối không còn trong bản vẽ. Hãy chọn lại các phòng bằng «Phòng: số, chữ và số đo».",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA: chưa có phép tính nào để sửa. Trước hết chạy «Phòng: số, chữ và số đo» và nhấn ▶ Tính.",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  Kết quả của lần tính trước của các phòng này đã được thay thế (Ctrl+Z để quay lại).",
+ "4b. Editing the measures": "4b. Sửa số đo",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "Sau khi tính, cửa sổ kết quả có nút \"◂ Sửa số đo\" và thanh ribbon có «Sửa số đo» (RV_MODIFICA): cửa sổ số đo của lần tính cuối mở lại với mọi thứ bạn đã nhập. Sửa những gì cần và nhấn lại \"▶ Tính\": kết quả trước của các phòng đó (kích thước, đường chéo, bảng, số) bị xóa và vẽ lại (Ctrl+Z để quay lại). Số đo được giữ khi Open CAD Studio còn mở."
 }
