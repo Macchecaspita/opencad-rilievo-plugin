@@ -60,7 +60,7 @@ automatiche, non riviste da madrelingua, quindi le correzioni sono benvenute.
 |---|---|---|
 | `RV_PERIMETRO` | **1. Perimetro esterno** | facoltativo: clicca la polilinea del perimetro rilevato, Invio; resta ferma nel calcolo |
 | `RV_SPESSORI` | **2. Spessori muri esterni** | clicca il perimetro lato per lato e scrivi spessore e verso del muro: nasce la linea parallela al lato (layer RILIEVO_PERIMETRO); verso l'esterno solo disegno, fuori dal calcolo dei vani; all'Invio porta sul filo interno dei muri i lati dei vani vicini e paralleli |
-| `RV_TRAMEZZE` | **Spessori tramezze** | clicca il lato del vano da spostare e scrivi lo spessore della tramezza: il lato diventa parallelo al vano accanto, che resta fermo |
+| `RV_TRAMEZZE` | **Spessori tramezze** | seleziona prima il lato del vano da spostare, poi la linea di fronte che resta ferma (il lato di un altro vano o una linea qualunque), e scrivi la distanza misurata tra le due: la prima diventa parallela alla seconda, a quella distanza |
 | `RV_VANO` | **3. Vani: numeri, lettere e misure** | seleziona i vani, Invio: numeri e lettere sul disegno e una sola finestra con tutti i vani, porte e finestre, poi Calcola, che aggiorna il disegno |
 | `RV_MODIFICA` | **Modifica misure** | riapre la finestra delle misure dell'ultimo calcolo con i dati scritti; il nuovo Calcola sostituisce il risultato precedente di quei vani |
 | `RV_ETICHETTE` | | scrive solo le lettere sui vertici, per l'eidotipo |

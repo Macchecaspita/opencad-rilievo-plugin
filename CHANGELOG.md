@@ -12,6 +12,14 @@ del rilascio.
 
 ## [Non rilasciato]
 
+### Modificato
+- **Spessori tramezze** (`RV_TRAMEZZE`): ora si selezionano due linee, prima il
+  lato del vano da spostare (verde), poi la linea di fronte che resta ferma
+  (arancione: il lato di un altro vano o una linea qualunque del disegno); poi
+  si scrive la distanza misurata tra le due. La prima diventa parallela alla
+  seconda, a quella distanza. Se le due linee sono a più di 20° tra loro il
+  programma chiede un'altra seconda linea; Invio torna alla prima.
+
 ## [0.16.0] - 2026-12-03
 
 > **Progetto hobbistico, realizzato per divertimento e non adatto a un uso

@@ -798,13 +798,13 @@ pub fn handle(host: &mut dyn HostApi, cmd: &str) -> bool {
                         .to_string()
                     });
                     lines.push(tr!(
-                        "Ora le tramezze: premi «Avanti» e clicca, una alla volta, il lato del vano da spostare; ti chiederò lo spessore. «Chiudi» per farlo più tardi con il pulsante «Spessori tramezze».",
-                        "Now the partitions: press «Next» and click, one at a time, the side of the room to move; you will be asked the thickness. «Close» to do it later with the «Partition thicknesses» button.",
-                        "Ahora los tabiques: pulse «Siguiente» y haga clic, uno a uno, en el lado de la estancia que se moverá; se le pedirá el espesor. «Cerrar» para hacerlo más tarde con el botón «Espesores de tabiques».",
-                        "Maintenant les cloisons : appuyez sur « Suivant » et cliquez, une à la fois, sur le côté de la pièce à déplacer ; l'épaisseur vous sera demandée. « Fermer » pour le faire plus tard avec le bouton « Épaisseurs des cloisons ».",
-                        "Şimdi bölme duvarlar: «İleri»ye basın ve taşınacak odanın kenarına teker teker tıklayın; kalınlık sorulacak. Daha sonra «Bölme duvar kalınlıkları» düğmesiyle yapmak için «Kapat».",
-                        "Agora os tabiques: prima «Seguinte» e clique, um de cada vez, no lado do compartimento a mover; ser-lhe-á pedida a espessura. «Fechar» para o fazer mais tarde com o botão «Espessuras dos tabiques».",
-                        "Teraz ścianki działowe: naciśnij «Dalej» i klikaj po kolei bok pomieszczenia do przesunięcia; zostaniesz zapytany o grubość. «Zamknij», aby zrobić to później przyciskiem «Grubości ścianek działowych».",
+                        "Ora le tramezze: premi «Avanti» e seleziona, una tramezza alla volta, prima il lato del vano da spostare, poi la linea di fronte che resta ferma; ti chiederò la distanza misurata tra le due. «Chiudi» per farlo più tardi con il pulsante «Spessori tramezze».",
+                        "Now the partitions: press «Next» and select, one partition at a time, first the side of the room to move, then the facing line that stays put; you will be asked the distance measured between the two. «Close» to do it later with the «Partition thicknesses» button.",
+                        "Ahora los tabiques: pulse «Siguiente» y seleccione, un tabique cada vez, primero el lado de la estancia que se moverá y luego la línea de enfrente que queda fija; se le pedirá la distancia medida entre las dos. «Cerrar» para hacerlo más tarde con el botón «Espesores de tabiques».",
+                        "Maintenant les cloisons : appuyez sur « Suivant » et sélectionnez, une cloison à la fois, d'abord le côté de la pièce à déplacer, puis la ligne d'en face qui reste fixe ; la distance mesurée entre les deux vous sera demandée. « Fermer » pour le faire plus tard avec le bouton « Épaisseurs des cloisons ».",
+                        "Şimdi bölme duvarlar: «İleri»ye basın ve her bölme duvar için önce taşınacak odanın kenarını, sonra yerinde kalan karşıdaki çizgiyi seçin; ikisi arasında ölçülen uzaklık sorulacak. Daha sonra «Bölme duvar kalınlıkları» düğmesiyle yapmak için «Kapat».",
+                        "Agora os tabiques: prima «Seguinte» e selecione, um tabique de cada vez, primeiro o lado do compartimento a mover e depois a linha da frente que fica parada; ser-lhe-á pedida a distância medida entre as duas. «Fechar» para o fazer mais tarde com o botão «Espessuras dos tabiques».",
+                        "Teraz ścianki działowe: naciśnij «Dalej» i dla każdej ścianki wybierz najpierw bok pomieszczenia do przesunięcia, potem linię naprzeciwko, która zostaje na miejscu; zostaniesz zapytany o zmierzoną między nimi odległość. «Zamknij», aby zrobić to później przyciskiem «Grubości ścianek działowych».",
                     ).to_string());
                     if !missing.is_empty() {
                         let m = missing.join(", ");

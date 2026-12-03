@@ -5,9 +5,10 @@
 //! The side of a room near the inner face of an outer wall (the line drawn
 //! at the wall's thickness from the perimeter) and nearly parallel to it is
 //! moved onto that line; its corners are found again where it meets the
-//! sides next to it. For a partition, a side of the room to move is
-//! clicked: the facing side of the room next door stays put and the clicked
-//! side becomes parallel to it, at the partition's thickness.
+//! sides next to it. For a partition, two lines are selected: first the
+//! side of the room to move, then the facing line (the side of the room
+//! next door, or any line of the drawing), which stays put. The first
+//! becomes parallel to the second, at the distance measured between them.
 
 use std::sync::Mutex;
 
@@ -169,50 +170,23 @@ pub fn snap_room(pts: &[P2], targets: &[Target], max_move: f64) -> Option<(Vec<P
     Some((rebuild(pts, &moved, max_move), count))
 }
 
-/// The facing side of the room next door, across side i of `pts`: nearly
-/// parallel, side by side with it, on the outer side of the room within
-/// `reach`. Its ring, its ends and the gap between the two.
-pub fn facing(pts: &[P2], i: usize, others: &[&Ring], reach: f64) -> Option<(Handle, P2, P2, f64)> {
+/// The line c–d chosen across side i of `pts`: the present gap from the
+/// middle of the side to the line, positive on the outer side of the room.
+/// `None` when the two are too far from parallel (over 20°) to be the two
+/// faces of one partition.
+pub fn across(pts: &[P2], i: usize, c: P2, d: P2) -> Option<f64> {
     let n = pts.len();
     let (a, b) = (pts[i], pts[(i + 1) % n]);
-    let l = solve::dist(a, b);
-    if l < 1e-9 {
+    if solve::dist(a, b) < 1e-9 || solve::dist(c, d) < 1e-9 {
         return None;
     }
-    let u = unit(a, b);
-    let out = mul(inward_of(pts, i), -1.0);
-    let sin_max = (15.0f64).to_radians().sin();
-    let mut best: Option<(Handle, P2, P2, f64)> = None;
-    for r in others {
-        let m = r.pts.len();
-        for s in 0..m {
-            let (c, d) = (r.pts[s], r.pts[(s + 1) % m]);
-            let lc = solve::dist(c, d);
-            if lc < 1e-9 {
-                continue;
-            }
-            let uc = unit(c, d);
-            if cross(u, uc).abs() > sin_max {
-                continue;
-            }
-            let (sc, sd) = (dot(sub(c, a), u), dot(sub(d, a), u));
-            let overlap = sc.max(sd).min(l) - sc.min(sd).max(0.0);
-            if overlap < 0.2 * l.min(lc) {
-                continue;
-            }
-            // Measured square to the facing side, from the middle of the
-            // stretch the two sides share.
-            let m0 = add(a, mul(u, (sc.min(sd).max(0.0) + sc.max(sd).min(l)) / 2.0));
-            let gap = dot(sub(foot_on((c, uc), m0), m0), out);
-            if gap <= 1e-9 || gap > reach {
-                continue;
-            }
-            if best.map_or(true, |x| gap < x.3) {
-                best = Some((r.handle, c, d, gap));
-            }
-        }
+    let (u, uc) = (unit(a, b), unit(c, d));
+    if cross(u, uc).abs() > (20.0f64).to_radians().sin() {
+        return None;
     }
-    best
+    let m0 = mid(a, b);
+    let out = mul(inward_of(pts, i), -1.0);
+    Some(dot(sub(foot_on((c, uc), m0), m0), out))
 }
 
 /// Side i of `pts` moved parallel to the facing side c–d, `t` from it on
@@ -374,13 +348,16 @@ fn write_mark(host: &mut dyn HostApi, quad: &[P2; 4], z: f64, t: f64) {
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Phase {
-    /// Click the side of the room that moves.
-    Pick,
-    /// The partition's thickness.
+    /// Select the first line: the side of the room that moves.
+    PickMove,
+    /// Select the second line: the facing one, which stays put.
+    PickFixed,
+    /// The distance measured between the two.
     Thick,
 }
 
-/// What was clicked: ring, side, and the facing side with the gap.
+/// The two lines selected: ring and side of the first, the second line
+/// with the gap between the two.
 #[derive(Clone, Copy, Debug)]
 struct Picked {
     ring: usize,
@@ -394,10 +371,14 @@ struct Picked {
 #[derive(Clone)]
 pub struct PartitionTool {
     rings: Vec<Ring>,
+    /// Every straight line of the drawing the second line can be.
+    faces: Vec<holes::Face>,
     perim: Option<Handle>,
     /// Metres per drawing unit.
     m: f64,
     phase: Phase,
+    /// The first line: ring and side.
+    first: Option<(usize, usize)>,
     picked: Option<Picked>,
     t: f64,
     msg: Option<String>,
@@ -420,13 +401,9 @@ fn room_rings(host: &dyn HostApi, perim: Option<Handle>) -> Vec<Ring> {
 }
 
 impl PartitionTool {
-    pub fn new(rings: Vec<Ring>, perim: Option<Handle>, m: f64, msg: Option<String>) -> Self {
+    pub fn new(rings: Vec<Ring>, faces: Vec<holes::Face>, perim: Option<Handle>, m: f64, msg: Option<String>) -> Self {
         let t = LAST_T.lock().unwrap_or_else(|e| e.into_inner()).unwrap_or(0.10 / m);
-        PartitionTool { rings, perim, m, phase: Phase::Pick, picked: None, t, msg }
-    }
-
-    fn reach(&self) -> f64 {
-        0.6 / self.m
+        PartitionTool { rings, faces, perim, m, phase: Phase::PickMove, first: None, picked: None, t, msg }
     }
 
     fn nearest_side(&self, p: P2) -> Option<(usize, usize)> {
@@ -443,14 +420,23 @@ impl PartitionTool {
         best.map(|(s, _)| s)
     }
 
-    fn facing_of(&self, r: usize, i: usize) -> Option<(Handle, P2, P2, f64)> {
-        let me = self.rings[r].handle;
-        let others: Vec<&Ring> = self.rings.iter().filter(|x| x.handle != me).collect();
-        facing(&self.rings[r].pts, i, &others, self.reach())
+    /// The line nearest to `p` that is not a side of the first line's room.
+    fn nearest_face(&self, p: P2) -> Option<&holes::Face> {
+        let me = self.first.map(|(r, _)| self.rings[r].handle);
+        self.faces
+            .iter()
+            .filter(|f| Some(f.handle) != me && solve::dist(f.a, f.b) > 1e-9)
+            .map(|f| (f, solve::dist(p, tools::seg_foot(p, f.a, f.b))))
+            .min_by(|x, y| x.1.total_cmp(&y.1))
+            .map(|(f, _)| f)
     }
 
     fn max_move(&self) -> f64 {
         1.5 / self.m
+    }
+
+    fn z(&self) -> f64 {
+        self.first.map_or(0.0, |(r, _)| self.rings[r].z)
     }
 }
 
@@ -461,14 +447,24 @@ fn title() -> &'static str {
 impl InteractiveCommand for PartitionTool {
     fn prompt(&self) -> String {
         let p = match self.phase {
-            Phase::Pick => tr!(
-                "Spessori tramezze: clicca il lato del vano da spostare (in verde; in arancione il lato del vano accanto, che resta fermo). Invio per finire",
-                "Partition thicknesses: click the side of the room to move (in green; in orange the side of the room next door, which stays put). Enter to finish",
-                "Espesores de tabiques: haga clic en el lado de la estancia que se moverá (en verde; en naranja el lado de la estancia contigua, que queda fijo). Intro para terminar",
-                "Épaisseurs des cloisons : cliquez sur le côté de la pièce à déplacer (en vert ; en orange le côté de la pièce voisine, qui reste fixe). Entrée pour terminer",
-                "Bölme duvar kalınlıkları: taşınacak odanın kenarına tıklayın (yeşil; turuncu olan yan odanın kenarı yerinde kalır). Bitirmek için Enter",
-                "Espessuras dos tabiques: clique no lado do compartimento a mover (a verde; a laranja o lado do compartimento ao lado, que fica parado). Enter para terminar",
-                "Grubości ścianek działowych: kliknij bok pomieszczenia do przesunięcia (na zielono; na pomarańczowo bok sąsiedniego pomieszczenia, który zostaje na miejscu). Enter, aby zakończyć",
+            Phase::PickMove => tr!(
+                "Spessori tramezze: seleziona la prima linea, il lato del vano da spostare (in verde). Invio per finire",
+                "Partition thicknesses: select the first line, the side of the room to move (in green). Enter to finish",
+                "Espesores de tabiques: seleccione la primera línea, el lado de la estancia que se moverá (en verde). Intro para terminar",
+                "Épaisseurs des cloisons : sélectionnez la première ligne, le côté de la pièce à déplacer (en vert). Entrée pour terminer",
+                "Bölme duvar kalınlıkları: birinci çizgiyi, yani taşınacak odanın kenarını seçin (yeşil). Bitirmek için Enter",
+                "Espessuras dos tabiques: selecione a primeira linha, o lado do compartimento a mover (a verde). Enter para terminar",
+                "Grubości ścianek działowych: wybierz pierwszą linię, bok pomieszczenia do przesunięcia (na zielono). Enter, aby zakończyć",
+            )
+            .to_string(),
+            Phase::PickFixed => tr!(
+                "Spessori tramezze: seleziona la seconda linea, quella di fronte che resta ferma (in arancione), parallela alla prima. Invio per tornare alla prima",
+                "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first",
+                "Espesores de tabiques: seleccione la segunda línea, la de enfrente que queda fija (en naranja), paralela a la primera. Intro para volver a la primera",
+                "Épaisseurs des cloisons : sélectionnez la deuxième ligne, celle d'en face qui reste fixe (en orange), parallèle à la première. Entrée pour revenir à la première",
+                "Bölme duvar kalınlıkları: ikinci çizgiyi, yani karşıda yerinde kalan ve birinciye paralel olan çizgiyi seçin (turuncu). Birinciye dönmek için Enter",
+                "Espessuras dos tabiques: selecione a segunda linha, a da frente que fica parada (a laranja), paralela à primeira. Enter para voltar à primeira",
+                "Grubości ścianek działowych: wybierz drugą linię, tę naprzeciwko, która zostaje na miejscu (na pomarańczowo), równoległą do pierwszej. Enter, aby wrócić do pierwszej",
             )
             .to_string(),
             Phase::Thick => tr!(
@@ -489,7 +485,7 @@ impl InteractiveCommand for PartitionTool {
     }
 
     fn needs_object_pick(&self) -> bool {
-        self.phase == Phase::Pick
+        matches!(self.phase, Phase::PickMove | Phase::PickFixed)
     }
 
     fn on_object_pick(&mut self, _handle: Handle, pt: [f64; 3]) -> CommandStep {
@@ -497,47 +493,76 @@ impl InteractiveCommand for PartitionTool {
     }
 
     fn on_point(&mut self, pt: [f64; 3]) -> CommandStep {
-        if self.phase != Phase::Pick {
-            return CommandStep::NeedPoint;
-        }
-        let Some((r, i)) = self.nearest_side([pt[0], pt[1]]) else { return CommandStep::NeedPoint };
-        match self.facing_of(r, i) {
-            Some((other, c, d, gap)) => {
-                let mut next = self.clone();
-                next.picked = Some(Picked { ring: r, side: i, other, c, d, gap });
-                next.phase = Phase::Thick;
-                next.msg = None;
-                hand_over(next, "RV_TRAMEZZELATO")
-            }
-            None => {
-                let reach = commands::fmt_num(self.reach(), 2);
-                self.msg = Some(tr!(
-                    format!("⚠ Di fronte a quel lato non c'è un vano parallelo entro {reach}"),
-                    format!("⚠ No parallel room faces that side within {reach}"),
-                    format!("⚠ Frente a ese lado no hay ninguna estancia paralela a menos de {reach}"),
-                    format!("⚠ Aucune pièce parallèle en face de ce côté à moins de {reach}"),
-                    format!("⚠ O kenarın karşısında {reach} içinde paralel oda yok"),
-                    format!("⚠ Em frente a esse lado não há nenhum compartimento paralelo a menos de {reach}"),
-                    format!("⚠ Naprzeciw tego boku nie ma równoległego pomieszczenia w odległości {reach}"),
-                ));
+        let p = [pt[0], pt[1]];
+        match self.phase {
+            Phase::PickMove => {
+                if let Some(s) = self.nearest_side(p) {
+                    self.first = Some(s);
+                    self.phase = Phase::PickFixed;
+                    self.msg = None;
+                }
                 CommandStep::NeedPoint
             }
+            Phase::PickFixed => {
+                let Some((r, i)) = self.first else {
+                    self.phase = Phase::PickMove;
+                    return CommandStep::NeedPoint;
+                };
+                let Some(f) = self.nearest_face(p).cloned() else { return CommandStep::NeedPoint };
+                match across(&self.rings[r].pts, i, f.a, f.b) {
+                    Some(gap) => {
+                        let mut next = self.clone();
+                        next.picked = Some(Picked { ring: r, side: i, other: f.handle, c: f.a, d: f.b, gap });
+                        next.phase = Phase::Thick;
+                        next.msg = None;
+                        hand_over(next, "RV_TRAMEZZELATO")
+                    }
+                    None => {
+                        self.msg = Some(
+                            tr!(
+                                "⚠ Le due linee non sono parallele (più di 20° tra loro): scegli un'altra seconda linea",
+                                "⚠ The two lines are not parallel (more than 20° apart): choose another second line",
+                                "⚠ Las dos líneas no son paralelas (más de 20° entre ellas): elija otra segunda línea",
+                                "⚠ Les deux lignes ne sont pas parallèles (plus de 20° entre elles) : choisissez une autre deuxième ligne",
+                                "⚠ İki çizgi paralel değil (aralarında 20°'den fazla): başka bir ikinci çizgi seçin",
+                                "⚠ As duas linhas não são paralelas (mais de 20° entre elas): escolha outra segunda linha",
+                                "⚠ Te dwie linie nie są równoległe (ponad 20° różnicy): wybierz inną drugą linię",
+                            )
+                            .to_string(),
+                        );
+                        CommandStep::NeedPoint
+                    }
+                }
+            }
+            Phase::Thick => CommandStep::NeedPoint,
         }
     }
 
     fn on_cursor_move(&mut self, pt: [f64; 3]) -> Vec<PreviewWire> {
+        let p = [pt[0], pt[1]];
         let mut w = Vec::new();
-        if self.phase != Phase::Pick {
-            return w;
-        }
-        if let Some((r, i)) = self.nearest_side([pt[0], pt[1]]) {
+        let side = |r: usize, i: usize| {
             let ring = &self.rings[r];
             let n = ring.pts.len();
             let (a, b) = (ring.pts[i], ring.pts[(i + 1) % n]);
-            w.push(PreviewWire::with_color(vec![[a[0], a[1], ring.z], [b[0], b[1], ring.z]], GREEN));
-            if let Some((_, c, d, _)) = self.facing_of(r, i) {
-                w.push(PreviewWire::with_color(vec![[c[0], c[1], ring.z], [d[0], d[1], ring.z]], ORANGE));
+            PreviewWire::with_color(vec![[a[0], a[1], ring.z], [b[0], b[1], ring.z]], GREEN)
+        };
+        match self.phase {
+            Phase::PickMove => {
+                if let Some((r, i)) = self.nearest_side(p) {
+                    w.push(side(r, i));
+                }
             }
+            Phase::PickFixed => {
+                if let Some((r, i)) = self.first {
+                    w.push(side(r, i));
+                }
+                if let Some(f) = self.nearest_face(p) {
+                    let z = self.z();
+                    w.push(PreviewWire::with_color(vec![[f.a[0], f.a[1], z], [f.b[0], f.b[1], z]], ORANGE));
+                }
+            }
+            Phase::Thick => {}
         }
         w
     }
@@ -552,15 +577,15 @@ impl InteractiveCommand for PartitionTool {
         Some(
             DialogDef::new(title())
                 .with_control(tools::info(tr!(
-                    format!("Distanza attuale tra i due vani: {gap}. Scrivi lo spessore della tramezza: il lato cliccato diventa parallelo al lato del vano accanto, a questa distanza (gli spigoli si ricalcolano con i lati vicini). Il vano accanto resta fermo."),
-                    format!("Present distance between the two rooms: {gap}. Type the partition's thickness: the clicked side becomes parallel to the side of the room next door, at this distance (the corners are found again with the sides next to it). The room next door stays put."),
-                    format!("Distancia actual entre las dos estancias: {gap}. Escriba el espesor del tabique: el lado pulsado queda paralelo al lado de la estancia contigua, a esta distancia (las esquinas se recalculan con los lados vecinos). La estancia contigua queda fija."),
-                    format!("Distance actuelle entre les deux pièces : {gap}. Saisissez l'épaisseur de la cloison : le côté cliqué devient parallèle au côté de la pièce voisine, à cette distance (les coins sont recalculés avec les côtés voisins). La pièce voisine reste fixe."),
-                    format!("İki oda arasındaki mevcut uzaklık: {gap}. Bölme duvarın kalınlığını yazın: tıklanan kenar yan odanın kenarına bu uzaklıkta paralel olur (köşeler komşu kenarlarla yeniden bulunur). Yan oda yerinde kalır."),
-                    format!("Distância atual entre os dois compartimentos: {gap}. Escreva a espessura do tabique: o lado clicado fica paralelo ao lado do compartimento ao lado, a esta distância (os cantos são recalculados com os lados vizinhos). O compartimento ao lado fica parado."),
-                    format!("Obecna odległość między pomieszczeniami: {gap}. Wpisz grubość ścianki działowej: kliknięty bok staje się równoległy do boku sąsiedniego pomieszczenia, w tej odległości (narożniki są wyznaczane na nowo z sąsiednimi bokami). Sąsiednie pomieszczenie zostaje na miejscu."),
+                    format!("Distanza attuale tra le due linee: {gap}. Scrivi la distanza che hai misurato tra le due: la prima linea (il lato del vano) diventa parallela alla seconda, a questa distanza (gli spigoli si ricalcolano con i lati vicini). La seconda linea resta ferma."),
+                    format!("Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put."),
+                    format!("Distancia actual entre las dos líneas: {gap}. Escriba la distancia que midió entre ellas: la primera línea (el lado de la estancia) queda paralela a la segunda, a esta distancia (las esquinas se recalculan con los lados vecinos). La segunda línea queda fija."),
+                    format!("Distance actuelle entre les deux lignes : {gap}. Saisissez la distance que vous avez mesurée entre elles : la première ligne (le côté de la pièce) devient parallèle à la deuxième, à cette distance (les coins sont recalculés avec les côtés voisins). La deuxième ligne reste fixe."),
+                    format!("İki çizgi arasındaki mevcut uzaklık: {gap}. Aralarında ölçtüğünüz uzaklığı yazın: birinci çizgi (odanın kenarı) ikinciye bu uzaklıkta paralel olur (köşeler komşu kenarlarla yeniden bulunur). İkinci çizgi yerinde kalır."),
+                    format!("Distância atual entre as duas linhas: {gap}. Escreva a distância que mediu entre elas: a primeira linha (o lado do compartimento) fica paralela à segunda, a esta distância (os cantos são recalculados com os lados vizinhos). A segunda linha fica parada."),
+                    format!("Obecna odległość między liniami: {gap}. Wpisz zmierzoną między nimi odległość: pierwsza linia (bok pomieszczenia) staje się równoległa do drugiej, w tej odległości (narożniki są wyznaczane na nowo z sąsiednimi bokami). Druga linia zostaje na miejscu."),
                 )))
-                .with_control(tools::number("t", &format!("{} ({u})", tr!("Spessore tramezza", "Partition thickness", "Espesor del tabique", "Épaisseur de la cloison", "Bölme duvar kalınlığı", "Espessura do tabique", "Grubość ścianki działowej")), self.t))
+                .with_control(tools::number("t", &format!("{} ({u})", tr!("Distanza misurata", "Measured distance", "Distancia medida", "Distance mesurée", "Ölçülen uzaklık", "Distância medida", "Zmierzona odległość")), self.t))
                 .submit_label(tr!("Applica", "Apply", "Aplicar", "Appliquer", "Uygula", "Aplicar", "Zastosuj"))
                 .cancel_label(tr!("Annulla", "Cancel", "Cancelar", "Annuler", "İptal", "Cancelar", "Anuluj"))
                 .width(520.0),
@@ -577,7 +602,8 @@ impl InteractiveCommand for PartitionTool {
                 hand_over(self.clone(), "RV_TRAMEZZEAPPLY")
             }
             (Phase::Thick, _) => {
-                self.phase = Phase::Pick;
+                self.phase = Phase::PickMove;
+                self.first = None;
                 self.picked = None;
                 CommandStep::NeedPoint
             }
@@ -588,7 +614,13 @@ impl InteractiveCommand for PartitionTool {
     fn on_enter(&mut self) -> CommandStep {
         match self.phase {
             Phase::Thick => CommandStep::NeedPoint,
-            Phase::Pick => CommandStep::Done,
+            Phase::PickFixed => {
+                self.phase = Phase::PickMove;
+                self.first = None;
+                self.msg = None;
+                CommandStep::NeedPoint
+            }
+            Phase::PickMove => CommandStep::Done,
         }
     }
 }
@@ -614,11 +646,12 @@ pub fn start(host: &mut dyn HostApi) {
         return;
     }
     let m = holes::metres_per_unit(&rs);
+    let fs = holes::faces(host);
     let _ = host.set_selection(&[]);
-    host.start_interactive(Box::new(PartitionTool::new(rs, perim, m, None)));
+    host.start_interactive(Box::new(PartitionTool::new(rs, fs, perim, m, None)));
 }
 
-/// `RV_TRAMEZZELATO`: a side was clicked; ask the thickness.
+/// `RV_TRAMEZZELATO`: both lines were selected; ask the measured distance.
 pub fn side_picked(host: &mut dyn HostApi) {
     if let Some(tool) = take_resume() {
         host.start_interactive(Box::new(tool));
@@ -639,8 +672,9 @@ pub fn apply(host: &mut dyn HostApi) {
         }
     };
     let rs = room_rings(host, tool.perim);
+    let fs = holes::faces(host);
     let _ = host.set_selection(&[]);
-    host.start_interactive(Box::new(PartitionTool::new(rs, tool.perim, tool.m, Some(msg))));
+    host.start_interactive(Box::new(PartitionTool::new(rs, fs, tool.perim, tool.m, Some(msg))));
 }
 
 fn apply_inner(host: &mut dyn HostApi, tool: &PartitionTool) -> Result<String, String> {
@@ -659,7 +693,7 @@ fn apply_inner(host: &mut dyn HostApi, tool: &PartitionTool) -> Result<String, S
     let p = tool.picked.ok_or_else(gone)?;
     let ring = tool.rings.get(p.ring).ok_or_else(gone)?;
     let now = room_rings(host, tool.perim);
-    if !now.iter().any(|r| r.handle == ring.handle && r.pts == ring.pts) || !now.iter().any(|r| r.handle == p.other) {
+    if !now.iter().any(|r| r.handle == ring.handle && r.pts == ring.pts) || holes::live(host, p.other).is_none() {
         return Err(gone());
     }
     let new = against(&ring.pts, p.side, p.c, p.d, tool.t, tool.max_move());
@@ -733,19 +767,28 @@ mod tests {
     }
 
     #[test]
-    fn partition_moves_the_clicked_side() {
+    fn partition_moves_the_first_line() {
         let a = vec![[0.0, 0.0], [4.0, 0.0], [4.0, 3.0], [0.0, 3.0]];
-        let b = Ring { handle: Handle::new(2), pts: vec![[4.2, 0.0], [8.0, 0.0], [8.0, 3.0], [4.25, 3.0]], closed: true, z: 0.0 };
-        let (h, c, d, gap) = facing(&a, 1, &[&b], 0.6).unwrap();
-        assert_eq!(h, Handle::new(2));
+        // The second line: the slanted side of the room next door.
+        let (c, d) = ([4.2, 0.0], [4.25, 3.0]);
+        let gap = across(&a, 1, c, d).unwrap();
         assert!((gap - 0.225).abs() < 0.01, "{gap}");
         let new = against(&a, 1, c, d, 0.1, 2.0);
-        // The side lies 0,10 from the slanted side of b, parallel to it.
+        // The side lies 0,10 from the second line, parallel to it.
         let uc = unit(c, d);
         for p in [new[1], new[2]] {
             assert!((cross(uc, sub(p, c)).abs() - 0.1).abs() < 1e-9);
         }
         assert!(close(new[0], a[0]) && close(new[3], a[3]));
         assert!((new[1][1]).abs() < 1e-9 && (new[2][1] - 3.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn lines_too_far_from_parallel_are_refused() {
+        let a = vec![[0.0, 0.0], [4.0, 0.0], [4.0, 3.0], [0.0, 3.0]];
+        assert!(across(&a, 1, [4.2, 0.0], [6.0, 3.0]).is_none());
+        // Drawn a little inside the room: a negative gap, still accepted.
+        let gap = across(&a, 1, [3.9, 0.0], [3.9, 3.0]).unwrap();
+        assert!((gap + 0.1).abs() < 1e-9, "{gap}");
     }
 }
