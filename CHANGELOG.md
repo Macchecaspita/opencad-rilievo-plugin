@@ -12,6 +12,25 @@ del rilascio.
 
 ## [Non rilasciato]
 
+## [0.16.0] - 2026-12-03
+
+> **Progetto hobbistico, realizzato per divertimento e non adatto a un uso
+> professionale.** Fornito così com'è, senza garanzie: l'autore non si assume alcuna
+> responsabilità per il suo uso né per i risultati. Versione di prova.
+
+### Aggiunto
+- **Modifica misure** (`RV_MODIFICA`): dopo il calcolo, il pulsante «◂ Modifica
+  misure» nella finestra del risultato (e il nuovo pulsante sulla barra) riapre la
+  finestra delle misure dell'ultimo calcolo con tutto quello che era stato scritto.
+  Al nuovo Calcola il risultato precedente di quei vani (vani corretti, numeri,
+  quote, diagonali, porte e finestre, tabella) viene cancellato e ridisegnato, in
+  un solo passo annullabile con Ctrl+Z. Lo stesso vale rilanciando «Vani: numeri,
+  lettere e misure» sugli stessi vani.
+
+### Modificato
+- **Misure col mouse**: i testi delle misure scritte sul disegno sono alti la metà
+  di prima (10 % del lato misurato più corto, minimo 4 cm).
+
 ## [0.15.1] - 2026-12-01
 
 > **Progetto hobbistico, realizzato per divertimento e non adatto a un uso

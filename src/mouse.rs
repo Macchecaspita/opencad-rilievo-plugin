@@ -47,9 +47,9 @@ const TEXT_RGB: (u8, u8, u8) = (38, 184, 77);
 const DIAG_RGB: (u8, u8, u8) = (161, 102, 46);
 
 /// Text height: this share of the shortest measured segment…
-const TEXT_SHARE: f64 = 0.20;
+const TEXT_SHARE: f64 = 0.10;
 /// …but never less than this, in metres (short niches, door jambs).
-const TEXT_MIN_M: f64 = 0.08;
+const TEXT_MIN_M: f64 = 0.04;
 
 // ── Segments (host-free) ────────────────────────────────────────────────────
 
@@ -211,8 +211,8 @@ pub fn nearest_corner(survey: &Survey, p: P2, not: usize) -> Option<usize> {
     (0..survey.points.len()).filter(|&k| k != not).min_by(|&x, &y| solve::dist(p, survey.points[x]).total_cmp(&solve::dist(p, survey.points[y])))
 }
 
-/// Height of the measures written on the segments: 20 % of the shortest
-/// measured segment, never below 8 cm. `None` while nothing is measured.
+/// Height of the measures written on the segments: 10 % of the shortest
+/// measured segment, never below 4 cm. `None` while nothing is measured.
 pub fn text_height(segs: &[Seg], saved: &Saved) -> Option<f64> {
     let shortest = segs.iter().filter_map(|s| s.measured(saved)).fold(f64::MAX, f64::min);
     if shortest == f64::MAX {
@@ -771,11 +771,11 @@ mod tests {
         t.set_measure(k, "3,02").unwrap();
         assert_eq!(t.segs[k].measured(&t.saved), Some(3.02));
         assert_eq!(t.colour(&t.segs[k]), GREEN);
-        assert!((text_height(&t.segs, &t.saved).unwrap() - 0.604).abs() < 1e-9);
-        // A short one sets a smaller height, but never below 8 cm.
+        assert!((text_height(&t.segs, &t.saved).unwrap() - 0.302).abs() < 1e-9);
+        // A short one sets a smaller height, but never below 4 cm.
         let j = t.segs.iter().position(|s| s.name == "A–B").unwrap();
         t.set_measure(j, "0.2").unwrap();
-        assert!((text_height(&t.segs, &t.saved).unwrap() - 0.08).abs() < 1e-9);
+        assert!((text_height(&t.segs, &t.saved).unwrap() - 0.04).abs() < 1e-9);
         assert!(t.set_measure(j, "abc").is_err());
         t.set_measure(j, "").unwrap();
         assert_eq!(t.colour(&t.segs[j]), BROWN);

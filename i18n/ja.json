@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE: マニュアルを {} に書き込めません: {e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE: 実測マニュアルを開きました ({})。",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE: マニュアルは {} にありますが開けません ({e})。手動で開いてください。",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… で言語を変更します。",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… で言語を変更します。",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO: 選択した部屋が図面にもうありません。",
  "RV_VANO: answer in the window": "RV_VANO: ウィンドウで回答してください",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO: ダイアログで操作を選んでください (ヘルプは \"使い方\" を開く)",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "マウスで寸法入力 ({done}/{all}): 辺または対角線をクリック (茶色 = 未測定、緑 = 測定済み)。角の近くをクリックすると追加の対角線を引けます。Enter でウィンドウに戻る、Esc で終了",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "{from} からの追加の対角線: もう一方の角をクリック。Enter で取り消し",
  "Measures with the mouse: type the measure in the window": "マウスで寸法入力: ウィンドウに寸法を入力してください",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 マウスで寸法を入力 (図面の辺と対角線をクリック)"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 マウスで寸法を入力 (図面の辺と対角線をクリック)",
+ "◂ Edit measures": "◂ 測定値を編集",
+ "Edit measures": "測定値を編集",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA: 前回の計算の部屋が図面にありません。「部屋: 番号・文字・測定値」で部屋を選び直してください。",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA: 編集できる計算がまだありません。まず「部屋: 番号・文字・測定値」を実行し、▶ 計算 を押してください。",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  これらの部屋の前回の計算結果を置き換えました（Ctrl+Z で戻せます）。",
+ "4b. Editing the measures": "4b. 測定値の編集",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "計算後、結果ウィンドウに「◂ 測定値を編集」ボタンが、リボンに「測定値を編集」(RV_MODIFICA) があります。前回の計算の測定値ウィンドウが入力した内容のまま再び開きます。必要な箇所を直して再度「▶ 計算」を押すと、その部屋の前回の結果（寸法、対角線、表、番号）が削除されて描き直されます（Ctrl+Z で戻せます）。測定値は Open CAD Studio を開いている間保持されます。"
 }

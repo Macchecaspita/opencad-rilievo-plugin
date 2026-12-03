@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE: ръководството не може да бъде записано в {}: {e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE: ръководството за заснемане е отворено ({}).",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE: ръководството е в {}, но не може да бъде отворено ({e}): отворете го ръчно.",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… сменя езика.",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… сменя езика.",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO: избрано помещение вече не е в чертежа.",
  "RV_VANO: answer in the window": "RV_VANO: отговорете в прозореца",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO: изберете какво да направите в диалога (отворете \"Как работи\" за помощ)",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "Мерки с мишката ({done}/{all}): щракнете страна или диагонал (кафяво = за измерване, зелено = измерено). Щракнете близо до ъгъл, за да начертаете допълнителен диагонал. Enter за връщане към прозореца, Esc за изход",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "Допълнителен диагонал от {from}: щракнете другия ъгъл. Enter за отказ",
  "Measures with the mouse: type the measure in the window": "Мерки с мишката: въведете мярката в прозореца",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Въведете мерките с мишката (щракнете страни и диагонали в чертежа)"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Въведете мерките с мишката (щракнете страни и диагонали в чертежа)",
+ "◂ Edit measures": "◂ Редактиране на мерките",
+ "Edit measures": "Редактиране на мерките",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA: помещенията от последното изчисление вече не са в чертежа. Изберете помещенията отново с «Помещения: номера, букви и измервания».",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA: все още няма изчисление за редактиране. Първо изпълнете «Помещения: номера, букви и измервания» и натиснете ▶ Изчисли.",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  Резултатът от предишното изчисление на тези помещения беше заменен (Ctrl+Z връща назад).",
+ "4b. Editing the measures": "4b. Редактиране на мерките",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "След изчисление прозорецът с резултата има бутон \"◂ Редактиране на мерките\", а лентата — «Редактиране на мерките» (RV_MODIFICA): прозорецът с мерките от последното изчисление се отваря отново с всичко въведено. Поправете каквото трябва и натиснете отново \"▶ Изчисли\": предишният резултат за тези помещения (размери, диагонали, таблица, номера) се изтрива и се начертава отново (Ctrl+Z връща назад). Мерките се пазят, докато Open CAD Studio е отворен."
 }

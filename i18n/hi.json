@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE: मैनुअल {} में नहीं लिखा जा सका: {e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE: सर्वे मैनुअल खोला गया ({})।",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE: मैनुअल {} में है पर खुल नहीं सका ({e}): इसे स्वयं खोलें।",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… भाषा बदलता है।",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… भाषा बदलता है।",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO: चुना गया एक कमरा अब ड्रॉइंग में नहीं है।",
  "RV_VANO: answer in the window": "RV_VANO: विंडो में उत्तर दें",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO: संवाद में चुनें कि क्या करना है (सहायता के लिए \"यह कैसे काम करता है\" खोलें)",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "माउस से माप ({done}/{all}): किसी भुजा या विकर्ण पर क्लिक करें (भूरा = मापना है, हरा = मापा गया)। अतिरिक्त विकर्ण खींचने के लिए किसी कोने के पास क्लिक करें। विंडो पर लौटने के लिए Enter, बाहर निकलने के लिए Esc",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "{from} से अतिरिक्त विकर्ण: दूसरे कोने पर क्लिक करें। रद्द करने के लिए Enter",
  "Measures with the mouse: type the measure in the window": "माउस से माप: विंडो में माप लिखें",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 माउस से माप दर्ज करें (ड्रॉइंग में भुजाओं और विकर्णों पर क्लिक करें)"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 माउस से माप दर्ज करें (ड्रॉइंग में भुजाओं और विकर्णों पर क्लिक करें)",
+ "◂ Edit measures": "◂ माप संपादित करें",
+ "Edit measures": "माप संपादित करें",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA: पिछली गणना के कमरे अब ड्रॉइंग में नहीं हैं। «कमरे: संख्या, अक्षर और माप» से कमरे फिर से चुनें।",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA: अभी संपादित करने के लिए कोई गणना नहीं है। पहले «कमरे: संख्या, अक्षर और माप» चलाएँ और ▶ गणना करें दबाएँ।",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  इन कमरों की पिछली गणना का परिणाम बदल दिया गया (वापस जाने के लिए Ctrl+Z)।",
+ "4b. Editing the measures": "4b. माप संपादित करना",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "गणना के बाद परिणाम विंडो में \"◂ माप संपादित करें\" बटन और रिबन में «माप संपादित करें» (RV_MODIFICA) होता है: पिछली गणना की माप विंडो आपके लिखे सब कुछ के साथ फिर से खुलती है। जो ज़रूरी हो सुधारें और फिर से \"▶ गणना करें\" दबाएँ: उन कमरों का पिछला परिणाम (आयाम, विकर्ण, तालिका, संख्याएँ) मिटाकर फिर से बनाया जाता है (वापस जाने के लिए Ctrl+Z)। Open CAD Studio खुला रहने तक माप सुरक्षित रहते हैं।"
 }

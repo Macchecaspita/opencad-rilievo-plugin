@@ -3196,6 +3196,26 @@ pub fn guide_sections() -> Vec<(&'static str, &'static str)> {
             ),
         ),
         (
+            tr!("4b. Modificare le misure", "4b. Editing the measures", "4b. Modificar las medidas", "4b. Modifier les mesures", "4b. Ölçüleri düzenleme", "4b. Editar as medidas", "4b. Edycja pomiarów"),
+            tr!(
+                "Dopo il calcolo, la finestra del risultato ha il pulsante \"◂ Modifica misure\" e la barra ha «Modifica misure» \
+                 (RV_MODIFICA): si riapre la finestra delle misure dell'ultimo calcolo con tutto quello che avevi scritto. \
+                 Correggi quello che serve e premi di nuovo \"▶ Calcola\": il risultato precedente di quei vani (quote, \
+                 diagonali, tabella, numeri) viene cancellato e ridisegnato (Ctrl+Z torna indietro). Le misure restano in \
+                 memoria finché Open CAD Studio è aperto.",
+                "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» \
+                 (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct \
+                 what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, \
+                 table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD \
+                 Studio stays open.",
+                "Tras el cálculo, la ventana del resultado tiene el botón \"◂ Modificar medidas\" y la cinta tiene «Modificar medidas» (RV_MODIFICA): se vuelve a abrir la ventana de medidas del último cálculo con todo lo que había escrito. Corrija lo necesario y pulse de nuevo \"▶ Calcular\": el resultado anterior de esas estancias (cotas, diagonales, tabla, números) se borra y se vuelve a dibujar (Ctrl+Z vuelve atrás). Las medidas se conservan mientras Open CAD Studio esté abierto.",
+                "Après le calcul, la fenêtre du résultat a le bouton \"◂ Modifier les mesures\" et le ruban a « Modifier les mesures » (RV_MODIFICA) : la fenêtre des mesures du dernier calcul se rouvre avec tout ce que vous aviez saisi. Corrigez ce qu'il faut et appuyez de nouveau sur \"▶ Calculer\" : le résultat précédent de ces pièces (cotes, diagonales, tableau, numéros) est effacé et redessiné (Ctrl+Z revient en arrière). Les mesures sont gardées tant qu'Open CAD Studio reste ouvert.",
+                "Hesaptan sonra sonuç penceresinde \"◂ Ölçüleri düzenle\" düğmesi, şeritte de «Ölçüleri düzenle» (RV_MODIFICA) bulunur: son hesabın ölçü penceresi yazdığınız her şeyle yeniden açılır. Gerekeni düzeltip yeniden \"▶ Hesapla\" düğmesine basın: bu odaların önceki sonucu (ölçüler, köşegenler, tablo, numaralar) silinir ve yeniden çizilir (Ctrl+Z geri döner). Ölçüler Open CAD Studio açık kaldıkça saklanır.",
+                "Depois do cálculo, a janela do resultado tem o botão \"◂ Editar medidas\" e a faixa tem «Editar medidas» (RV_MODIFICA): a janela das medidas do último cálculo reabre-se com tudo o que tinha escrito. Corrija o que for preciso e prima de novo \"▶ Calcular\": o resultado anterior desses compartimentos (cotas, diagonais, tabela, números) é apagado e redesenhado (Ctrl+Z volta atrás). As medidas ficam guardadas enquanto o Open CAD Studio estiver aberto.",
+                "Po obliczeniu okno wyniku ma przycisk \"◂ Edytuj pomiary\", a wstążka przycisk «Edytuj pomiary» (RV_MODIFICA): okno pomiarów ostatniego obliczenia otwiera się ponownie ze wszystkim, co wpisano. Popraw, co trzeba, i ponownie naciśnij \"▶ Oblicz\": poprzedni wynik tych pomieszczeń (wymiary, przekątne, tabela, numery) zostaje usunięty i narysowany od nowa (Ctrl+Z cofa). Pomiary są pamiętane, dopóki Open CAD Studio jest otwarte.",
+            ),
+        ),
+        (
             tr!("5. Porte e finestre nei muri", "5. Doors and windows in the walls", "5. Puertas y ventanas en los muros", "5. Portes et fenêtres dans les murs", "5. Duvarlarda kapılar ve pencereler", "5. Portas e janelas nas paredes", "5. Drzwi i okna w ścianach"),
             tr!(
                 "A disegno finito, \"Porte e finestre\" apre il foro nel muro: scegli porta o finestra, larghezza e \
@@ -3250,13 +3270,13 @@ pub fn guide_sections() -> Vec<(&'static str, &'static str)> {
         (
             tr!("Comandi", "Commands", "Comandos", "Commandes", "Komutlar", "Comandos", "Polecenia"),
             tr!(
-                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… cambia la lingua.",
-                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.",
-                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… cambia el idioma.",
-                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE ; RV_LANG AUTO|it|en|de|zh-CN|… change la langue.",
-                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… dili değiştirir.",
-                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… muda o idioma.",
-                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… zmienia język.",
+                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… cambia la lingua.",
+                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.",
+                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… cambia el idioma.",
+                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE ; RV_LANG AUTO|it|en|de|zh-CN|… change la langue.",
+                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… dili değiştirir.",
+                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… muda o idioma.",
+                "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… zmienia język.",
             ),
         ),
     ]

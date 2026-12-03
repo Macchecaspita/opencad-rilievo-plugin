@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE：无法将手册写入 {}：{e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE：已打开测量手册（{}）。",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE：手册位于 {}，但无法打开（{e}）：请手动打开。",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE；RV_LANG AUTO|it|en|de|zh-CN|… 切换语言。",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE；RV_LANG AUTO|it|en|de|zh-CN|… 切换语言。",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO：所选房间已不在图纸中。",
  "RV_VANO: answer in the window": "RV_VANO：请在窗口中回答",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO：请在对话框中选择要做的事（打开 \"使用方法\" 查看帮助）",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "用鼠标输入尺寸（{done}/{all}）：单击一条边或对角线（棕色 = 待测，绿色 = 已测）。在角点附近单击可绘制额外的对角线。按 Enter 返回窗口，按 Esc 退出",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "从 {from} 起的额外对角线：单击另一个角点。按 Enter 取消",
  "Measures with the mouse: type the measure in the window": "用鼠标输入尺寸：在窗口中输入尺寸",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 用鼠标输入尺寸（在图中单击边和对角线）"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 用鼠标输入尺寸（在图中单击边和对角线）",
+ "◂ Edit measures": "◂ 修改测量",
+ "Edit measures": "修改测量",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA：上次计算的房间已不在图中。请用«房间：编号、字母和测量»重新选择房间。",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA：还没有可修改的计算。请先运行«房间：编号、字母和测量»并按 ▶ 计算。",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  这些房间上次计算的结果已被替换（Ctrl+Z 可撤回）。",
+ "4b. Editing the measures": "4b. 修改测量",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "计算后，结果窗口有\"◂ 修改测量\"按钮，功能区有«修改测量»（RV_MODIFICA）：上次计算的测量窗口会带着您输入的全部内容重新打开。改好需要的地方后再次按\"▶ 计算\"：这些房间的上次结果（尺寸、对角线、表格、编号）会被删除并重新绘制（Ctrl+Z 可撤回）。只要 Open CAD Studio 未关闭，测量值都会保留。"
 }

@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE: das Handbuch kann nicht nach {} geschrieben werden: {e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE: Aufmaß-Handbuch geöffnet ({}).",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE: das Handbuch liegt in {}, kann aber nicht geöffnet werden ({e}): Öffnen Sie es von Hand.",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… ändert die Sprache.",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… ändert die Sprache.",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO: ein gewählter Raum ist nicht mehr in der Zeichnung.",
  "RV_VANO: answer in the window": "RV_VANO: Antworten Sie im Fenster",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO: Wählen Sie im Dialog, was zu tun ist (öffnen Sie \"So geht es\" für Hilfe)",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "Maße mit der Maus ({done}/{all}): klicken Sie eine Seite oder Diagonale an (braun = zu messen, grün = gemessen). Klick nahe einer Ecke zeichnet eine zusätzliche Diagonale. Enter zurück zum Fenster, Esc zum Verlassen",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "Zusätzliche Diagonale von {from}: klicken Sie die andere Ecke an. Enter zum Verwerfen",
  "Measures with the mouse: type the measure in the window": "Maße mit der Maus: geben Sie das Maß im Fenster ein",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Maße mit der Maus eingeben (Seiten und Diagonalen in der Zeichnung anklicken)"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Maße mit der Maus eingeben (Seiten und Diagonalen in der Zeichnung anklicken)",
+ "◂ Edit measures": "◂ Maße bearbeiten",
+ "Edit measures": "Maße bearbeiten",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA: Die Räume der letzten Berechnung sind nicht mehr in der Zeichnung. Wählen Sie die Räume erneut mit «Räume: Nummern, Buchstaben und Maße».",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA: Es gibt noch keine Berechnung zum Bearbeiten. Führen Sie zuerst «Räume: Nummern, Buchstaben und Maße» aus und drücken Sie ▶ Berechnen.",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  Das Ergebnis der vorherigen Berechnung dieser Räume wurde ersetzt (Strg+Z geht zurück).",
+ "4b. Editing the measures": "4b. Maße bearbeiten",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "Nach einer Berechnung hat das Ergebnisfenster die Schaltfläche \"◂ Maße bearbeiten\" und das Menüband «Maße bearbeiten» (RV_MODIFICA): Das Maßfenster der letzten Berechnung öffnet sich wieder mit allem, was Sie eingegeben haben. Korrigieren Sie, was nötig ist, und drücken Sie erneut \"▶ Berechnen\": Das vorherige Ergebnis dieser Räume (Bemaßungen, Diagonalen, Tabelle, Nummern) wird gelöscht und neu gezeichnet (Strg+Z geht zurück). Die Maße bleiben erhalten, solange Open CAD Studio geöffnet ist."
 }

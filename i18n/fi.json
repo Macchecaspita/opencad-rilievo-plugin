@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE: käsikirjaa ei voi kirjoittaa kohteeseen {}: {e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE: mittauskäsikirja avattu ({}).",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE: käsikirja on kohteessa {}, mutta sitä ei voi avata ({e}): avaa se käsin.",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… vaihtaa kielen.",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… vaihtaa kielen.",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO: valittu huone ei ole enää piirustuksessa.",
  "RV_VANO: answer in the window": "RV_VANO: vastaa ikkunassa",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO: valitse valintaikkunassa, mitä tehdään (avaa \"Näin se toimii\" ohjeeksi)",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "Mitat hiirellä ({done}/{all}): napsauta sivua tai lävistäjää (ruskea = mitattava, vihreä = mitattu). Napsauta kulman lähellä piirtääksesi ylimääräisen lävistäjän. Enter palaa ikkunaan, Esc lopettaa",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "Ylimääräinen lävistäjä kulmasta {from}: napsauta toista kulmaa. Enter peruu",
  "Measures with the mouse: type the measure in the window": "Mitat hiirellä: kirjoita mitta ikkunaan",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Syötä mitat hiirellä (napsauta sivuja ja lävistäjiä piirustuksessa)"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Syötä mitat hiirellä (napsauta sivuja ja lävistäjiä piirustuksessa)",
+ "◂ Edit measures": "◂ Muokkaa mittoja",
+ "Edit measures": "Muokkaa mittoja",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA: viimeisen laskennan huoneet eivät ole enää piirustuksessa. Valitse huoneet uudelleen painikkeella «Huoneet: numerot, kirjaimet ja mitat».",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA: muokattavaa laskentaa ei vielä ole. Suorita ensin «Huoneet: numerot, kirjaimet ja mitat» ja paina ▶ Laske.",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  Näiden huoneiden edellisen laskennan tulos korvattiin (Ctrl+Z palaa takaisin).",
+ "4b. Editing the measures": "4b. Mittojen muokkaus",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "Laskennan jälkeen tulosikkunassa on painike \"◂ Muokkaa mittoja\" ja valintanauhassa «Muokkaa mittoja» (RV_MODIFICA): viimeisen laskennan mittaikkuna avautuu uudelleen kaikkine kirjoittamiesi tietojen kanssa. Korjaa tarvittava ja paina uudelleen \"▶ Laske\": näiden huoneiden edellinen tulos (mitoitukset, lävistäjät, taulukko, numerot) poistetaan ja piirretään uudelleen (Ctrl+Z palaa takaisin). Mitat säilyvät niin kauan kuin Open CAD Studio on auki."
 }

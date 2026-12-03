@@ -156,7 +156,7 @@
  "RV_MANUALE: cannot write the manual to {}: {e}": "RV_MANUALE: a kézikönyv nem írható ide: {}: {e}",
  "RV_MANUALE: surveying manual opened ({}).": "RV_MANUALE: felmérési kézikönyv megnyitva ({}).",
  "RV_MANUALE: the manual is at {} but cannot be opened ({e}): open it by hand.": "RV_MANUALE: a kézikönyv itt van: {}, de nem nyitható meg ({e}): nyissa meg kézzel.",
- "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; az RV_LANG AUTO|it|en|de|zh-CN|… nyelvet vált.",
+ "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; RV_LANG AUTO|it|en|de|zh-CN|… changes the language.": "RV_PERIMETRO, RV_SPESSORI, RV_VANO, RV_MODIFICA, RV_LIBRETTO, RV_APPLICA, RV_GUIDE, RV_MANUALE; az RV_LANG AUTO|it|en|de|zh-CN|… nyelvet vált.",
  "RV_VANO: a chosen room is no longer in the drawing.": "RV_VANO: egy kiválasztott helyiség már nincs a rajzon.",
  "RV_VANO: answer in the window": "RV_VANO: válaszoljon az ablakban",
  "RV_VANO: choose what to do in the dialog (open \"How it works\" for help)": "RV_VANO: válassza ki a párbeszédablakban, mit tegyen (súgóért nyissa meg az \"Így működik\" részt)",
@@ -351,5 +351,12 @@
  "Measures with the mouse ({done}/{all}): click a side or a diagonal (brown = to measure, green = measured). Click near a corner to trace an extra diagonal. Enter to go back to the window, Esc to leave": "Méretek egérrel ({done}/{all}): kattintson egy oldalra vagy átlóra (barna = mérendő, zöld = mért). Sarok közelében kattintva további átlót húzhat. Enter vissza az ablakhoz, Esc kilépés",
  "Extra diagonal from {from}: click the other corner. Enter to drop it": "További átló innen: {from}: kattintson a másik sarokra. Enter az elvetéshez",
  "Measures with the mouse: type the measure in the window": "Méretek egérrel: írja be a méretet az ablakba",
- "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Méretek megadása egérrel (kattintson az oldalakra és átlókra a rajzon)"
+ "🖱 Enter the measures with the mouse (click sides and diagonals in the drawing)": "🖱 Méretek megadása egérrel (kattintson az oldalakra és átlókra a rajzon)",
+ "◂ Edit measures": "◂ Méretek szerkesztése",
+ "Edit measures": "Méretek szerkesztése",
+ "RV_MODIFICA: the rooms of the last calculation are no longer in the drawing. Choose the rooms again with «Rooms: numbers, letters and measures».": "RV_MODIFICA: az utolsó számítás helyiségei már nincsenek a rajzon. Válassza ki újra a helyiségeket a «Helyiségek: számok, betűk és méretek» gombbal.",
+ "RV_MODIFICA: there is no calculation to edit yet. First run «Rooms: numbers, letters and measures» and press ▶ Compute.": "RV_MODIFICA: még nincs szerkeszthető számítás. Először futtassa a «Helyiségek: számok, betűk és méretek» parancsot, és nyomja meg a ▶ Számítás gombot.",
+ "  The result of the previous calculation of these rooms was replaced (Ctrl+Z to go back).": "  E helyiségek előző számításának eredménye lecserélve (Ctrl+Z visszalép).",
+ "4b. Editing the measures": "4b. A méretek szerkesztése",
+ "After a calculation, the result window has the \"◂ Edit measures\" button and the ribbon has «Edit measures» (RV_MODIFICA): the measures window of the last calculation reopens with everything you typed. Correct what you need and press \"▶ Compute\" again: the previous result of those rooms (dimensions, diagonals, table, numbers) is deleted and drawn again (Ctrl+Z goes back). The measures are kept while Open CAD Studio stays open.": "Számítás után az eredményablakban ott a \"◂ Méretek szerkesztése\" gomb, a szalagon pedig a «Méretek szerkesztése» (RV_MODIFICA): az utolsó számítás méretablaka újra megnyílik mindazzal, amit beírt. Javítsa, amit kell, és nyomja meg újra a \"▶ Számítás\" gombot: e helyiségek előző eredménye (méretezések, átlók, táblázat, számok) törlődik és újrarajzolódik (Ctrl+Z visszalép). A méretek megmaradnak, amíg az Open CAD Studio nyitva van."
 }
