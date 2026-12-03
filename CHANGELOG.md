@@ -12,6 +12,12 @@ del rilascio.
 
 ## [Non rilasciato]
 
+## [0.16.0] - 2026-12-03
+
+> **Progetto hobbistico, realizzato per divertimento e non adatto a un uso
+> professionale.** Fornito così com'è, senza garanzie: l'autore non si assume alcuna
+> responsabilità per il suo uso né per i risultati. Versione di prova.
+
 ### Aggiunto
 - **Modifica misure** (`RV_MODIFICA`): dopo il calcolo, il pulsante «◂ Modifica
   misure» nella finestra del risultato (e il nuovo pulsante sulla barra) riapre la
