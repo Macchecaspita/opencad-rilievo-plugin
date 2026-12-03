@@ -12,6 +12,12 @@ del rilascio.
 
 ## [Non rilasciato]
 
+## [0.17.0] - 2026-12-03
+
+> **Progetto hobbistico, realizzato per divertimento e non adatto a un uso
+> professionale.** Fornito così com'è, senza garanzie: l'autore non si assume alcuna
+> responsabilità per il suo uso né per i risultati. Versione di prova.
+
 ### Modificato
 - **Spessori tramezze** (`RV_TRAMEZZE`): ora si selezionano due linee, prima il
   lato del vano da spostare (verde), poi la linea di fronte che resta ferma
