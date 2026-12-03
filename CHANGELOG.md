@@ -12,6 +12,18 @@ del rilascio.
 
 ## [Non rilasciato]
 
+## [0.17.1] - 2026-12-03
+
+> **Progetto hobbistico, realizzato per divertimento e non adatto a un uso
+> professionale.** Fornito così com'è, senza garanzie: l'autore non si assume alcuna
+> responsabilità per il suo uso né per i risultati. Versione di prova.
+
+### Modificato
+- **Manuali di rilievo** (PDF in 23 lingue, anche quelli dentro il plugin,
+  `RV_MANUALE`): nuovo paragrafo «Modificare le misure» (0.16.0), testi delle
+  misure col mouse alti il 10 % (minimo 4 cm) e nuovo flusso di «Spessori
+  tramezze» con la selezione delle due linee e la distanza misurata (0.17.0).
+
 ## [0.17.0] - 2026-12-03
 
 > **Progetto hobbistico, realizzato per divertimento e non adatto a un uso
