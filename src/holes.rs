@@ -782,7 +782,7 @@ pub fn rings(host: &dyn HostApi) -> Vec<Ring> {
 }
 
 /// Every straight piece of line that can be a wall face.
-fn faces(host: &dyn HostApi) -> Vec<Face> {
+pub fn faces(host: &dyn HostApi) -> Vec<Face> {
     let mut out = Vec::new();
     for e in host.document().entities() {
         if excluded(&e.common().layer) {
