@@ -12,6 +12,20 @@ del rilascio.
 
 ## [Non rilasciato]
 
+## [0.17.2] - 2026-12-07
+
+> **Progetto hobbistico, realizzato per divertimento e non adatto a un uso
+> professionale.** Fornito così com'è, senza garanzie: l'autore non si assume alcuna
+> responsabilità per il suo uso né per i risultati. Versione di prova.
+
+### Modificato
+- Compilato per **Open CAD Studio v2026.49** (API dei plugin 46): Open CAD
+  Studio carica solo i plugin compilati con la sua stessa versione dei tipi del
+  disegno, quindi la 0.17.1 non va con la v2026.49. Serve Open CAD Studio
+  v2026.49 o successiva. Nessun cambiamento nelle funzioni del plugin.
+- La scheda della barra multifunzione ora prende il nome nella lingua
+  dell'interfaccia («Rilievo», «Survey», …) invece del nome fisso del plugin.
+
 ## [0.17.1] - 2026-12-03
 
 > **Progetto hobbistico, realizzato per divertimento e non adatto a un uso
