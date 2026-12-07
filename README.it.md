@@ -164,6 +164,8 @@ scripts/release.ps1  pubblicazione di una nuova versione
 icons/           icone SVG della scheda
 ```
 
+Autore: Macchecaspita.
+
 Licenza GPL-3.0-only, la stessa di `ocs_plugin_api`, l'interfaccia per i plugin
 di Open CAD Studio (il programma invece è GPL-3.0-or-later). La libreria
 compilata contiene anche altre librerie open source: le loro licenze sono in

@@ -2,6 +2,7 @@
 name = "tr_macro"
 version = "0.1.0"
 edition = "2021"
+authors = ["Macchecaspita"]
 description = "Room Survey: pick a message's form for the interface language, the extra languages read from i18n/<code>.json at build time."
 license = "GPL-3.0-only"
 publish = false
