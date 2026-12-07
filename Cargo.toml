@@ -1,6 +1,6 @@
 [package]
 name = "opencad-rilievo-plugin"
-version = "0.17.1"
+version = "0.17.2"
 edition = "2021"
 description = "Room Survey add-on for Open CAD Studio — adjust a room drawn by eye to the measured sides and diagonals (least squares), with dimensions and a table of residuals."
 license = "GPL-3.0-only"
@@ -12,13 +12,13 @@ repository = "https://github.com/Macchecaspita/opencad-rilievo-plugin"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# Pinned to the v2026.48 release tag commit (Plugin API 33).
+# Pinned to the v2026.49 release tag commit (Plugin API 46).
 # The host refuses a plugin whose codec types differ from its own, so a build
 # works only with the CAD release it was pinned to. To target a newer Open CAD
 # Studio release, replace `rev` with that release tag's commit
 # (`git ls-remote --tags https://github.com/HakanSeven12/OpenCADStudio`) and
 # update `api_version` in plugin.toml to the API_VERSION it exports.
-ocs_plugin_api = { git = "https://github.com/HakanSeven12/OpenCADStudio", rev = "fe7adfcef1475a785961500cdce7965ce2fb0a2a", features = ["host"] }
+ocs_plugin_api = { git = "https://github.com/HakanSeven12/OpenCADStudio", rev = "b261dd3cec12fae011c9560deeac9fa09ecbc1a7", features = ["host"] }
 # Reads Open CAD Studio's settings.json to follow its interface language.
 serde_json = "1"
 # tr!: the other languages from i18n/<code>.json, at build time.
