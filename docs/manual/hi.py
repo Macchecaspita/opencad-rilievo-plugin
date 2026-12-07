@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual texts — हिन्दी (मशीनी अनुवाद)."""
 
 OUT = "manual_hi.pdf"

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual texts — Suomi (konekäännös)."""
 
 OUT = "manual_fi.pdf"

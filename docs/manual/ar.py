@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual texts — العربية (ترجمة آلية)."""
 
 OUT = "manual_ar.pdf"

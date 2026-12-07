@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! One survey: one or more rooms, the names of their corners, and the
 //! measures typed in the dialog. Host-free, so it is unit-tested alone.
 //!

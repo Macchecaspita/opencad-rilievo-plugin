@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Command dispatch: the glue between the host and the survey maths.
 //!
 //! `RV_VANO` picks one or more rooms and opens the measures dialog; the

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual texts — Tiếng Việt (dịch máy)."""
 
 OUT = "manual_vi.pdf"

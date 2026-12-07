@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Textes du manuel — français."""
 
 OUT = "manual_fr.pdf"

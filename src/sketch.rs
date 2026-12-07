@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! The sketch in the result window: the computed rooms with every measure
 //! drawn in the colour of its residual, so the one to measure again shows
 //! at a glance. Host-free SVG text, unit-tested alone.

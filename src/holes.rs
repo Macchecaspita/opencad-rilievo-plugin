@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Doors and windows cut into the walls of the finished drawing (button
 //! "Doors and windows", `RV_FORO`).
 //!

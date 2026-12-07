@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual texts — 日本語 (機械翻訳)."""
 
 OUT = "manual_ja.pdf"

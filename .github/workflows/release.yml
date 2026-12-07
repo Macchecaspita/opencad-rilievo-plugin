@@ -1,6 +1,7 @@
 # Push a tag `v*` to publish a release the Open CAD Studio Plugin Manager
 # can install: one library per platform (the platform in the asset name)
-# plus plugin.toml.
+# plus plugin.toml and the licences of the libraries built in
+# (THIRD_PARTY_LICENSES.txt).
 name: Release
 
 on:
@@ -62,6 +63,14 @@ jobs:
           c=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
           [ "$p" = "$tag" ] || { echo "::error::plugin.toml version $p != tag $GITHUB_REF_NAME"; exit 1; }
           [ "$c" = "$tag" ] || { echo "::error::Cargo.toml version $c != tag $GITHUB_REF_NAME"; exit 1; }
+      - name: Install the pinned toolchain
+        run: rustup toolchain install "$(grep -m1 '^channel' rust-toolchain.toml | cut -d'"' -f2)" --profile minimal
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about
+      - name: Licences of the libraries built into the plugin
+        # MIT, Apache, MPL… ask their notices to go with every binary copy.
+        run: cargo about generate --locked --fail -o THIRD_PARTY_LICENSES.txt licenses/about.hbs
       - name: Release notes from CHANGELOG.md
         run: |
           tag="${GITHUB_REF_NAME#v}"
@@ -94,7 +103,7 @@ jobs:
           for a in opencad.rilievovani-linux-x86_64.so opencad.rilievovani-macos-aarch64.dylib; do
             [ -f "dist/$a" ] || echo "::warning::$a was not built and is missing from this release"
           done
-          cp plugin.toml dist/
+          cp plugin.toml THIRD_PARTY_LICENSES.txt dist/
           # Versions 0.x are marked "in fase di test" in the title.
           title="Room Survey ${GITHUB_REF_NAME}"
           case "$GITHUB_REF_NAME" in v0.*) title="$title (versione di test)";; esac

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! `tr_impl!(it, en, es, fr, tr, pt, pl)`: the seven forms written in the
 //! source, plus the other languages of Open CAD Studio read at build time
 //! from `i18n/<code>.json` (an object: English text → translated text).

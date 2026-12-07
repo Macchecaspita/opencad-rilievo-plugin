@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual texts — Български (машинен превод)."""
 
 OUT = "manual_bg.pdf"

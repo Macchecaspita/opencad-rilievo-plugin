@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Rooms fitted to the walls: onto the inner face of the outer walls once
 //! their thicknesses are given (button 2), and one against the other across
 //! a partition (button "Partition thicknesses", `RV_TRAMEZZE`).

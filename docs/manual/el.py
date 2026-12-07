@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual texts — Ελληνικά (μηχανική μετάφραση)."""
 
 OUT = "manual_el.pdf"

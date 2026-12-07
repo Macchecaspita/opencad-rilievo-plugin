@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual texts — 한국어 (기계 번역)."""
 
 OUT = "manual_ko.pdf"

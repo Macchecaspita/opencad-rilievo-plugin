@@ -1,4 +1,5 @@
-﻿<#
+﻿# SPDX-License-Identifier: GPL-3.0-only
+<#
 .SYNOPSIS
     Pubblica una nuova versione di Rilievo Vani.
 

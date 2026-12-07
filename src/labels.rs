@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Where to write the corner letters so they never cover each other.
 //!
 //! Each letter first tries its natural place, just inside the corner on the
