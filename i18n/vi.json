@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "Độ dày tường ngăn: chọn đường thứ hai, đường đối diện giữ nguyên (màu cam), song song với đường thứ nhất. Enter để quay lại đường thứ nhất",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ Hai đường không song song (lệch hơn 20°): hãy chọn đường thứ hai khác",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "Khoảng cách hiện tại giữa hai đường: {gap}. Nhập khoảng cách bạn đã đo giữa chúng: đường thứ nhất (cạnh của phòng) trở nên song song với đường thứ hai, ở khoảng cách này (các góc được tính lại với các cạnh kế bên). Đường thứ hai giữ nguyên.",
- "Measured distance": "Khoảng cách đã đo"
+ "Measured distance": "Khoảng cách đã đo",
+ "AREAS, PERIMETERS AND VOLUMES": "DIỆN TÍCH, CHU VI VÀ THỂ TÍCH",
+ "Area m²": "Diện tích m²",
+ "Areas table": "Bảng diện tích",
+ "Height m": "Chiều cao m",
+ "Perimeter m": "Chu vi m",
+ "Room height (optional, for the volume)": "Chiều cao phòng (tùy chọn, để tính thể tích)",
+ "SURVEY — areas": "KHẢO SÁT — diện tích",
+ "Surveyed room": "Phòng đã khảo sát",
+ "Total": "Tổng",
+ "Volume m³": "Thể tích m³",
+ "no extra measure: residuals cannot be computed": "không có số đo thừa: không tính được sai số",
+ "over {t}: measure again": "trên {t}: đo lại",
+ "residual ≤ {half}": "sai số ≤ {half}",
+ "residual ≤ {t}": "sai số ≤ {t}"
 }

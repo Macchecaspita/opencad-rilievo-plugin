@@ -17,7 +17,7 @@
 
 use ocs_plugin_api::host::{BuiltinPlugin, HostApi};
 use ocs_plugin_api::manifest::{ApiVersion, PluginManifest};
-use ocs_plugin_api::ribbon::CadModule;
+use ocs_plugin_api::ribbon::{CadModule, ContextualTab, RibbonTab};
 
 #[macro_use]
 pub mod i18n;
@@ -26,7 +26,9 @@ pub mod holes;
 pub mod labels;
 pub mod mouse;
 pub mod partitions;
+pub mod persist;
 mod ribbon;
+pub mod sketch;
 pub mod solve;
 pub mod survey;
 pub mod tools;
@@ -41,10 +43,10 @@ static MANIFEST: PluginManifest = PluginManifest {
     version: env!("CARGO_PKG_VERSION"),
     description: "Room survey: adjust a room drawn by eye to the measured sides and diagonals \
                   (least squares), with residuals, dimensions and a table of measures. \
-                  English and Italian.",
+                  In the 23 languages of Open CAD Studio.",
     api_version: ApiVersion::CURRENT,
     ribbon_order: 61,
-    xdata_apps: &[],
+    xdata_apps: &[persist::APP],
     command_prefixes: &["RV_"],
 };
 
@@ -61,6 +63,14 @@ impl BuiltinPlugin for RilievoPlugin {
 
     fn dispatch(&self, host: &mut dyn HostApi, cmd: &str) -> bool {
         commands::handle(host, cmd)
+    }
+
+    /// «Surveyed room»: shown while a room of a calculation is selected.
+    fn ribbon_tabs(&self) -> Vec<RibbonTab> {
+        vec![RibbonTab {
+            module: Box::new(ribbon::VanoModule),
+            contextual: Some(ContextualTab { xdata_app: persist::APP.to_string(), value_prefix: Some(persist::TAG.to_string()) }),
+        }]
     }
 }
 

@@ -34,8 +34,14 @@ dialog has its own help ("How to measure").
 Known angles and horizontal / vertical sides can replace diagonals
 (**constraints**); **doors and windows** are placed on the sides, and a **shared
 door** written in both rooms with the wall thickness links them by itself. Inside
-each room only its number is written; the **areas in m²** are in the result
-window and in the measures book.
+each room only its number is written; the **areas in m²**, perimeters and, with
+the room height, **volumes** go in a table beside the drawing, in the result
+window and in the measures book. The result window also shows a **sketch** of
+the rooms with every measure coloured by its residual (green, orange, red).
+
+The measures are **saved in the drawing**: «Edit measures» works after the
+drawing is closed and opened again. Selecting a surveyed room shows the
+**Surveyed room** ribbon tab (Edit measures, Doors and windows, Measures book).
 
 Compute moves the room polylines to the computed shape (Ctrl+Z undoes it). Layer
 **RILIEVO_QUOTE** gets
@@ -44,7 +50,7 @@ length and a *measured / computed / residual* table, with residuals over the
 tolerance in red.
 
 Commands: `RV_PERIMETRO` (outer perimeter), `RV_SPESSORI` (outer wall thicknesses; on Enter the room sides near the inner face of the walls go onto it), `RV_TRAMEZZE` (partition thicknesses: select the room side to move, then the facing line that stays put, and type the distance measured between them; the first goes parallel to the second at that distance),
-`RV_VANO` (rooms: numbers, letters, measures), `RV_MODIFICA` (edit measures: reopens the measures of the last calculation; the new Compute replaces its result), `RV_ETICHETTE` (corner letters only),
+`RV_VANO` (rooms: numbers, letters, measures), `RV_MODIFICA` (edit measures: reopens the measures of the selected surveyed room, or of the last calculation; the new Compute replaces its result), `RV_ETICHETTE` (corner letters only),
 `RV_APPLICA` (move the original rooms to the result), `RV_FORO` (doors and windows cut into the walls of the finished drawing, with a width/height label outside the building), `RV_LIBRETTO` (measures book), `RV_GUIDE`, `RV_MANUALE` (surveying manual, PDF), `RV_LANG <code>|AUTO`.
 
 The interface and the PDF manual are in the same 23 languages as Open CAD

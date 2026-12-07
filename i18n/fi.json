@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "Väliseinien paksuudet: valitse toinen viiva, vastapäinen, joka pysyy paikallaan (oranssi), ensimmäisen suuntainen. Enter palaa ensimmäiseen",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ Viivat eivät ole yhdensuuntaiset (yli 20° ero): valitse toinen toinen viiva",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "Viivojen nykyinen etäisyys: {gap}. Kirjoita niiden välillä mittaamasi etäisyys: ensimmäinen viiva (tilan sivu) tulee toisen suuntaiseksi tälle etäisyydelle (kulmat lasketaan uudelleen viereisten sivujen kanssa). Toinen viiva pysyy paikallaan.",
- "Measured distance": "Mitattu etäisyys"
+ "Measured distance": "Mitattu etäisyys",
+ "AREAS, PERIMETERS AND VOLUMES": "PINTA-ALAT, PIIRIT JA TILAVUUDET",
+ "Area m²": "Pinta-ala m²",
+ "Areas table": "Pinta-alataulukko",
+ "Height m": "Korkeus m",
+ "Perimeter m": "Piiri m",
+ "Room height (optional, for the volume)": "Huoneen korkeus (valinnainen, tilavuutta varten)",
+ "SURVEY — areas": "MITTAUS — pinta-alat",
+ "Surveyed room": "Mitattu huone",
+ "Total": "Yhteensä",
+ "Volume m³": "Tilavuus m³",
+ "no extra measure: residuals cannot be computed": "ei ylimääräistä mittaa: jäännöksiä ei voi laskea",
+ "over {t}: measure again": "yli {t}: mittaa uudelleen",
+ "residual ≤ {half}": "jäännös ≤ {half}",
+ "residual ≤ {t}": "jäännös ≤ {t}"
 }

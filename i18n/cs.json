@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "Tloušťky příček: vyberte druhou čáru, protější, která zůstane na místě (oranžově), rovnoběžnou s první. Enter pro návrat k první",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ Obě čáry nejsou rovnoběžné (svírají více než 20°): vyberte jinou druhou čáru",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "Současná vzdálenost mezi oběma čarami: {gap}. Zadejte vzdálenost, kterou jste mezi nimi naměřili: první čára (strana místnosti) se stane rovnoběžnou s druhou v této vzdálenosti (rohy se znovu určí se sousedními stranami). Druhá čára zůstane na místě.",
- "Measured distance": "Naměřená vzdálenost"
+ "Measured distance": "Naměřená vzdálenost",
+ "AREAS, PERIMETERS AND VOLUMES": "PLOCHY, OBVODY A OBJEMY",
+ "Area m²": "Plocha m²",
+ "Areas table": "Tabulka ploch",
+ "Height m": "Výška m",
+ "Perimeter m": "Obvod m",
+ "Room height (optional, for the volume)": "Výška místnosti (nepovinná, pro objem)",
+ "SURVEY — areas": "ZAMĚŘENÍ — plochy",
+ "Surveyed room": "Zaměřená místnost",
+ "Total": "Celkem",
+ "Volume m³": "Objem m³",
+ "no extra measure: residuals cannot be computed": "žádná nadbytečná míra: odchylky nelze spočítat",
+ "over {t}: measure again": "nad {t}: změřit znovu",
+ "residual ≤ {half}": "odchylka ≤ {half}",
+ "residual ≤ {t}": "odchylka ≤ {t}"
 }

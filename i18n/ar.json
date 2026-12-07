@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "سماكات الجدران الفاصلة: اختر الخط الثاني، المقابل الذي يبقى ثابتًا (بالبرتقالي)، موازيًا للأول. Enter للعودة إلى الأول",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ الخطان غير متوازيين (أكثر من 20° بينهما): اختر خطًا ثانيًا آخر",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "المسافة الحالية بين الخطين: {gap}. اكتب المسافة التي قستها بينهما: يصبح الخط الأول (ضلع الغرفة) موازيًا للثاني على هذه المسافة (تُحسب الزوايا من جديد مع الأضلاع المجاورة). يبقى الخط الثاني ثابتًا.",
- "Measured distance": "المسافة المقاسة"
+ "Measured distance": "المسافة المقاسة",
+ "AREAS, PERIMETERS AND VOLUMES": "المساحات والمحيطات والأحجام",
+ "Area m²": "المساحة m²",
+ "Areas table": "جدول المساحات",
+ "Height m": "الارتفاع m",
+ "Perimeter m": "المحيط m",
+ "Room height (optional, for the volume)": "ارتفاع الغرفة (اختياري، للحجم)",
+ "SURVEY — areas": "الرفع — المساحات",
+ "Surveyed room": "غرفة مرفوعة",
+ "Total": "المجموع",
+ "Volume m³": "الحجم m³",
+ "no extra measure: residuals cannot be computed": "لا توجد قياسات زائدة: لا يمكن حساب البواقي",
+ "over {t}: measure again": "أكثر من {t}: أعد القياس",
+ "residual ≤ {half}": "الباقي ≤ {half}",
+ "residual ≤ {t}": "الباقي ≤ {t}"
 }

@@ -505,7 +505,11 @@ def build(lang):
     s += bullets(T["mouse"])
     s += [P(T["p_mouse2"])]
     s += [P(T["h_edit"], h2),
-          P(T["p_edit"])]
+          P(T["p_edit"]),
+          P(T["h_sketch"], h2),
+          P(T["p_sketch"]),
+          P(T["h_areas"], h2),
+          P(T["p_areas"])]
     s += [P(T["h_vals"], h2),
           table(rows(T["t6"]), [56, 36, 72]),
           Spacer(1, 4 * mm),
@@ -605,7 +609,7 @@ def build_html(lang):
     h += [f'<h1>{T["h5"]}</h1>', f'<h2>{T["h_dw"]}</h2>', p(T["p_dw"]), f'<h2>{T["h_holes"]}</h2>', p(T["p_holes"]),
           svg(plan_holes(), fam), p(T["cap_holes"], "cap"), h_bullets(T["holes"]), p(T["p_holes2"]), f'<h2>{T["h_ext"]}</h2>', p(T["p_ext"]),
           f'<h1>{T["h6"]}</h1>', h_bullets(T["calc"]), f'<h2>{T["h_mouse"]}</h2>', p(T["p_mouse"]),
-          h_bullets(T["mouse"]), p(T["p_mouse2"]), f'<h2>{T["h_edit"]}</h2>', p(T["p_edit"]), f'<h2>{T["h_vals"]}</h2>', h_table(T["t6"], [56, 36, 72]),
+          h_bullets(T["mouse"]), p(T["p_mouse2"]), f'<h2>{T["h_edit"]}</h2>', p(T["p_edit"]), f'<h2>{T["h_sketch"]}</h2>', p(T["p_sketch"]), f'<h2>{T["h_areas"]}</h2>', p(T["p_areas"]), f'<h2>{T["h_vals"]}</h2>', h_table(T["t6"], [56, 36, 72]),
           f'<h2>{T["h_list"]}</h2>', h_bullets(T["list"])]
     h += ['<div class="pb"></div>', f'<h1>{T["ex_h"]}</h1>', p(T["ex_p"]), svg(plan_example(), fam),
           p(T["ex_cap"], "cap"), h_table(T["ex_ties"], [16, 48, 58, 42]), p(T["ex_ties_note"])]

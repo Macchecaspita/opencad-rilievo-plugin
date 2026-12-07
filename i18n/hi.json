@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "विभाजक दीवारों की मोटाई: दूसरी रेखा चुनें, सामने वाली जो अपनी जगह रहती है (नारंगी में), पहली के समांतर। पहली पर लौटने के लिए Enter",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ दोनों रेखाएँ समांतर नहीं हैं (20° से अधिक अंतर): कोई और दूसरी रेखा चुनें",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "दोनों रेखाओं के बीच वर्तमान दूरी: {gap}। उनके बीच मापी गई दूरी लिखें: पहली रेखा (कमरे की भुजा) इस दूरी पर दूसरी के समांतर हो जाती है (कोने पास की भुजाओं के साथ फिर से निकाले जाते हैं)। दूसरी रेखा अपनी जगह रहती है।",
- "Measured distance": "मापी गई दूरी"
+ "Measured distance": "मापी गई दूरी",
+ "AREAS, PERIMETERS AND VOLUMES": "क्षेत्रफल, परिधि और आयतन",
+ "Area m²": "क्षेत्रफल m²",
+ "Areas table": "क्षेत्रफल तालिका",
+ "Height m": "ऊँचाई m",
+ "Perimeter m": "परिधि m",
+ "Room height (optional, for the volume)": "कमरे की ऊँचाई (वैकल्पिक, आयतन के लिए)",
+ "SURVEY — areas": "सर्वेक्षण — क्षेत्रफल",
+ "Surveyed room": "सर्वेक्षित कमरा",
+ "Total": "कुल",
+ "Volume m³": "आयतन m³",
+ "no extra measure: residuals cannot be computed": "कोई अतिरिक्त माप नहीं: अवशेष गणना योग्य नहीं",
+ "over {t}: measure again": "{t} से अधिक: फिर से मापें",
+ "residual ≤ {half}": "अवशेष ≤ {half}",
+ "residual ≤ {t}": "अवशेष ≤ {t}"
 }

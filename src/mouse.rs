@@ -728,7 +728,7 @@ mod tests {
     use super::*;
 
     fn saved_with(sides: Vec<Vec<String>>, others: Vec<Vec<String>>) -> Saved {
-        Saved { sides, others, h: 0.2, tol: 0.01, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 0, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![] }
+        Saved { sides, others, h: 0.2, tol: 0.01, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 0, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![], heights: vec![], areas: true }
     }
 
     fn square_room() -> (Survey, Saved) {

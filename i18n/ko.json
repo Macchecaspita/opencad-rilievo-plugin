@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "칸막이벽 두께: 두 번째 선(맞은편에서 고정되는 선, 주황색, 첫 번째와 평행)을 선택하세요. Enter로 첫 번째로 돌아가기",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ 두 선이 평행하지 않습니다(20° 넘게 차이): 다른 두 번째 선을 고르세요",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "두 선 사이의 현재 거리: {gap}. 두 선 사이에서 측정한 거리를 입력하세요: 첫 번째 선(방의 변)이 이 거리에서 두 번째 선과 평행해집니다(모서리는 이웃한 변과 다시 계산됩니다). 두 번째 선은 그대로 있습니다.",
- "Measured distance": "측정한 거리"
+ "Measured distance": "측정한 거리",
+ "AREAS, PERIMETERS AND VOLUMES": "면적, 둘레 및 체적",
+ "Area m²": "면적 m²",
+ "Areas table": "면적 표",
+ "Height m": "높이 m",
+ "Perimeter m": "둘레 m",
+ "Room height (optional, for the volume)": "실 높이 (선택, 체적용)",
+ "SURVEY — areas": "실측 — 면적",
+ "Surveyed room": "실측한 실",
+ "Total": "합계",
+ "Volume m³": "체적 m³",
+ "no extra measure: residuals cannot be computed": "추가 측정 없음: 잔차를 계산할 수 없음",
+ "over {t}: measure again": "{t} 초과: 다시 측정",
+ "residual ≤ {half}": "잔차 ≤ {half}",
+ "residual ≤ {t}": "잔차 ≤ {t}"
 }

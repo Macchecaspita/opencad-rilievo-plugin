@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "Πάχη διαχωριστικών τοίχων: επιλέξτε τη δεύτερη γραμμή, την απέναντι που μένει σταθερή (με πορτοκαλί), παράλληλη στην πρώτη. Enter για επιστροφή στην πρώτη",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ Οι δύο γραμμές δεν είναι παράλληλες (πάνω από 20° μεταξύ τους): επιλέξτε άλλη δεύτερη γραμμή",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "Τρέχουσα απόσταση μεταξύ των δύο γραμμών: {gap}. Πληκτρολογήστε την απόσταση που μετρήσατε μεταξύ τους: η πρώτη γραμμή (η πλευρά του χώρου) γίνεται παράλληλη στη δεύτερη, σε αυτή την απόσταση (οι γωνίες υπολογίζονται ξανά με τις γειτονικές πλευρές). Η δεύτερη γραμμή μένει σταθερή.",
- "Measured distance": "Μετρημένη απόσταση"
+ "Measured distance": "Μετρημένη απόσταση",
+ "AREAS, PERIMETERS AND VOLUMES": "ΕΜΒΑΔΑ, ΠΕΡΙΜΕΤΡΟΙ ΚΑΙ ΟΓΚΟΙ",
+ "Area m²": "Εμβαδόν m²",
+ "Areas table": "Πίνακας εμβαδών",
+ "Height m": "Ύψος m",
+ "Perimeter m": "Περίμετρος m",
+ "Room height (optional, for the volume)": "Ύψος χώρου (προαιρετικό, για τον όγκο)",
+ "SURVEY — areas": "ΑΠΟΤΥΠΩΣΗ — εμβαδά",
+ "Surveyed room": "Αποτυπωμένος χώρος",
+ "Total": "Σύνολο",
+ "Volume m³": "Όγκος m³",
+ "no extra measure: residuals cannot be computed": "καμία πλεονάζουσα μέτρηση: τα σφάλματα δεν υπολογίζονται",
+ "over {t}: measure again": "πάνω από {t}: μετρήστε ξανά",
+ "residual ≤ {half}": "σφάλμα ≤ {half}",
+ "residual ≤ {t}": "σφάλμα ≤ {t}"
 }

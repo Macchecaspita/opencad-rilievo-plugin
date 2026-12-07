@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "ຄວາມໜາຝາກັ້ນ: ເລືອກເສັ້ນທີສອງ, ເສັ້ນທີ່ຢູ່ກົງກັນຂ້າມແລະຢູ່ກັບທີ່ (ສີສົ້ມ), ຂະໜານກັບເສັ້ນທຳອິດ. Enter ເພື່ອກັບໄປເສັ້ນທຳອິດ",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ ສອງເສັ້ນບໍ່ຂະໜານກັນ (ຕ່າງກັນເກີນ 20°): ເລືອກເສັ້ນທີສອງອື່ນ",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "ໄລຍະປັດຈຸບັນລະຫວ່າງສອງເສັ້ນ: {gap}. ພິມໄລຍະທີ່ທ່ານວັດໄດ້ລະຫວ່າງພວກມັນ: ເສັ້ນທຳອິດ (ຂ້າງຂອງຫ້ອງ) ຈະຂະໜານກັບເສັ້ນທີສອງໃນໄລຍະນີ້ (ມຸມຈະຖືກຄິດໄລ່ໃໝ່ກັບຂ້າງທີ່ຢູ່ຕິດກັນ). ເສັ້ນທີສອງຢູ່ກັບທີ່.",
- "Measured distance": "ໄລຍະທີ່ວັດໄດ້"
+ "Measured distance": "ໄລຍະທີ່ວັດໄດ້",
+ "AREAS, PERIMETERS AND VOLUMES": "ເນື້ອທີ່, ຮອບວົງ ແລະ ບໍລິມາດ",
+ "Area m²": "ເນື້ອທີ່ m²",
+ "Areas table": "ຕາຕະລາງເນື້ອທີ່",
+ "Height m": "ຄວາມສູງ m",
+ "Perimeter m": "ຮອບວົງ m",
+ "Room height (optional, for the volume)": "ຄວາມສູງຂອງຫ້ອງ (ບໍ່ບັງຄັບ, ສຳລັບບໍລິມາດ)",
+ "SURVEY — areas": "ການສຳຫຼວດ — ເນື້ອທີ່",
+ "Surveyed room": "ຫ້ອງທີ່ສຳຫຼວດແລ້ວ",
+ "Total": "ລວມ",
+ "Volume m³": "ບໍລິມາດ m³",
+ "no extra measure: residuals cannot be computed": "ບໍ່ມີການວັດເພີ່ມ: ຄິດໄລ່ຄວາມຄາດເຄື່ອນບໍ່ໄດ້",
+ "over {t}: measure again": "ເກີນ {t}: ວັດໃໝ່",
+ "residual ≤ {half}": "ຄວາມຄາດເຄື່ອນ ≤ {half}",
+ "residual ≤ {t}": "ຄວາມຄາດເຄື່ອນ ≤ {t}"
 }
