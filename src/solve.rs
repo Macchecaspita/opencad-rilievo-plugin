@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! The survey maths, free of any host type so it can be unit-tested alone.
 //!
 //! The unknowns are plan points (the corners of one or more rooms). Every

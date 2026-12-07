@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual texts — Deutsch (maschinell übersetzt)."""
 
 OUT = "manual_de.pdf"

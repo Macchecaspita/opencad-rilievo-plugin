@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual texts — 繁體中文 (機器翻譯)."""
 
 OUT = "manual_zh-TW.pdf"

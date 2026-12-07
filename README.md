@@ -66,4 +66,10 @@ Build with `cargo build --release`; install the library and `plugin.toml` in
 `Macchecaspita/opencad-rilievo-plugin` in the Plugin Manager (`PLUGINS`).
 
 Built against `ocs_plugin_api` at tag **v2026.49** (Plugin API 46).
-Licence GPL-3.0-only, like Open CAD Studio.
+Author: Macchecaspita.
+
+Licence GPL-3.0-only, the same as `ocs_plugin_api`, the plugin interface of
+Open CAD Studio (the program itself is GPL-3.0-or-later). The compiled
+library also contains other open-source libraries: their licences are in
+`THIRD_PARTY_LICENSES.txt`, attached to every release and written by
+`cargo about generate --locked -o THIRD_PARTY_LICENSES.txt licenses/about.hbs`.

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Genera i manuali di rilievo di Room Survey, uno per lingua:
 docs/Manuale_rilievo.pdf (italiano) e docs/manual_<lingua>.pdf per le altre
 22 lingue di Open CAD Studio. I testi sono in docs/manual/<lingua>.py.

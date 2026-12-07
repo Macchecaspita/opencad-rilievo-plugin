@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual texts — Magyar (gépi fordítás)."""
 
 OUT = "manual_hu.pdf"

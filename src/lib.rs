@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Room Survey — an external Open CAD Studio add-on for architectural
 //! surveys measured with a tape or a laser meter.
 //!

@@ -12,6 +12,16 @@ del rilascio.
 
 ## [Non rilasciato]
 
+### Licenze
+- Ogni release allega `THIRD_PARTY_LICENSES.txt`, con le licenze e gli avvisi
+  delle librerie open source contenute nel plugin compilato (generato con
+  cargo-about da `about.toml` e `licenses/about.hbs`).
+- Riga `SPDX-License-Identifier: GPL-3.0-only` in cima a ogni sorgente.
+- Autore indicato nei README e in Cargo.toml (`authors`), senza diciture di
+  copyright.
+- I README spiegano meglio la licenza: GPL-3.0-only come `ocs_plugin_api`
+  (Open CAD Studio è GPL-3.0-or-later).
+
 ## [0.18.0] - 2026-12-07
 
 > **Progetto hobbistico, realizzato per divertimento e non adatto a un uso

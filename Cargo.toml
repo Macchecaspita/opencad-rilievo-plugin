@@ -2,8 +2,10 @@
 name = "opencad-rilievo-plugin"
 version = "0.18.0"
 edition = "2021"
+authors = ["Macchecaspita"]
 description = "Room Survey add-on for Open CAD Studio — adjust a room drawn by eye to the measured sides and diagonals (least squares), with dimensions and a table of residuals."
 license = "GPL-3.0-only"
+publish = false
 repository = "https://github.com/Macchecaspita/opencad-rilievo-plugin"
 
 # A plugin is a C-ABI dynamic library the host loads at runtime (in its own

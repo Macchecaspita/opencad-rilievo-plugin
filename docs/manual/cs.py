@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual texts — Čeština (strojový překlad)."""
 
 OUT = "manual_cs.pdf"

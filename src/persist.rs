@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! What the plugin remembers, kept in the drawing itself.
 //!
 //! The measures typed for each calculation, what it drew, the last

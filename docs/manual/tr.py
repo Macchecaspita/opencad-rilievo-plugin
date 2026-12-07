@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Kılavuz metinleri — Türkçe."""
 
 OUT = "manual_tr.pdf"

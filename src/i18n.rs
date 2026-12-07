@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Interface language: the 23 languages of Open CAD Studio, following its
 //! setting; English otherwise.
 //!

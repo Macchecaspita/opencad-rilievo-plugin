@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only
 """Manual texts — ລາວ (ແປດ້ວຍເຄື່ອງ)."""
 
 OUT = "manual_lo.pdf"

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Interactive steps: picking rooms, the measures dialog, the measures-book
 //! dialog and the guide. Interactive callbacks get no host access, so each
 //! step ends by handing the host a one-word apply command that comes back

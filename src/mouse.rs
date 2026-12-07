@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-only
 //! Measures with the mouse: the sides of the rooms and their diagonals are
 //! shown in brown; a click on one opens a small window asking for its
 //! measure, and once given the segment turns green with the measure written
