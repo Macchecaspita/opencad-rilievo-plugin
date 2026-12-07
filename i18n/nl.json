@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "Diktes van scheidingswanden: selecteer de tweede lijn, de tegenoverliggende die blijft staan (oranje), evenwijdig aan de eerste. Enter om terug te gaan naar de eerste",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ De twee lijnen zijn niet evenwijdig (meer dan 20° verschil): kies een andere tweede lijn",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "Huidige afstand tussen de twee lijnen: {gap}. Typ de afstand die u ertussen hebt gemeten: de eerste lijn (de zijde van de ruimte) wordt evenwijdig aan de tweede, op deze afstand (de hoeken worden opnieuw bepaald met de naastliggende zijden). De tweede lijn blijft staan.",
- "Measured distance": "Gemeten afstand"
+ "Measured distance": "Gemeten afstand",
+ "AREAS, PERIMETERS AND VOLUMES": "OPPERVLAKKEN, OMTREKKEN EN VOLUMES",
+ "Area m²": "Oppervlakte m²",
+ "Areas table": "Oppervlaktetabel",
+ "Height m": "Hoogte m",
+ "Perimeter m": "Omtrek m",
+ "Room height (optional, for the volume)": "Hoogte van de ruimte (optioneel, voor het volume)",
+ "SURVEY — areas": "OPMETING — oppervlakken",
+ "Surveyed room": "Opgemeten ruimte",
+ "Total": "Totaal",
+ "Volume m³": "Volume m³",
+ "no extra measure: residuals cannot be computed": "geen extra maat: afwijkingen niet te berekenen",
+ "over {t}: measure again": "boven {t}: opnieuw meten",
+ "residual ≤ {half}": "afwijking ≤ {half}",
+ "residual ≤ {t}": "afwijking ≤ {t}"
 }

@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "間仕切り壁の厚さ: 2本目の線（向かい側で動かない線、オレンジ、1本目と平行）を選択してください。Enterで1本目に戻る",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ 2本の線が平行ではありません（20°を超える差）: 別の2本目の線を選んでください",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "2本の線の現在の距離: {gap}。2本の間で測った距離を入力してください: 1本目の線（部屋の辺）がこの距離で2本目と平行になります（角は隣の辺と再計算されます）。2本目の線は動きません。",
- "Measured distance": "測定した距離"
+ "Measured distance": "測定した距離",
+ "AREAS, PERIMETERS AND VOLUMES": "面積・周長・体積",
+ "Area m²": "面積 m²",
+ "Areas table": "面積表",
+ "Height m": "高さ m",
+ "Perimeter m": "周長 m",
+ "Room height (optional, for the volume)": "部屋の高さ（任意、体積用）",
+ "SURVEY — areas": "実測 — 面積",
+ "Surveyed room": "実測した部屋",
+ "Total": "合計",
+ "Volume m³": "体積 m³",
+ "no extra measure: residuals cannot be computed": "余分な測定なし：残差は計算できません",
+ "over {t}: measure again": "{t} 超：再測定",
+ "residual ≤ {half}": "残差 ≤ {half}",
+ "residual ≤ {t}": "残差 ≤ {t}"
 }

@@ -37,8 +37,15 @@ Al posto di qualche diagonale si possono dare **vincoli** (spigolo retto o con u
 angolo noto, lato orizzontale o verticale). Si possono inserire **porte e
 finestre** (lato, distanza dallo spigolo, larghezza): una **porta comune** scritta
 nei due vani con lo spessore del muro basta a collegarli. Dentro
-ogni vano è scritto solo il suo numero; le **superfici in m²** sono nella finestra
-del risultato e nel libretto delle misure.
+ogni vano è scritto solo il suo numero; **superfici in m²**, perimetri e, con
+l'altezza del vano, **volumi** vanno in una tabella accanto al disegno, nella
+finestra del risultato e nel libretto delle misure. La finestra del risultato
+mostra anche uno **schema** dei vani con ogni misura colorata secondo il suo
+scarto (verde, arancione, rosso).
+
+Le misure sono **salvate nel disegno**: «Modifica misure» funziona anche dopo
+aver chiuso e riaperto il disegno. Selezionando un vano rilevato compare la
+scheda **Vano rilevato** (Modifica misure, Porte e finestre, Libretto misure).
 
 Con Calcola le polilinee dei vani prendono la forma calcolata (Ctrl+Z annulla).
 Sul layer
@@ -62,7 +69,7 @@ automatiche, non riviste da madrelingua, quindi le correzioni sono benvenute.
 | `RV_SPESSORI` | **2. Spessori muri esterni** | clicca il perimetro lato per lato e scrivi spessore e verso del muro: nasce la linea parallela al lato (layer RILIEVO_PERIMETRO); verso l'esterno solo disegno, fuori dal calcolo dei vani; all'Invio porta sul filo interno dei muri i lati dei vani vicini e paralleli |
 | `RV_TRAMEZZE` | **Spessori tramezze** | seleziona prima il lato del vano da spostare, poi la linea di fronte che resta ferma (il lato di un altro vano o una linea qualunque), e scrivi la distanza misurata tra le due: la prima diventa parallela alla seconda, a quella distanza |
 | `RV_VANO` | **3. Vani: numeri, lettere e misure** | seleziona i vani, Invio: numeri e lettere sul disegno e una sola finestra con tutti i vani, porte e finestre, poi Calcola, che aggiorna il disegno |
-| `RV_MODIFICA` | **Modifica misure** | riapre la finestra delle misure dell'ultimo calcolo con i dati scritti; il nuovo Calcola sostituisce il risultato precedente di quei vani |
+| `RV_MODIFICA` | **Modifica misure** | riapre la finestra delle misure del vano rilevato selezionato (o dell'ultimo calcolo) con i dati scritti; il nuovo Calcola sostituisce il risultato precedente di quei vani |
 | `RV_ETICHETTE` | | scrive solo le lettere sui vertici, per l'eidotipo |
 | `RV_APPLICA` | | porta le polilinee originali nella forma dell'ultimo calcolo |
 | `RV_FORO` | **Porte e finestre** | a disegno finito apre porte e finestre nei muri: tipo, larghezza, altezza, spigolo, tratto e distanza; interrompe le due facce del muro anche non parallele, svuota la campitura e mette la quota larghezza/altezza fuori dal perimetro |

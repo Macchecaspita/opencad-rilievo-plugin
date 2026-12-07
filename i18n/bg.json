@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "Дебелини на преградните стени: изберете втората линия, срещуположната, която остава неподвижна (в оранжево), успоредна на първата. Enter за връщане към първата",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ Двете линии не са успоредни (повече от 20° между тях): изберете друга втора линия",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "Текущо разстояние между двете линии: {gap}. Въведете измереното между тях разстояние: първата линия (страната на помещението) става успоредна на втората, на това разстояние (ъглите се определят отново със съседните страни). Втората линия остава неподвижна.",
- "Measured distance": "Измерено разстояние"
+ "Measured distance": "Измерено разстояние",
+ "AREAS, PERIMETERS AND VOLUMES": "ПЛОЩИ, ПЕРИМЕТРИ И ОБЕМИ",
+ "Area m²": "Площ m²",
+ "Areas table": "Таблица на площите",
+ "Height m": "Височина m",
+ "Perimeter m": "Периметър m",
+ "Room height (optional, for the volume)": "Височина на помещението (по избор, за обема)",
+ "SURVEY — areas": "ЗАСНЕМАНЕ — площи",
+ "Surveyed room": "Заснето помещение",
+ "Total": "Общо",
+ "Volume m³": "Обем m³",
+ "no extra measure: residuals cannot be computed": "няма излишно измерване: отклоненията не могат да се изчислят",
+ "over {t}: measure again": "над {t}: измерете отново",
+ "residual ≤ {half}": "отклонение ≤ {half}",
+ "residual ≤ {t}": "отклонение ≤ {t}"
 }

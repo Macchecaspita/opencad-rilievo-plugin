@@ -64,6 +64,75 @@ pub struct Saved {
     /// between rooms (found from the hatch drawn in them); the thickness is
     /// measured at a door.
     pub inner_walls: Vec<Vec<String>>,
+    /// Height of each room as typed (drawing units), for its volume; empty
+    /// when not measured.
+    pub heights: Vec<String>,
+    /// Draw the table of areas, perimeters and volumes.
+    pub areas: bool,
+}
+
+impl Saved {
+    /// Everything typed, as JSON: kept in the drawing (an XRecord) so the
+    /// measures come back when the drawing is opened again.
+    pub fn to_json(&self) -> serde_json::Value {
+        serde_json::json!({
+            "sides": self.sides,
+            "others": self.others,
+            "h": self.h,
+            "tol": self.tol,
+            "dims": self.dims,
+            "table": self.table,
+            "csv": self.csv,
+            "csv_path": self.csv_path,
+            "constraints": self.constraints,
+            "openings": self.openings,
+            "unit": self.unit,
+            "fill": self.fill,
+            "replace": self.replace,
+            "outer": self.outer,
+            "outer_t": self.outer_t,
+            "outer_walls": self.outer_walls,
+            "inner_walls": self.inner_walls,
+            "heights": self.heights,
+            "areas": self.areas,
+        })
+    }
+
+    /// Read back [`Saved::to_json`]; what is missing (older versions) takes
+    /// its default.
+    pub fn from_json(v: &serde_json::Value) -> Option<Saved> {
+        let o = v.as_object()?;
+        let rows = |k: &str| -> Vec<Vec<String>> {
+            o.get(k)
+                .and_then(|x| x.as_array())
+                .map(|a| a.iter().map(|r| r.as_array().map(|c| c.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect()).unwrap_or_default()).collect())
+                .unwrap_or_default()
+        };
+        let text = |k: &str| o.get(k).and_then(|x| x.as_str()).unwrap_or("").to_string();
+        let num = |k: &str, d: f64| o.get(k).and_then(|x| x.as_f64()).filter(|x| x.is_finite()).unwrap_or(d);
+        let flag = |k: &str, d: bool| o.get(k).and_then(|x| x.as_bool()).unwrap_or(d);
+        Some(Saved {
+            sides: rows("sides"),
+            others: rows("others"),
+            h: num("h", 1.0),
+            tol: num("tol", 0.01),
+            dims: flag("dims", true),
+            table: flag("table", true),
+            csv: flag("csv", false),
+            csv_path: text("csv_path"),
+            constraints: rows("constraints"),
+            openings: rows("openings"),
+            unit: o.get("unit").and_then(|x| x.as_u64()).unwrap_or(0).min(2) as usize,
+            fill: flag("fill", true),
+            replace: flag("replace", true),
+            outer: text("outer"),
+            outer_t: text("outer_t"),
+            outer_walls: rows("outer_walls"),
+            inner_walls: rows("inner_walls"),
+            heights: o.get("heights").and_then(|x| x.as_array()).map(|a| a.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect()).unwrap_or_default(),
+            areas: flag("areas", true),
+        })
+    }
 }
 
 /// Metres per drawing unit, for the areas.
@@ -1147,6 +1216,8 @@ mod tests {
             outer_t: String::new(),
             outer_walls: vec![],
             inner_walls: rows.clone(),
+            heights: Vec::new(),
+            areas: true,
         };
         let err = s.parse(&saved, &num).unwrap_err();
         assert!(err.contains("1B–1C"), "{err}");
@@ -1200,6 +1271,8 @@ mod tests {
             outer_t: "0,30".into(),
             outer_walls: walls,
                 inner_walls: vec![],
+                heights: Vec::new(),
+                areas: true,
         };
         let p = s.parse(&saved, &num).unwrap();
         assert_eq!(p.measures.iter().filter(|m| m.kind == Kind::Outer).count(), 12);
@@ -1262,7 +1335,7 @@ mod tests {
         others[0][3] = "5,0".into();
         others.push(vec!["1B-1C".into(), "2A".into(), "".into(), "0,30".into()]);
         others.push(vec!["1C".into(), "2a".into(), "".into(), "3,02".into()]);
-        let saved = Saved { sides, others, h: 0.2, tol: 0.02, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 0, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![] };
+        let saved = Saved { sides, others, h: 0.2, tol: 0.02, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 0, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![], heights: vec![], areas: true };
         let m = s.parse(&saved, &num).unwrap().measures;
         assert_eq!(m.len(), 8 + 3);
         assert_eq!(m[8].kind, Kind::Diagonal);
@@ -1295,6 +1368,8 @@ mod tests {
             outer_t: String::new(),
             outer_walls: vec![],
                 inner_walls: vec![],
+                heights: Vec::new(),
+                areas: true,
         };
         let e = s.parse(&saved, &num).unwrap_err();
         assert!(e.contains("1") && e.contains("\"A\""), "{e}");
@@ -1344,6 +1419,8 @@ mod tests {
             outer_t: String::new(),
             outer_walls: vec![],
                 inner_walls: vec![],
+                heights: Vec::new(),
+                areas: true,
         };
         let p = s.parse(&saved, &num).unwrap();
         let kinds: Vec<Kind> = p.measures.iter().map(|m| m.kind).collect();
@@ -1384,6 +1461,8 @@ mod tests {
             outer_t: String::new(),
             outer_walls: vec![],
                 inner_walls: vec![],
+                heights: Vec::new(),
+                areas: true,
         };
         assert!(s.parse(&saved, &num).unwrap_err().contains("P1"));
     }

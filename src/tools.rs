@@ -918,6 +918,8 @@ impl InteractiveCommand for PerimeterAskDialog {
 /// line, which is easy to miss.
 pub struct ReportDialog {
     lines: Vec<String>,
+    /// The sketch of the result (SVG), shown under the first line.
+    svg: Option<String>,
     done: bool,
     title: Option<String>,
     /// The command its OK button goes on to, with that button's label.
@@ -926,12 +928,18 @@ pub struct ReportDialog {
 
 impl ReportDialog {
     pub fn new(lines: Vec<String>) -> Self {
-        ReportDialog { lines, done: false, title: None, next: None }
+        ReportDialog { lines, svg: None, done: false, title: None, next: None }
     }
 
     /// A short message in a window, with its own title.
     pub fn titled(title: String, lines: Vec<String>) -> Self {
-        ReportDialog { lines, done: false, title: Some(title), next: None }
+        ReportDialog { lines, svg: None, done: false, title: Some(title), next: None }
+    }
+
+    /// The sketch of the result, under the first line.
+    pub fn with_svg(mut self, svg: Option<String>) -> Self {
+        self.svg = svg;
+        self
     }
 
     /// OK goes on to `verb`, its button reading `label`.
@@ -956,9 +964,14 @@ impl InteractiveCommand for ReportDialog {
             return None;
         }
         let mut def = DialogDef::new(self.title.clone().unwrap_or_else(|| tr!("Risultato del calcolo", "Result of the calculation", "Resultado del cálculo", "Résultat du calcul", "Hesap sonucu", "Resultado do cálculo", "Wynik obliczenia").to_string()));
-        for l in &self.lines {
+        for (i, l) in self.lines.iter().enumerate() {
             let t = l.replacen("RV_VANO: ", "", 1).replacen("RV_VANO : ", "", 1);
             def = def.with_control(info(t.trim().to_string()));
+            if i == 0 {
+                if let Some(svg) = &self.svg {
+                    def = def.with_control(DialogControl::Svg { id: "sketch".into(), svg: svg.clone(), height: None });
+                }
+            }
         }
         let ok = self.next.as_ref().map_or_else(|| "OK".to_string(), |(_, l)| l.clone());
         Some(def.submit_label(&ok).cancel_label(tr!("Chiudi", "Close", "Cerrar", "Fermer", "Kapat", "Fechar", "Zamknij")).width(640.0))
@@ -2121,6 +2134,27 @@ impl MeasureDialog {
         for row in grid(cells, 6) {
             def = def.with_control(row);
         }
+        // The room's height, for its volume in the table of areas.
+        let height = self.saved.heights.get(r).cloned().unwrap_or_default();
+        for row in grid(
+            vec![tf(
+                "ht".into(),
+                tr!(
+                    "Altezza del vano (facoltativa, per il volume)",
+                    "Room height (optional, for the volume)",
+                    "Altura de la estancia (opcional, para el volumen)",
+                    "Hauteur de la pièce (facultative, pour le volume)",
+                    "Oda yüksekliği (isteğe bağlı, hacim için)",
+                    "Altura do compartimento (opcional, para o volume)",
+                    "Wysokość pomieszczenia (opcjonalna, do kubatury)",
+                )
+                .into(),
+                height,
+            )],
+            2,
+        ) {
+            def = def.with_control(row);
+        }
         def.submit_label("OK ▸").cancel_label(tr!("◂ Indietro", "◂ Back", "◂ Atrás", "◂ Retour", "◂ Geri", "◂ Voltar", "◂ Wstecz")).width(700.0)
     }
 
@@ -2209,6 +2243,7 @@ impl MeasureDialog {
             .with_control(DialogControl::row(vec![
                 checkbox("dims", tr!("Quote", "Dimensions", "Cotas", "Cotes", "Ölçülendirmeler", "Cotas", "Wymiary"), saved.dims),
                 checkbox("table", tr!("Tabella scarti", "Residuals table", "Tabla de residuos", "Tableau des résidus", "Artık tablosu", "Tabela de resíduos", "Tabela odchyłek"), saved.table),
+                checkbox("areas", tr!("Tabella superfici", "Areas table", "Tabla de superficies", "Tableau des surfaces", "Alan tablosu", "Tabela de áreas", "Tabela powierzchni"), saved.areas),
                 checkbox("csv", tr!("Salva libretto (CSV)", "Save book (CSV)", "Guardar libro (CSV)", "Enregistrer le carnet (CSV)", "Defteri kaydet (CSV)", "Guardar caderno (CSV)", "Zapisz dziennik (CSV)"), saved.csv),
             ]))
             .with_control(csv_picker(&saved.csv_path))
@@ -2593,6 +2628,13 @@ impl MeasureDialog {
         let mut per = self.split_cons();
         per[r] = mine;
         self.saved.constraints = per.into_iter().flatten().collect();
+        if m.contains_key("ht") {
+            let n_rooms = self.survey.rooms.len();
+            if self.saved.heights.len() < n_rooms {
+                self.saved.heights.resize(n_rooms, String::new());
+            }
+            self.saved.heights[r] = get_text(m, "ht");
+        }
     }
 
     /// The Da / A / Misurata rows of a page, with the drawn value refreshed.
@@ -2647,6 +2689,7 @@ impl MeasureDialog {
         s.unit = get_choice(m, "unit", s.unit);
         s.dims = get_bool(m, "dims", s.dims);
         s.table = get_bool(m, "table", s.table);
+        s.areas = get_bool(m, "areas", s.areas);
         s.csv = get_bool(m, "csv", s.csv);
         s.fill = get_bool(m, "fill", s.fill);
         s.replace = get_bool(m, "replace", s.replace);
@@ -3347,6 +3390,8 @@ mod tests {
             outer_t: String::new(),
             outer_walls: vec![],
                 inner_walls: vec![],
+                heights: Vec::new(),
+                areas: true,
         }
     }
 

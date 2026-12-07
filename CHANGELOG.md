@@ -12,6 +12,36 @@ del rilascio.
 
 ## [Non rilasciato]
 
+## [0.18.0] - 2026-12-07
+
+> **Progetto hobbistico, realizzato per divertimento e non adatto a un uso
+> professionale.** Fornito così com'è, senza garanzie: l'autore non si assume alcuna
+> responsabilità per il suo uso né per i risultati. Versione di prova.
+
+### Aggiunto
+- **Misure salvate nel disegno**: a ogni Calcola le misure scritte, quello che il
+  calcolo ha disegnato e l'ultimo libretto vengono salvati dentro il DWG
+  (dizionario `RILIEVO_VANI`). Riaprendo il disegno, anche dopo aver chiuso Open
+  CAD Studio, «Modifica misure» e «Libretto misure» funzionano ancora. Con più
+  disegni aperti ognuno tiene le sue misure.
+- **Scheda «Vano rilevato»**: selezionando un vano già calcolato compare una
+  scheda della barra multifunzione con Modifica misure, Porte e finestre e
+  Libretto misure. «Modifica misure» ora riapre il calcolo del vano selezionato
+  (senza selezione, l'ultimo calcolo).
+- **Schema con gli scarti colorati** nella finestra del risultato: i vani
+  calcolati con ogni misura in verde (scarto entro metà tolleranza), arancione
+  (entro la tolleranza) o rosso (oltre, con nome e scarto), per vedere subito
+  quale misura riprendere.
+- **Tabella delle superfici** sul disegno, sotto la tabella degli scarti:
+  superficie netta, perimetro e, se si scrive l'altezza del vano (nuova casella in
+  fondo a ogni vano), volume, con i totali. Gli stessi valori sono nella finestra
+  del risultato e nel libretto CSV (perimetri ora in metri). Si toglie con
+  l'opzione «Tabella superfici».
+
+### Modificato
+- Manuali PDF nelle 23 lingue: nuovi paragrafi «Lo schema del risultato» e
+  «Superfici, perimetri e volumi», e «Modificare le misure» aggiornato.
+
 ## [0.17.2] - 2026-12-07
 
 > **Progetto hobbistico, realizzato per divertimento e non adatto a un uso

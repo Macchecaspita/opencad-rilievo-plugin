@@ -460,6 +460,30 @@ static OUTPUT: Mutex<Option<HashMap<String, Vec<Handle>>>> = Mutex::new(None);
 /// The rooms of the last calculation, for «Edit measures» (RV_MODIFICA).
 static LAST_ROOMS: Mutex<Option<Vec<Handle>>> = Mutex::new(None);
 
+/// The plugin's state for the active drawing (see [`crate::persist`]).
+pub fn export_state() -> crate::persist::State {
+    crate::persist::State {
+        saved: SAVED.lock().unwrap_or_else(|e| e.into_inner()).clone().unwrap_or_default(),
+        output: OUTPUT.lock().unwrap_or_else(|e| e.into_inner()).clone().unwrap_or_default(),
+        last_rooms: LAST_ROOMS.lock().unwrap_or_else(|e| e.into_inner()).clone(),
+        perimeter: perimeter(),
+        last_book: last_book(),
+    }
+}
+
+/// Take up the state of another drawing (see [`crate::persist`]).
+pub fn import_state(s: crate::persist::State) {
+    *SAVED.lock().unwrap_or_else(|e| e.into_inner()) = Some(s.saved);
+    *OUTPUT.lock().unwrap_or_else(|e| e.into_inner()) = Some(s.output);
+    *LAST_ROOMS.lock().unwrap_or_else(|e| e.into_inner()) = s.last_rooms;
+    set_perimeter(s.perimeter);
+    *LAST_BOOK.lock().unwrap_or_else(|e| e.into_inner()) = s.last_book;
+    // Pending work belongs to the drawing left behind.
+    *PENDING.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    *PRE_OUTER.lock().unwrap_or_else(|e| e.into_inner()) = None;
+    *LAST_RESULT.lock().unwrap_or_else(|e| e.into_inner()) = None;
+}
+
 /// Every entity handle in the drawing now.
 fn all_handles(host: &dyn HostApi) -> std::collections::HashSet<Handle> {
     host.document().entities().map(|e| e.common().handle).collect()
@@ -645,6 +669,7 @@ pub fn handle(host: &mut dyn HostApi, cmd: &str) -> bool {
         return false;
     }
     crate::i18n::refresh();
+    crate::persist::sync(host);
     let mut rest = trimmed[verb.len()..].trim().to_string();
     if rest.is_empty() {
         if let Some(k) = tools::take_deferred(&verb) {
@@ -1326,6 +1351,8 @@ pub(crate) fn saved_or_new(host: &dyn HostApi, hs: &[Handle], rooms: &[Room], su
                 outer_walls: vec![],
                 // Solid walls between rooms, from the hatches drawn in them.
                 inner_walls: survey.clone().with_hatches(hatches(host)).with_partitions(crate::partitions::marks(host)).suggest_inner_walls(inner_reach(survey::guess_unit(longest))),
+                heights: Vec::new(),
+                areas: true,
             }
         }
     }
@@ -1822,13 +1849,38 @@ fn apply(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) {
     REPORT.lock().unwrap_or_else(|e| e.into_inner()).clear();
     let done = apply_inner(host, hs, saved);
     let lines = std::mem::take(&mut *REPORT.lock().unwrap_or_else(|e| e.into_inner()));
+    let svg = if done { SKETCH.lock().unwrap_or_else(|e| e.into_inner()).take() } else { None };
     if !lines.is_empty() {
-        let mut report = tools::ReportDialog::new(lines);
+        let mut report = tools::ReportDialog::new(lines).with_svg(svg);
         if done {
             // From the result straight back to the measures, to change them.
             report = report.then("RV_MODIFICA", edit_label());
         }
         host.start_interactive(Box::new(report));
+    }
+}
+
+/// The sketch of the last calculation, for the result window.
+static SKETCH: Mutex<Option<String>> = Mutex::new(None);
+
+/// The legend of the sketch.
+fn sketch_words(tol: f64, dec: usize) -> crate::sketch::Words {
+    let half = fmt_num(tol / 2.0, dec);
+    let t = fmt_num(tol, dec);
+    crate::sketch::Words {
+        half: tr!(format!("scarto ≤ {half}"), format!("residual ≤ {half}"), format!("residuo ≤ {half}"), format!("résidu ≤ {half}"), format!("artık ≤ {half}"), format!("resíduo ≤ {half}"), format!("odchyłka ≤ {half}")),
+        within: tr!(format!("scarto ≤ {t}"), format!("residual ≤ {t}"), format!("residuo ≤ {t}"), format!("résidu ≤ {t}"), format!("artık ≤ {t}"), format!("resíduo ≤ {t}"), format!("odchyłka ≤ {t}")),
+        over: tr!(format!("oltre {t}: da rimisurare"), format!("over {t}: measure again"), format!("más de {t}: volver a medir"), format!("au-delà de {t} : à remesurer"), format!("{t} üstü: yeniden ölçün"), format!("acima de {t}: medir de novo"), format!("powyżej {t}: zmierz ponownie")),
+        no_check: tr!(
+            "nessuna misura in più: scarti non calcolabili",
+            "no extra measure: residuals cannot be computed",
+            "ninguna medida de más: residuos no calculables",
+            "aucune mesure en plus : résidus non calculables",
+            "fazla ölçü yok: artıklar hesaplanamaz",
+            "nenhuma medida a mais: resíduos não calculáveis",
+            "brak pomiarów nadliczbowych: odchyłek nie można obliczyć",
+        )
+        .to_string(),
     }
 }
 
@@ -1840,7 +1892,9 @@ pub(crate) fn edit_label() -> String {
 /// `RV_MODIFICA`: the measures window of the last calculation again, with
 /// everything that was typed; its Calcola redraws the result in place.
 fn edit_last(host: &mut dyn HostApi) {
-    let last = LAST_ROOMS.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    // A surveyed room selected: its calculation; otherwise the last one.
+    let last = crate::persist::selected_rooms(host).or_else(|| LAST_ROOMS.lock().unwrap_or_else(|e| e.into_inner()).clone());
+    let _ = host.set_selection(&[]);
     match last {
         Some(hs) if fetch_rooms(host, &hs).is_some() => reopen_dialog(host, &hs),
         Some(_) => host.push_error(tr!(
@@ -1966,6 +2020,8 @@ fn apply_inner(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) -> bool {
     let dec = decimals(saved.tol);
     let z = rooms[0].z;
     let bad: Vec<usize> = (0..measures.len()).filter(|&k| saved.tol > 0.0 && sol.scaled[k].abs() > saved.tol).collect();
+    *SKETCH.lock().unwrap_or_else(|e| e.into_inner()) =
+        Some(crate::sketch::svg(&survey, &sol, &measures, saved.tol, &sketch_words(saved.tol, dec), &|k| show_res(&measures[k], sol.residuals[k], dec)));
 
     host.begin_undo_group("RV_VANO");
     // A calculation of these rooms done before (measures edited since):
@@ -1984,8 +2040,17 @@ fn apply_inner(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) -> bool {
     ensure_layer(host, LAYER_OPENINGS, 4);
     let (op_ents, op_warn) = openings_entities(&survey, &openings, &sol.pts, th, dec, z);
     ents.extend(op_ents);
+    // Right of the rooms: the table of measures, then the table of areas.
+    let x0 = sol.pts.iter().map(|p| p[0]).fold(f64::MIN, f64::max) + th * 5.0;
+    let mut y0 = sol.pts.iter().map(|p| p[1]).fold(f64::MIN, f64::max);
     if saved.table {
-        ents.extend(table(&sol, &measures, &bad, th, dec, z, filled.is_some()));
+        let (t, bottom) = table(&sol, &measures, &bad, th, dec, z, filled.is_some());
+        ents.extend(t);
+        y0 = bottom - th * 3.0;
+    }
+    let sizes = room_sizes(&adjusted, &saved);
+    if saved.areas {
+        ents.extend(areas_table(&sizes, [x0, y0], th, z));
     }
     let added = host.add_entities(ents);
     *LAST_RESULT.lock().unwrap_or_else(|e| e.into_inner()) = Some(
@@ -2004,14 +2069,19 @@ fn apply_inner(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) -> bool {
     let drawn: Vec<Handle> = all_handles(host).difference(&before).copied().collect();
     OUTPUT.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new).insert(key(hs), drawn);
     *LAST_ROOMS.lock().unwrap_or_else(|e| e.into_inner()) = Some(hs.to_vec());
-    host.end_undo_group();
-    host.set_dirty();
 
     // Measures book: kept for RV_LIBRETTO, written now when asked.
     let doc = host.document_path(host.tab_id()).map(|p| p.to_string_lossy().to_string());
     let book = book_csv(&survey, &sol, &measures, &openings, &bad, &saved, dec, doc.as_deref(), filled.as_deref());
     let path = if saved.csv_path.trim().is_empty() { default_book_path(host) } else { saved.csv_path.trim().to_string() };
     *LAST_BOOK.lock().unwrap_or_else(|e| e.into_inner()) = Some((book.clone(), path.clone()));
+
+    // The rooms are marked as surveyed, and everything typed goes into the
+    // drawing: it comes back when the drawing is opened again.
+    crate::persist::tag_rooms(host, hs);
+    crate::persist::store(host);
+    host.end_undo_group();
+    host.set_dirty();
 
     // Report on the command line.
     let nr = rooms.len();
@@ -2101,12 +2171,20 @@ fn apply_inner(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) -> bool {
         )),
     }
     {
-        let f = survey::unit_factor(saved.unit);
-        let areas: Vec<String> = adjusted
+        let room = tr!("vano", "room", "estancia", "pièce", "oda", "compartimento", "pomieszczenie");
+        let mut areas: Vec<String> = sizes
             .iter()
             .enumerate()
-            .map(|(r, pts)| format!("{} {} = {} m²", tr!("vano", "room", "estancia", "pièce", "oda", "compartimento", "pomieszczenie"), r + 1, fmt_num(solve::signed_area(pts).abs() * f * f, 2)))
+            .map(|(r, s)| match s.volume {
+                Some(v) => format!("{room} {} = {} m² ({} m³)", r + 1, fmt_num(s.area, 2), fmt_num(v, 2)),
+                None => format!("{room} {} = {} m²", r + 1, fmt_num(s.area, 2)),
+            })
             .collect();
+        if sizes.len() > 1 {
+            let tot = fmt_num(sizes.iter().map(|s| s.area).sum(), 2);
+            let vol: f64 = sizes.iter().filter_map(|s| s.volume).sum();
+            areas.push(if vol > 0.0 { format!("{} {tot} m² ({} m³)", total_label().to_lowercase(), fmt_num(vol, 2)) } else { format!("{} {tot} m²", total_label().to_lowercase()) });
+        }
         lines.push(format!("  {}: {}", tr!("Superfici", "Areas", "Superficies", "Surfaces", "Alanlar", "Áreas", "Powierzchnie"), areas.join(" · ")));
     }
     if sol.redundancy > 0 {
@@ -2418,13 +2496,10 @@ pub fn book_csv(
         push(vec![name.clone(), fmt_num(sol.pts[p][0], dec + 1), fmt_num(sol.pts[p][1], dec + 1)]);
     }
     push(vec![]);
-    push(vec![tr!("SUPERFICI E PERIMETRI", "AREAS AND PERIMETERS", "SUPERFICIES Y PERÍMETROS", "SURFACES ET PÉRIMÈTRES", "ALANLAR VE ÇEVRELER", "ÁREAS E PERÍMETROS", "POWIERZCHNIE I OBWODY").into()]);
-    push(vec![tr!("Vano", "Room", "Estancia", "Pièce", "Oda", "Compartimento", "Pomieszczenie").into(), tr!("Superficie (m²)", "Area (m²)", "Superficie (m²)", "Surface (m²)", "Alan (m²)", "Área (m²)", "Powierzchnia (m²)").into(), tr!("Perimetro (unità del disegno)", "Perimeter (drawing units)", "Perímetro (unidades del dibujo)", "Périmètre (unités du dessin)", "Çevre (çizim birimi)", "Perímetro (unidades do desenho)", "Obwód (jednostki rysunku)").into()]);
-    let f = survey::unit_factor(saved.unit);
-    for r in 0..survey.rooms.len() {
-        let pts = survey.room_points(r, &sol.pts);
-        let per: f64 = (0..pts.len()).map(|i| solve::dist(pts[i], pts[(i + 1) % pts.len()])).sum();
-        push(vec![(r + 1).to_string(), fmt_num(solve::signed_area(&pts).abs() * f * f, 2), fmt_num(per, dec)]);
+    push(vec![tr!("SUPERFICI, PERIMETRI E VOLUMI", "AREAS, PERIMETERS AND VOLUMES", "SUPERFICIES, PERÍMETROS Y VOLÚMENES", "SURFACES, PÉRIMÈTRES ET VOLUMES", "ALANLAR, ÇEVRELER VE HACİMLER", "ÁREAS, PERÍMETROS E VOLUMES", "POWIERZCHNIE, OBWODY I KUBATURY").into()]);
+    let rooms: Vec<Vec<P2>> = (0..survey.rooms.len()).map(|r| survey.room_points(r, &sol.pts)).collect();
+    for r in size_rows(&room_sizes(&rooms, saved)) {
+        push(r);
     }
     if !openings.is_empty() {
         push(vec![]);
@@ -2482,7 +2557,118 @@ fn solve_filled(survey: &Survey, meas: &[Meas], weights: &[f64]) -> Option<Solut
     Some(s)
 }
 
-fn table(sol: &Solution, measures: &[Measure], bad: &[usize], h: f64, dec: usize, z: f64, filled: bool) -> Vec<EntityType> {
+/// Area, perimeter, height and volume of a room, in metres.
+#[derive(Clone, Debug, PartialEq)]
+pub struct RoomSize {
+    /// Net floor area (m²).
+    pub area: f64,
+    /// Perimeter (m).
+    pub perim: f64,
+    /// Height typed for the room (m).
+    pub height: Option<f64>,
+    /// Area × height (m³).
+    pub volume: Option<f64>,
+}
+
+/// The sizes of the computed rooms, with the heights typed (drawing units).
+pub fn room_sizes(rooms: &[Vec<P2>], saved: &Saved) -> Vec<RoomSize> {
+    let f = survey::unit_factor(saved.unit);
+    rooms
+        .iter()
+        .enumerate()
+        .map(|(r, pts)| {
+            let n = pts.len();
+            let area = solve::signed_area(pts).abs() * f * f;
+            let perim = (0..n).map(|i| solve::dist(pts[i], pts[(i + 1) % n])).sum::<f64>() * f;
+            let height = saved.heights.get(r).and_then(|t| parse_num(t)).filter(|v| *v > 0.0).map(|v| v * f);
+            RoomSize { area, perim, height, volume: height.map(|h| h * area) }
+        })
+        .collect()
+}
+
+fn size_headers(with_h: bool) -> Vec<String> {
+    let mut v = vec![
+        tr!("Vano", "Room", "Estancia", "Pièce", "Oda", "Compartimento", "Pomieszczenie").to_string(),
+        tr!("Superficie m²", "Area m²", "Superficie m²", "Surface m²", "Alan m²", "Área m²", "Powierzchnia m²").to_string(),
+        tr!("Perimetro m", "Perimeter m", "Perímetro m", "Périmètre m", "Çevre m", "Perímetro m", "Obwód m").to_string(),
+    ];
+    if with_h {
+        v.push(tr!("Altezza m", "Height m", "Altura m", "Hauteur m", "Yükseklik m", "Altura m", "Wysokość m").to_string());
+        v.push(tr!("Volume m³", "Volume m³", "Volumen m³", "Volume m³", "Hacim m³", "Volume m³", "Kubatura m³").to_string());
+    }
+    v
+}
+
+fn total_label() -> String {
+    tr!("Totale", "Total", "Total", "Total", "Toplam", "Total", "Razem").to_string()
+}
+
+/// The rows of the table of areas: a header, one row per room and the
+/// total (the volume only of the rooms with a height).
+pub fn size_rows(sizes: &[RoomSize]) -> Vec<Vec<String>> {
+    let with_h = sizes.iter().any(|s| s.height.is_some());
+    let mut rows = vec![size_headers(with_h)];
+    for (r, s) in sizes.iter().enumerate() {
+        let mut row = vec![(r + 1).to_string(), fmt_num(s.area, 2), fmt_num(s.perim, 2)];
+        if with_h {
+            row.push(s.height.map(|v| fmt_num(v, 2)).unwrap_or_else(|| "—".into()));
+            row.push(s.volume.map(|v| fmt_num(v, 2)).unwrap_or_else(|| "—".into()));
+        }
+        rows.push(row);
+    }
+    if sizes.len() > 1 {
+        let mut row = vec![total_label(), fmt_num(sizes.iter().map(|s| s.area).sum(), 2), fmt_num(sizes.iter().map(|s| s.perim).sum(), 2)];
+        if with_h {
+            row.push(String::new());
+            row.push(fmt_num(sizes.iter().filter_map(|s| s.volume).sum(), 2));
+        }
+        rows.push(row);
+    }
+    rows
+}
+
+/// The table of areas, perimeters and volumes, its top-left corner at `at`.
+fn areas_table(sizes: &[RoomSize], at: P2, h: f64, z: f64) -> Vec<EntityType> {
+    let rows = size_rows(sizes);
+    let cols = rows[0].len();
+    let row_h = h * 1.9;
+    let cw = |n: usize| h * (n as f64 * 0.95 + 1.6);
+    let col_w: Vec<f64> = (0..cols).map(|c| cw(rows.iter().map(|r| r.get(c).map_or(0, |t| t.chars().count())).max().unwrap_or(4).max(4))).collect();
+    let width: f64 = col_w.iter().sum();
+    let [x0, top] = at;
+    let mut out = vec![mtext(
+        tr!("RILIEVO — superfici", "SURVEY — areas", "LEVANTAMIENTO — superficies", "RELEVÉ — surfaces", "ÖLÇÜM — alanlar", "LEVANTAMENTO — áreas", "POMIAR — powierzchnie"),
+        [x0, top + row_h * 0.6],
+        z,
+        h,
+        AttachmentPoint::MiddleLeft,
+        LAYER_NOTES,
+    )];
+    let mut y = top;
+    for (r, row) in rows.iter().enumerate() {
+        let cy = y - row_h / 2.0;
+        let mut cx = x0;
+        for (c, cell) in row.iter().enumerate() {
+            let (p, att) = if c == 0 { ([cx + h * 0.5, cy], AttachmentPoint::MiddleLeft) } else { ([cx + col_w[c] - h * 0.5, cy], AttachmentPoint::MiddleRight) };
+            out.push(mtext(cell, p, z, h, att, LAYER_NOTES));
+            cx += col_w[c];
+        }
+        y -= row_h;
+        if r == 0 || (sizes.len() > 1 && r == rows.len() - 2) {
+            out.push(pline(&[[x0, y], [x0 + width, y]], z, false, LAYER_NOTES));
+        }
+    }
+    out.push(pline(&[[x0, top], [x0 + width, top], [x0 + width, y], [x0, y]], z, true, LAYER_NOTES));
+    let mut cx = x0;
+    for w in &col_w[..cols - 1] {
+        cx += w;
+        out.push(pline(&[[cx, top], [cx, y]], z, false, LAYER_NOTES));
+    }
+    out
+}
+
+/// The table of measures, its bottom (below the footnote) as well.
+fn table(sol: &Solution, measures: &[Measure], bad: &[usize], h: f64, dec: usize, z: f64, filled: bool) -> (Vec<EntityType>, f64) {
     let maxx = sol.pts.iter().map(|p| p[0]).fold(f64::MIN, f64::max);
     let maxy = sol.pts.iter().map(|p| p[1]).fold(f64::MIN, f64::max);
     let x0 = maxx + h * 5.0;
@@ -2569,7 +2755,7 @@ fn table(sol: &Solution, measures: &[Measure], bad: &[usize], h: f64, dec: usize
         t.common_mut().color = codec::types::Color::from_index(1);
         out.push(t);
     }
-    out
+    (out, bottom - row_h * 1.2)
 }
 
 fn sysvar_text(host: &dyn HostApi, name: &str) -> Option<String> {
@@ -2896,7 +3082,7 @@ mod tests {
         ];
         let m: Vec<Meas> = meas.iter().map(|x| x.meas).collect();
         let sol = solve::solve_network(&survey.points, &m, &survey.datum()).unwrap();
-        let saved = Saved { sides: vec![], others: vec![], h: 0.2, tol: 0.02, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 0, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![] };
+        let saved = Saved { sides: vec![], others: vec![], h: 0.2, tol: 0.02, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 0, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![], heights: vec![], areas: true };
         let csv = book_csv(&survey, &sol, &meas, &[], &[], &saved, 3, Some("C:\\x.dwg"), None);
         assert!(csv.starts_with('\u{feff}'));
         assert!(csv.contains("A–C"));
@@ -2938,5 +3124,23 @@ mod tests {
         // Side 0 of the reversed outline runs (0,10) → (10,10): the centre is below.
         let (a, b) = offset_side(&cw, 0, 2.0);
         assert!((a[1] - 8.0).abs() < 1e-9 && (b[1] - 8.0).abs() < 1e-9, "{a:?} {b:?}");
+    }
+
+    #[test]
+    fn sizes_in_metres_with_volume_and_total() {
+        // Two rooms drawn in centimetres: 400 × 300 and 200 × 300, the first 270 high.
+        let a = vec![[0.0, 0.0], [400.0, 0.0], [400.0, 300.0], [0.0, 300.0]];
+        let b = vec![[410.0, 0.0], [610.0, 0.0], [610.0, 300.0], [410.0, 300.0]];
+        let saved = Saved { sides: vec![], others: vec![], h: 0.2, tol: 0.02, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 1, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![], heights: vec!["270".into()], areas: true };
+        let s = room_sizes(&[a, b], &saved);
+        assert!((s[0].area - 12.0).abs() < 1e-9 && (s[0].perim - 14.0).abs() < 1e-9);
+        assert!((s[0].volume.unwrap() - 32.4).abs() < 1e-9);
+        assert!(s[1].height.is_none() && s[1].volume.is_none());
+        let rows = size_rows(&s);
+        assert_eq!(rows.len(), 4);
+        assert_eq!(rows[0].len(), 5);
+        assert_eq!(rows[2][4], "—");
+        assert_eq!(rows[3][1], fmt_num(18.0, 2));
+        assert_eq!(rows[3][4], fmt_num(32.4, 2));
     }
 }

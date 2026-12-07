@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "Толщины перегородок: выберите вторую линию — противоположную, которая остаётся на месте (оранжевым), параллельную первой. Enter, чтобы вернуться к первой",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ Две линии не параллельны (угол больше 20°): выберите другую вторую линию",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "Текущее расстояние между двумя линиями: {gap}. Введите измеренное между ними расстояние: первая линия (сторона помещения) станет параллельной второй на этом расстоянии (углы пересчитываются с соседними сторонами). Вторая линия остаётся на месте.",
- "Measured distance": "Измеренное расстояние"
+ "Measured distance": "Измеренное расстояние",
+ "AREAS, PERIMETERS AND VOLUMES": "ПЛОЩАДИ, ПЕРИМЕТРЫ И ОБЪЁМЫ",
+ "Area m²": "Площадь m²",
+ "Areas table": "Таблица площадей",
+ "Height m": "Высота m",
+ "Perimeter m": "Периметр m",
+ "Room height (optional, for the volume)": "Высота помещения (необязательно, для объёма)",
+ "SURVEY — areas": "ОБМЕР — площади",
+ "Surveyed room": "Обмеренное помещение",
+ "Total": "Итого",
+ "Volume m³": "Объём m³",
+ "no extra measure: residuals cannot be computed": "нет избыточных измерений: невязки не вычисляются",
+ "over {t}: measure again": "больше {t}: перемерить",
+ "residual ≤ {half}": "невязка ≤ {half}",
+ "residual ≤ {t}": "невязка ≤ {t}"
 }

@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "Stärken der Trennwände: wählen Sie die zweite Linie, die gegenüberliegende, die an ihrem Platz bleibt (orange), parallel zur ersten. Enter, um zur ersten zurückzukehren",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ Die beiden Linien sind nicht parallel (mehr als 20° Unterschied): wählen Sie eine andere zweite Linie",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "Aktueller Abstand zwischen den beiden Linien: {gap}. Geben Sie den gemessenen Abstand zwischen ihnen ein: Die erste Linie (die Seite des Raums) wird parallel zur zweiten, in diesem Abstand (die Ecken werden mit den Nachbarseiten neu bestimmt). Die zweite Linie bleibt an ihrem Platz.",
- "Measured distance": "Gemessener Abstand"
+ "Measured distance": "Gemessener Abstand",
+ "AREAS, PERIMETERS AND VOLUMES": "FLÄCHEN, UMFÄNGE UND VOLUMEN",
+ "Area m²": "Fläche m²",
+ "Areas table": "Flächentabelle",
+ "Height m": "Höhe m",
+ "Perimeter m": "Umfang m",
+ "Room height (optional, for the volume)": "Raumhöhe (optional, für das Volumen)",
+ "SURVEY — areas": "AUFMASS — Flächen",
+ "Surveyed room": "Aufgemessener Raum",
+ "Total": "Summe",
+ "Volume m³": "Volumen m³",
+ "no extra measure: residuals cannot be computed": "kein überzähliges Maß: Abweichungen nicht berechenbar",
+ "over {t}: measure again": "über {t}: neu messen",
+ "residual ≤ {half}": "Abweichung ≤ {half}",
+ "residual ≤ {t}": "Abweichung ≤ {t}"
 }

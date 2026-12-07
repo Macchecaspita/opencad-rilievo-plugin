@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "Válaszfalak vastagsága: válassza ki a második vonalat, a szemköztit, amely a helyén marad (narancs), párhuzamosan az elsővel. Enter az elsőhöz való visszatéréshez",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ A két vonal nem párhuzamos (több mint 20° eltérés): válasszon másik második vonalat",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "A két vonal jelenlegi távolsága: {gap}. Írja be a köztük mért távolságot: az első vonal (a helyiség oldala) párhuzamos lesz a másodikkal, ezen a távolságon (a sarkok a szomszédos oldalakkal újra kiszámolódnak). A második vonal a helyén marad.",
- "Measured distance": "Mért távolság"
+ "Measured distance": "Mért távolság",
+ "AREAS, PERIMETERS AND VOLUMES": "TERÜLETEK, KERÜLETEK ÉS TÉRFOGATOK",
+ "Area m²": "Terület m²",
+ "Areas table": "Területtáblázat",
+ "Height m": "Magasság m",
+ "Perimeter m": "Kerület m",
+ "Room height (optional, for the volume)": "Helyiség magassága (nem kötelező, a térfogathoz)",
+ "SURVEY — areas": "FELMÉRÉS — területek",
+ "Surveyed room": "Felmért helyiség",
+ "Total": "Összesen",
+ "Volume m³": "Térfogat m³",
+ "no extra measure: residuals cannot be computed": "nincs fölös mérés: az eltérések nem számíthatók",
+ "over {t}: measure again": "{t} fölött: mérje újra",
+ "residual ≤ {half}": "eltérés ≤ {half}",
+ "residual ≤ {t}": "eltérés ≤ {t}"
 }

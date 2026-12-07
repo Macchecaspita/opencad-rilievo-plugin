@@ -54,3 +54,31 @@ impl CadModule for RilievoModule {
         })
     }
 }
+
+/// The contextual tab «Surveyed room», shown while a room of a calculation
+/// is selected (its polyline carries the XDATA of [`crate::persist::APP`]).
+pub struct VanoModule;
+
+impl CadModule for VanoModule {
+    fn id(&self) -> &'static str {
+        "rilievovani_vano"
+    }
+
+    fn title(&self) -> &'static str {
+        tr!("Vano rilevato", "Surveyed room", "Estancia levantada", "Pièce relevée", "Ölçülen oda", "Compartimento levantado", "Zmierzone pomieszczenie")
+    }
+
+    fn ribbon_groups(&self) -> &[RibbonGroup] {
+        static GROUPS: std::sync::OnceLock<Vec<RibbonGroup>> = std::sync::OnceLock::new();
+        GROUPS.get_or_init(|| {
+            vec![RibbonGroup {
+                title: tr!("Vano rilevato", "Surveyed room", "Estancia levantada", "Pièce relevée", "Ölçülen oda", "Compartimento levantado", "Zmierzone pomieszczenie"),
+                tools: vec![
+                    cmd("RV_MODIFICA", tr!("Modifica misure", "Edit measures", "Modificar medidas", "Modifier les mesures", "Ölçüleri düzenle", "Editar medidas", "Edytuj pomiary"), include_bytes!("../icons/edit.svg")),
+                    cmd("RV_FORO", tr!("Porte e finestre", "Doors and windows", "Puertas y ventanas", "Portes et fenêtres", "Kapılar ve pencereler", "Portas e janelas", "Drzwi i okna"), include_bytes!("../icons/openings.svg")),
+                    cmd("RV_LIBRETTO", tr!("Libretto misure", "Measures book", "Libro de medidas", "Carnet de mesures", "Ölçü defteri", "Caderno de medidas", "Dziennik pomiarów"), include_bytes!("../icons/book.svg")),
+                ],
+            }]
+        })
+    }
+}

@@ -363,5 +363,19 @@
  "Partition thicknesses: select the second line, the facing one that stays put (in orange), parallel to the first. Enter to go back to the first": "隔墙厚度：选择第二条线，即对面保持不动的线（橙色），与第一条平行。按 Enter 返回第一条",
  "⚠ The two lines are not parallel (more than 20° apart): choose another second line": "⚠ 两条线不平行（夹角超过 20°）：请另选第二条线",
  "Present distance between the two lines: {gap}. Type the distance you measured between them: the first line (the side of the room) becomes parallel to the second, at this distance (the corners are found again with the sides next to it). The second line stays put.": "两条线当前的距离：{gap}。输入您在两者之间测得的距离：第一条线（房间的边）将以此距离与第二条线平行（角点与相邻边重新求出）。第二条线保持不动。",
- "Measured distance": "测得的距离"
+ "Measured distance": "测得的距离",
+ "AREAS, PERIMETERS AND VOLUMES": "面积、周长和体积",
+ "Area m²": "面积 m²",
+ "Areas table": "面积表",
+ "Height m": "高度 m",
+ "Perimeter m": "周长 m",
+ "Room height (optional, for the volume)": "房间高度（可选，用于体积）",
+ "SURVEY — areas": "测量 — 面积",
+ "Surveyed room": "已测量房间",
+ "Total": "合计",
+ "Volume m³": "体积 m³",
+ "no extra measure: residuals cannot be computed": "没有多余测量：无法计算残差",
+ "over {t}: measure again": "超过 {t}：重新测量",
+ "residual ≤ {half}": "残差 ≤ {half}",
+ "residual ≤ {t}": "残差 ≤ {t}"
 }
