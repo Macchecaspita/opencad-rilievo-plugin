@@ -65,7 +65,7 @@ Build with `cargo build --release`; install the library and `plugin.toml` in
 `<config>/OpenCADStudio/plugins/opencad.rilievovani/`, or add the repository
 `Macchecaspita/opencad-rilievo-plugin` in the Plugin Manager (`PLUGINS`).
 
-Built against `ocs_plugin_api` at tag **v2026.49** (Plugin API 46).
+Built against `ocs_plugin_api` at development commit **e878235** (Plugin API 65), the next Open CAD Studio release after v2026.49.
 Author: Macchecaspita.
 
 Licence GPL-3.0-only, the same as `ocs_plugin_api`, the plugin interface of

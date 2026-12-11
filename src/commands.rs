@@ -518,7 +518,15 @@ pub fn saved_for(hs: &[Handle]) -> Option<Saved> {
     SAVED.lock().unwrap_or_else(|e| e.into_inner()).as_ref().and_then(|m| m.get(&key(hs)).cloned())
 }
 
+/// The look of the last survey typed: a new survey starts with it.
+static LAST_LOOK: Mutex<Option<survey::Look>> = Mutex::new(None);
+
+/// Text style of the texts the plugin writes (empty: the drawing's own).
+static TEXT_STYLE: Mutex<String> = Mutex::new(String::new());
+
 pub fn remember(hs: &[Handle], s: Saved) {
+    *LAST_LOOK.lock().unwrap_or_else(|e| e.into_inner()) = Some(s.look.clone());
+    *TEXT_STYLE.lock().unwrap_or_else(|e| e.into_inner()) = s.look.text_style.clone();
     SAVED.lock().unwrap_or_else(|e| e.into_inner()).get_or_insert_with(HashMap::new).insert(key(hs), s);
 }
 
@@ -1354,6 +1362,7 @@ pub(crate) fn saved_or_new(host: &dyn HostApi, hs: &[Handle], rooms: &[Room], su
                 inner_walls: survey.clone().with_hatches(hatches(host)).with_partitions(crate::partitions::marks(host)).suggest_inner_walls(inner_reach(survey::guess_unit(longest))),
                 heights: Vec::new(),
                 areas: true,
+                look: LAST_LOOK.lock().unwrap_or_else(|e| e.into_inner()).clone().unwrap_or_default(),
             }
         }
     }
@@ -1450,12 +1459,37 @@ pub(crate) fn ensure_layer(host: &mut dyn HostApi, name: &str, aci: i16) {
     }
 }
 
+/// The colour `text` (as [`CadColor`](ocs_plugin_api::dialog::CadColor)
+/// writes it) given to layer `name`, when it is an index or a true colour
+/// and the layer does not have it yet.
+pub(crate) fn set_layer_color(host: &mut dyn HostApi, name: &str, text: &str) {
+    let Some(color) = layer_color(text) else { return };
+    if host.document().layers.get(name).is_some_and(|l| l.color == color) {
+        return;
+    }
+    let _ = host.table_operation(TableOperation::LayerModify { config: LayerConfig { name: name.to_string(), color: Some(color), ..Default::default() } });
+}
+
+/// A layer colour from the text of a `CadColor`: an index (1–255) or a true
+/// colour; by layer and by block mean nothing for a layer.
+pub fn layer_color(text: &str) -> Option<codec::types::Color> {
+    match text.trim().parse::<ocs_plugin_api::dialog::CadColor>().ok()? {
+        ocs_plugin_api::dialog::CadColor::Index(i) if i > 0 => Some(codec::types::Color::from_index(i as i16)),
+        ocs_plugin_api::dialog::CadColor::Rgb([r, g, b]) => Some(codec::types::Color::from_rgb(r, g, b)),
+        _ => None,
+    }
+}
+
 pub(crate) fn mtext(value: &str, at: P2, z: f64, h: f64, att: AttachmentPoint, layer: &str) -> EntityType {
     // Width 0: one line, no wrapping (the default box is 10 units wide and
     // breaks a sentence into one word per line).
     let mut t = MText::with_value(value, Vector3::new(at[0], at[1], z)).with_height(h).with_width(0.0);
     t.attachment_point = att;
     t.common.layer = layer.to_string();
+    let style = TEXT_STYLE.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    if !style.is_empty() {
+        t.style = style;
+    }
     EntityType::MText(Box::new(t))
 }
 
@@ -2031,6 +2065,8 @@ fn apply_inner(host: &mut dyn HostApi, hs: &[Handle], saved: Saved) -> bool {
     let before = all_handles(host);
     ensure_layer(host, LAYER_ROOM, 3);
     ensure_layer(host, LAYER_NOTES, 2);
+    set_layer_color(host, LAYER_ROOM, &saved.look.room_color);
+    set_layer_color(host, LAYER_NOTES, &saved.look.notes_color);
     remove_labels(host, &rooms, &survey, th);
 
     let adjusted: Vec<Vec<P2>> = (0..rooms.len()).map(|r| survey.room_points(r, &sol.pts)).collect();
@@ -3083,7 +3119,7 @@ mod tests {
         ];
         let m: Vec<Meas> = meas.iter().map(|x| x.meas).collect();
         let sol = solve::solve_network(&survey.points, &m, &survey.datum()).unwrap();
-        let saved = Saved { sides: vec![], others: vec![], h: 0.2, tol: 0.02, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 0, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![], heights: vec![], areas: true };
+        let saved = Saved { sides: vec![], others: vec![], h: 0.2, tol: 0.02, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 0, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![], heights: vec![], areas: true, look: Default::default() };
         let csv = book_csv(&survey, &sol, &meas, &[], &[], &saved, 3, Some("C:\\x.dwg"), None);
         assert!(csv.starts_with('\u{feff}'));
         assert!(csv.contains("A–C"));
@@ -3132,7 +3168,7 @@ mod tests {
         // Two rooms drawn in centimetres: 400 × 300 and 200 × 300, the first 270 high.
         let a = vec![[0.0, 0.0], [400.0, 0.0], [400.0, 300.0], [0.0, 300.0]];
         let b = vec![[410.0, 0.0], [610.0, 0.0], [610.0, 300.0], [410.0, 300.0]];
-        let saved = Saved { sides: vec![], others: vec![], h: 0.2, tol: 0.02, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 1, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![], heights: vec!["270".into()], areas: true };
+        let saved = Saved { sides: vec![], others: vec![], h: 0.2, tol: 0.02, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 1, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![], heights: vec!["270".into()], areas: true, look: Default::default() };
         let s = room_sizes(&[a, b], &saved);
         assert!((s[0].area - 12.0).abs() < 1e-9 && (s[0].perim - 14.0).abs() < 1e-9);
         assert!((s[0].volume.unwrap() - 32.4).abs() < 1e-9);
@@ -3143,5 +3179,14 @@ mod tests {
         assert_eq!(rows[2][4], "—");
         assert_eq!(rows[3][1], fmt_num(18.0, 2));
         assert_eq!(rows[3][4], fmt_num(32.4, 2));
+    }
+
+    #[test]
+    fn layer_colours_are_indexes_or_true_colours() {
+        assert_eq!(layer_color("3"), Some(codec::types::Color::Index(3)));
+        assert_eq!(layer_color("255,128,0"), Some(codec::types::Color::from_rgb(255, 128, 0)));
+        assert_eq!(layer_color("ByLayer"), None);
+        assert_eq!(layer_color("ByBlock"), None);
+        assert_eq!(layer_color(""), None);
     }
 }

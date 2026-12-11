@@ -12,6 +12,30 @@ del rilascio.
 
 ## [Non rilasciato]
 
+> Richiede la prossima versione di Open CAD Studio (dopo la v2026.49, Plugin
+> API 65): con la v2026.49 questa versione non si carica.
+
+### Aggiunto
+- **Doppio clic su un vano rilevato**: apre subito «Modifica misure» di quel
+  calcolo.
+- **Menu del tasto destro** sui vani rilevati: Modifica misure, Porte e
+  finestre, Libretto misure.
+- **Stile dei testi e colori** nelle opzioni del rilievo, scelti dal disegno:
+  lo stile di numeri, quote scritte e misure, e i colori dei layer
+  RILIEVO_CORRETTO e RILIEVO_QUOTE (dati di nuovo a ogni Calcola).
+- **Misure col mouse dalla riga di comando** (opzione «Misure col mouse:
+  scrivi il valore»): clic su un lato, si scrive il numero e Invio, anche come
+  espressione (=2*4); `?` apre la finestrella, Invio da solo salta il lato, un
+  clic passa a un altro lato. La finestrella resta il modo predefinito.
+- Suggerimenti al passaggio del mouse sulle opzioni e sui pulsanti della
+  finestra delle misure; testi d'esempio nelle caselle vuote di diagonali,
+  vincoli, altezze e spessori dei muri esterni.
+
+### Modificato
+- Il campo del file del libretto (CSV) è attivo solo quando «Salva libretto
+  (CSV)» è spuntato.
+- Compilato per Open CAD Studio dopo la v2026.49 (Plugin API 65).
+
 ### Licenze
 - Ogni release allega `THIRD_PARTY_LICENSES.txt`, con le licenze e gli avvisi
   delle librerie open source contenute nel plugin compilato (generato con

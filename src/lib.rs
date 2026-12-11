@@ -16,6 +16,7 @@
 //! unit-tested on their own;
 //! [`commands`] and [`tools`] are the glue to the host.
 
+use ocs_plugin_api::host::codec::Handle;
 use ocs_plugin_api::host::{BuiltinPlugin, HostApi};
 use ocs_plugin_api::manifest::{ApiVersion, PluginManifest};
 use ocs_plugin_api::ribbon::{CadModule, ContextualTab, RibbonTab};
@@ -66,6 +67,32 @@ impl BuiltinPlugin for RilievoPlugin {
         commands::handle(host, cmd)
     }
 
+    /// The right-click menu entries shown while a surveyed room is selected
+    /// (API 53), in the plugin's language when it loads.
+    fn declarations(&self) -> Option<&'static str> {
+        static JSON: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+        Some(JSON.get_or_init(|| {
+            let entries: Vec<serde_json::Value> = context_menu().iter().map(|(id, _, label)| serde_json::json!({ "id": id, "label": label })).collect();
+            serde_json::json!({ "context_menu": entries }).to_string()
+        }))
+    }
+
+    /// Double-click on a surveyed room: its measures open (API 53).
+    fn on_double_click(&mut self, host: &mut dyn HostApi, handle: Handle, _point: [f64; 3]) -> bool {
+        if persist::rooms_of(host, handle).is_none() {
+            return false;
+        }
+        let _ = host.set_selection(&[handle]);
+        commands::handle(host, "RV_MODIFICA")
+    }
+
+    /// An entry of the right-click menu on surveyed rooms (API 53).
+    fn on_context_menu(&mut self, host: &mut dyn HostApi, id: &str, handles: &[Handle]) -> bool {
+        let Some((_, cmd, _)) = context_menu().into_iter().find(|(i, _, _)| *i == id) else { return false };
+        let _ = host.set_selection(handles);
+        commands::handle(host, cmd)
+    }
+
     /// «Surveyed room»: shown while a room of a calculation is selected.
     fn ribbon_tabs(&self) -> Vec<RibbonTab> {
         vec![RibbonTab {
@@ -73,6 +100,15 @@ impl BuiltinPlugin for RilievoPlugin {
             contextual: Some(ContextualTab { xdata_app: persist::APP.to_string(), value_prefix: Some(persist::TAG.to_string()) }),
         }]
     }
+}
+
+/// The right-click menu on surveyed rooms: (id, command, label).
+fn context_menu() -> Vec<(&'static str, &'static str, &'static str)> {
+    vec![
+        ("edit", "RV_MODIFICA", tr!("Modifica misure", "Edit measures", "Modificar medidas", "Modifier les mesures", "Ölçüleri düzenle", "Editar medidas", "Edytuj pomiary")),
+        ("openings", "RV_FORO", tr!("Porte e finestre", "Doors and windows", "Puertas y ventanas", "Portes et fenêtres", "Kapılar ve pencereler", "Portas e janelas", "Drzwi i okna")),
+        ("book", "RV_LIBRETTO", tr!("Libretto misure", "Measures book", "Libro de medidas", "Carnet de mesures", "Ölçü defteri", "Caderno de medidas", "Dziennik pomiarów")),
+    ]
 }
 
 ocs_plugin_api::export_plugin!(RilievoPlugin);

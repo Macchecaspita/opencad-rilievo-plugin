@@ -10,7 +10,7 @@
 use std::collections::HashMap;
 use std::sync::Mutex;
 
-use ocs_plugin_api::dialog::{DialogActionResponse, DialogControl, DialogDef, DialogEvent, DialogResponse, DialogValue, TextStyle};
+use ocs_plugin_api::dialog::{CadColor, DialogActionResponse, DialogControl, DialogDef, DialogEvent, DialogResponse, DialogValue, HostTable, TextStyle};
 use ocs_plugin_api::host::codec::Handle;
 use ocs_plugin_api::host::{CommandStep, InteractiveCommand, PreviewWire};
 
@@ -1362,6 +1362,12 @@ fn embed(mut def: DialogDef, page: DialogDef, prefix: &str) -> DialogDef {
             def = def.with_control(prefix_ids(c, prefix));
         }
     }
+    // What the page says about its controls (API 56–60) goes with them.
+    let pre = |id: &String| format!("{prefix}{id}");
+    def.disabled.extend(page.disabled.iter().map(pre));
+    def.searchable.extend(page.searchable.iter().map(pre));
+    def.placeholders.extend(page.placeholders.iter().map(|(k, v)| (pre(k), v.clone())));
+    def.tooltips.extend(page.tooltips.iter().map(|(k, v)| (pre(k), v.clone())));
     def
 }
 
@@ -1373,6 +1379,8 @@ fn prefix_ids(c: DialogControl, p: &str) -> DialogControl {
         DialogControl::Checkbox { id, label, default } => DialogControl::Checkbox { id: pre(id), label, default },
         DialogControl::Choice { id, label, options, default_index } => DialogControl::Choice { id: pre(id), label, options, default_index },
         DialogControl::FilePicker { id, label, default_path, filter_name, extensions, save } => DialogControl::FilePicker { id: pre(id), label, default_path, filter_name, extensions, save },
+        DialogControl::HostPicker { id, label, table, default } => DialogControl::HostPicker { id: pre(id), label, table, default },
+        DialogControl::CadColorPicker { id, label, default } => DialogControl::CadColorPicker { id: pre(id), label, default },
         DialogControl::Fields { id, title, controls, collapsed } => DialogControl::Fields { id: pre(id), title, controls: controls.into_iter().map(|c| prefix_ids(c, p)).collect(), collapsed },
         DialogControl::Row { controls, align_h, align_v } => DialogControl::Row { controls: controls.into_iter().map(|c| prefix_ids(c, p)).collect(), align_h, align_v },
         DialogControl::Column { controls, align_h, align_v } => DialogControl::Column { controls: controls.into_iter().map(|c| prefix_ids(c, p)).collect(), align_h, align_v },
@@ -1393,6 +1401,19 @@ fn sub_map(m: &HashMap<String, DialogValue>, prefix: &str) -> HashMap<String, Di
         }
     }
     out
+}
+
+/// The tip of the option «Measures with the mouse».
+pub(crate) fn mouse_mode_tip() -> &'static str {
+    tr!(
+        "Riga di comando: clicca un lato, scrivi il numero e premi Invio (vale anche =2*4). Scrivi ? per aprire la finestrella.",
+        "Command line: click a side, type the number and press Enter (=2*4 works too). Type ? to open the small window.",
+        "Línea de comandos: haga clic en un lado, escriba el número y pulse Intro (también vale =2*4). Escriba ? para abrir la ventanita.",
+        "Ligne de commande : cliquez un côté, saisissez le nombre et appuyez sur Entrée (=2*4 marche aussi). Tapez ? pour ouvrir la petite fenêtre.",
+        "Komut satırı: bir kenara tıklayın, sayıyı yazın ve Enter'a basın (=2*4 de olur). Küçük pencereyi açmak için ? yazın.",
+        "Linha de comandos: clique num lado, escreva o número e prima Enter (=2*4 também serve). Escreva ? para abrir a pequena janela.",
+        "Wiersz poleceń: kliknij bok, wpisz liczbę i naciśnij Enter (działa też =2*4). Wpisz ?, aby otworzyć małe okno.",
+    )
 }
 
 fn tf(id: String, label: String, default: String) -> DialogControl {
@@ -1892,6 +1913,25 @@ impl MeasureDialog {
         }
         def = def.with_control(Self::heading(tr!("Opzioni", "Options", "Opciones", "Options", "Seçenekler", "Opções", "Opcje").to_string()));
         def = embed(def, self.options_page(), "opt.");
+        def = def
+            .tooltip("mouse", tr!(
+                "Clicca un lato o una diagonale nel disegno e scrivi la sua misura; Invio per tornare qui.",
+                "Click a side or a diagonal in the drawing and type its measure; Enter to come back here.",
+                "Haga clic en un lado o una diagonal en el dibujo y escriba su medida; Intro para volver aquí.",
+                "Cliquez un côté ou une diagonale dans le dessin et saisissez sa mesure ; Entrée pour revenir ici.",
+                "Çizimde bir kenara veya köşegene tıklayıp ölçüsünü yazın; buraya dönmek için Enter.",
+                "Clique num lado ou numa diagonal no desenho e escreva a sua medida; Enter para voltar aqui.",
+                "Kliknij bok lub przekątną na rysunku i wpisz jej pomiar; Enter, aby tu wrócić.",
+            ))
+            .tooltip("add_door", tr!(
+                "Clicca il muro dove sta la porta o la finestra, poi scrivi le distanze dagli spigoli.",
+                "Click the wall where the door or window is, then type its distances from the corners.",
+                "Haga clic en el muro donde está la puerta o la ventana y escriba sus distancias a las esquinas.",
+                "Cliquez le mur où se trouve la porte ou la fenêtre, puis saisissez ses distances aux angles.",
+                "Kapının veya pencerenin bulunduğu duvara tıklayın, sonra köşelere uzaklıklarını yazın.",
+                "Clique na parede onde está a porta ou a janela e escreva as distâncias aos cantos.",
+                "Kliknij ścianę, w której są drzwi lub okno, a potem wpisz odległości od narożników.",
+            ));
         def.submit_label(tr!("▶ Calcola", "▶ Compute", "▶ Calcular", "▶ Calculer", "▶ Hesapla", "▶ Calcular", "▶ Oblicz"))
             .cancel_label(tr!("Chiudi", "Close", "Cerrar", "Fermer", "Kapat", "Fechar", "Zamknij"))
             .width(780.0)
@@ -2115,6 +2155,13 @@ impl MeasureDialog {
         for row in Self::distance_rows(&others) {
             def = def.with_control(row);
         }
+        // An empty diagonal row shows how it is written.
+        let (ca, cc) = (self.survey.corner(r, 0), self.survey.corner(r, 2.min(n - 1)));
+        for (k, o) in others.iter().enumerate() {
+            if cell(o, 0).is_empty() && cell(o, 1).is_empty() {
+                def = def.placeholder(format!("o{k}a"), ca.clone()).placeholder(format!("o{k}b"), cc.clone());
+            }
+        }
         def = def.with_control(info(
             tr!(
                 "VINCOLI (facoltativi) — uno spigolo e il suo angolo (A, 90), oppure un lato e orizzontale / verticale (A-B, orizzontale).",
@@ -2131,6 +2178,9 @@ impl MeasureDialog {
         for (k, c) in cons.iter().enumerate() {
             cells.push(tf(format!("c{k}a"), tr!("Spigolo o lato", "Corner or side", "Esquina o lado", "Angle ou côté", "Köşe veya kenar", "Canto ou lado", "Narożnik lub bok").into(), cell(c, 0)));
             cells.push(tf(format!("c{k}b"), tr!("Vincolo", "Constraint", "Restricción", "Contrainte", "Kısıt", "Restrição", "Warunek").into(), cell(c, 1)));
+            def = def
+                .placeholder(format!("c{k}a"), format!("{ca}  /  {ca}-{}", self.survey.corner(r, 1.min(n - 1))))
+                .placeholder(format!("c{k}b"), format!("90  /  {}", tr!("orizzontale", "horizontal", "horizontal", "horizontal", "yatay", "horizontal", "poziomy")));
         }
         for row in grid(cells, 6) {
             def = def.with_control(row);
@@ -2156,7 +2206,10 @@ impl MeasureDialog {
         ) {
             def = def.with_control(row);
         }
-        def.submit_label("OK ▸").cancel_label(tr!("◂ Indietro", "◂ Back", "◂ Atrás", "◂ Retour", "◂ Geri", "◂ Voltar", "◂ Wstecz")).width(700.0)
+        def.placeholder("ht", tr!("vuota: niente volume", "empty: no volume", "vacía: sin volumen", "vide : pas de volume", "boş: hacim yok", "vazia: sem volume", "puste: bez kubatury"))
+            .submit_label("OK ▸")
+            .cancel_label(tr!("◂ Indietro", "◂ Back", "◂ Atrás", "◂ Retour", "◂ Geri", "◂ Voltar", "◂ Wstecz"))
+            .width(700.0)
     }
 
     fn links_page(&self) -> DialogDef {
@@ -2217,7 +2270,9 @@ impl MeasureDialog {
 
     fn options_page(&self) -> DialogDef {
         let saved = &self.saved;
-        DialogDef::new(tr!("Opzioni del rilievo", "Survey options", "Opciones del levantamiento", "Options du relevé", "Ölçüm seçenekleri", "Opções do levantamento", "Opcje pomiaru"))
+        let look = &saved.look;
+        let color = |t: &str, d: u8| t.parse::<CadColor>().unwrap_or(CadColor::Index(d));
+        let mut def = DialogDef::new(tr!("Opzioni del rilievo", "Survey options", "Opciones del levantamiento", "Options du relevé", "Ölçüm seçenekleri", "Opções do levantamento", "Opcje pomiaru"))
             .with_control(DialogControl::row(vec![
                 number("h", tr!("Altezza testi", "Text height", "Altura de texto", "Hauteur de texte", "Yazı yüksekliği", "Altura do texto", "Wysokość tekstu"), saved.h),
                 number("tol", tr!("Tolleranza scarti", "Residual tolerance", "Tolerancia de residuos", "Tolérance des résidus", "Artık toleransı", "Tolerância dos resíduos", "Tolerancja odchyłek"), saved.tol),
@@ -2248,9 +2303,48 @@ impl MeasureDialog {
                 checkbox("csv", tr!("Salva libretto (CSV)", "Save book (CSV)", "Guardar libro (CSV)", "Enregistrer le carnet (CSV)", "Defteri kaydet (CSV)", "Guardar caderno (CSV)", "Zapisz dziennik (CSV)"), saved.csv),
             ]))
             .with_control(csv_picker(&saved.csv_path))
+            .with_control(DialogControl::row(vec![
+                DialogControl::HostPicker {
+                    id: "text_style".into(),
+                    label: tr!("Stile dei testi", "Text style", "Estilo de texto", "Style de texte", "Yazı stili", "Estilo de texto", "Styl tekstu").into(),
+                    table: HostTable::TextStyle,
+                    default: look.text_style.clone(),
+                },
+                DialogControl::CadColorPicker {
+                    id: "room_color".into(),
+                    label: tr!("Colore dei vani calcolati", "Colour of the computed rooms", "Color de las estancias calculadas", "Couleur des pièces calculées", "Hesaplanan odaların rengi", "Cor dos compartimentos calculados", "Kolor obliczonych pomieszczeń").into(),
+                    default: color(&look.room_color, 3),
+                },
+                DialogControl::CadColorPicker {
+                    id: "notes_color".into(),
+                    label: tr!("Colore di quote e tabelle", "Colour of dimensions and tables", "Color de cotas y tablas", "Couleur des cotes et tableaux", "Ölçülendirme ve tabloların rengi", "Cor das cotas e tabelas", "Kolor wymiarów i tabel").into(),
+                    default: color(&look.notes_color, 2),
+                },
+            ]))
+            .with_control(DialogControl::Choice {
+                id: "mouse_mode".into(),
+                label: tr!("Misure col mouse: scrivi il valore", "Measures with the mouse: type the value", "Medidas con el ratón: escribir el valor", "Mesures à la souris : saisir la valeur", "Fareyle ölçüler: değeri yaz", "Medidas com o rato: escrever o valor", "Pomiary myszą: wpisz wartość").into(),
+                options: vec![
+                    tr!("in una finestrella", "in a small window", "en una ventanita", "dans une petite fenêtre", "küçük bir pencerede", "numa pequena janela", "w małym oknie").into(),
+                    tr!("nella riga di comando", "on the command line", "en la línea de comandos", "dans la ligne de commande", "komut satırında", "na linha de comandos", "w wierszu poleceń").into(),
+                ],
+                default_index: usize::from(look.mouse_cmdline),
+            })
+            .tooltip("h", tr!("Altezza di numeri, quote e tabelle scritti dal plugin, in unità del disegno.", "Height of the numbers, dimensions and tables the plugin writes, in drawing units.", "Altura de los números, cotas y tablas que escribe el plugin, en unidades del dibujo.", "Hauteur des numéros, cotes et tableaux écrits par le plugin, en unités du dessin.", "Eklentinin yazdığı numara, ölçülendirme ve tabloların yüksekliği, çizim biriminde.", "Altura dos números, cotas e tabelas que o plugin escreve, em unidades do desenho.", "Wysokość numerów, wymiarów i tabel pisanych przez wtyczkę, w jednostkach rysunku."))
+            .tooltip("tol", tr!("Uno scarto più grande di così è segnato in rosso: quella misura è probabilmente sbagliata.", "A residual larger than this is shown in red: that measure is probably wrong.", "Un residuo mayor que este se marca en rojo: esa medida probablemente está mal.", "Un résidu plus grand que celui-ci est marqué en rouge : cette mesure est probablement fausse.", "Bundan büyük bir artık kırmızıyla gösterilir: o ölçü büyük olasılıkla yanlıştır.", "Um resíduo maior do que este aparece a vermelho: essa medida está provavelmente errada.", "Odchyłka większa od tej jest zaznaczona na czerwono: ten pomiar jest prawdopodobnie błędny."))
+            .tooltip("unit", tr!("Quanto vale un'unità del disegno: serve per le superfici in m² e i volumi in m³.", "What one drawing unit is: it gives the areas in m² and the volumes in m³.", "Cuánto vale una unidad del dibujo: sirve para las superficies en m² y los volúmenes en m³.", "Ce que vaut une unité du dessin : elle donne les surfaces en m² et les volumes en m³.", "Bir çizim biriminin değeri: alanları m², hacimleri m³ olarak verir.", "Quanto vale uma unidade do desenho: serve para as áreas em m² e os volumes em m³.", "Ile wynosi jednostka rysunku: służy do powierzchni w m² i kubatur w m³."))
+            .tooltip("csv", tr!("Dopo il calcolo salva ogni misura con il suo scarto in un file CSV, che si apre con Excel.", "After the calculation, saves every measure with its residual in a CSV file, which opens in Excel.", "Tras el cálculo, guarda cada medida con su residuo en un archivo CSV, que se abre con Excel.", "Après le calcul, enregistre chaque mesure avec son résidu dans un fichier CSV, qui s'ouvre avec Excel.", "Hesaptan sonra her ölçüyü artığıyla birlikte Excel ile açılan bir CSV dosyasına kaydeder.", "Depois do cálculo, guarda cada medida com o seu resíduo num ficheiro CSV, que abre no Excel.", "Po obliczeniu zapisuje każdy pomiar z jego odchyłką w pliku CSV, który otwiera się w Excelu."))
+            .tooltip("text_style", tr!("Stile dei numeri dei vani, delle quote scritte e delle misure. Vuoto: quello corrente del disegno.", "Style of the room numbers, written dimensions and measures. Empty: the drawing's current one.", "Estilo de los números de estancia, cotas escritas y medidas. Vacío: el actual del dibujo.", "Style des numéros de pièce, cotes écrites et mesures. Vide : celui du dessin.", "Oda numaraları, yazılı ölçüler ve ölçümlerin stili. Boş: çizimin geçerli stili.", "Estilo dos números dos compartimentos, cotas escritas e medidas. Vazio: o atual do desenho.", "Styl numerów pomieszczeń, opisów wymiarów i pomiarów. Puste: bieżący styl rysunku."))
+            .tooltip("room_color", tr!("Colore del layer RILIEVO_CORRETTO, dato di nuovo a ogni Calcola.", "Colour of layer RILIEVO_CORRETTO, given again at every Compute.", "Color de la capa RILIEVO_CORRETTO, aplicado de nuevo en cada Calcular.", "Couleur du calque RILIEVO_CORRETTO, appliquée de nouveau à chaque Calculer.", "RILIEVO_CORRETTO katmanının rengi, her Hesapla'da yeniden verilir.", "Cor da camada RILIEVO_CORRETTO, aplicada de novo em cada Calcular.", "Kolor warstwy RILIEVO_CORRETTO, nadawany ponownie przy każdym Oblicz."))
+            .tooltip("notes_color", tr!("Colore del layer RILIEVO_QUOTE, dato di nuovo a ogni Calcola.", "Colour of layer RILIEVO_QUOTE, given again at every Compute.", "Color de la capa RILIEVO_QUOTE, aplicado de nuevo en cada Calcular.", "Couleur du calque RILIEVO_QUOTE, appliquée de nouveau à chaque Calculer.", "RILIEVO_QUOTE katmanının rengi, her Hesapla'da yeniden verilir.", "Cor da camada RILIEVO_QUOTE, aplicada de novo em cada Calcular.", "Kolor warstwy RILIEVO_QUOTE, nadawany ponownie przy każdym Oblicz."))
+            .tooltip("mouse_mode", mouse_mode_tip())
             .submit_label("OK ▸")
             .cancel_label(tr!("◂ Indietro", "◂ Back", "◂ Atrás", "◂ Retour", "◂ Geri", "◂ Voltar", "◂ Wstecz"))
-            .width(660.0)
+            .width(660.0);
+        if !saved.csv {
+            def = def.disabled("csv_path");
+        }
+        def
     }
 
     /// The outer-wall rows shown: the ones kept, then three spare ones.
@@ -2289,6 +2383,7 @@ impl MeasureDialog {
         for (k, r) in self.outer_view().iter().enumerate() {
             cells.push(tf(format!("o{k}_0"), tr!("Lato del vano", "Room side", "Lado de la estancia", "Côté de la pièce", "Oda kenarı", "Lado do compartimento", "Bok pomieszczenia").into(), cell(r, 0)));
             cells.push(tf(format!("o{k}_1"), tr!("Spessore", "Thickness", "Espesor", "Épaisseur", "Kalınlık", "Espessura", "Grubość").into(), cell(r, 1)));
+            def = def.placeholder(format!("o{k}_1"), tr!("vuoto: muri esterni", "empty: outer walls", "vacío: muros exteriores", "vide : murs extérieurs", "boş: dış duvarlar", "vazio: paredes exteriores", "puste: ściany zewnętrzne"));
         }
         for row in grid(cells, 6) {
             def = def.with_control(row);
@@ -2697,6 +2792,17 @@ impl MeasureDialog {
         if let Some(p) = get_path(m, "csv_path") {
             s.csv_path = p;
         }
+        if let Some(DialogValue::Text(t)) = m.get("text_style") {
+            s.look.text_style = t.trim().to_string();
+        }
+        for (id, field) in [("room_color", &mut s.look.room_color), ("notes_color", &mut s.look.notes_color)] {
+            if let Some(DialogValue::CadColor(c)) = m.get(id) {
+                *field = c.to_string();
+            }
+        }
+        if m.contains_key("mouse_mode") {
+            s.look.mouse_cmdline = get_choice(m, "mouse_mode", 0) == 1;
+        }
     }
 
     /// Add the door or window typed on the door page; an error says what
@@ -2792,6 +2898,12 @@ impl InteractiveCommand for MeasureDialog {
         CommandStep::Cancel
     }
     fn on_dialog_action(&mut self, event: DialogEvent) -> DialogActionResponse {
+        // «Save book (CSV)»: its file field is usable only while it is ticked.
+        if let (Some(prefix), Some(DialogValue::Bool(on))) = (event.control_id.strip_suffix("csv"), &event.value) {
+            if prefix.is_empty() || prefix.ends_with('.') {
+                return DialogActionResponse::UpdateValues(HashMap::from([(format!("{prefix}csv_path"), DialogValue::Enabled(*on))]));
+            }
+        }
         if self.page == Page::All && event.control_id == "add_door" {
             // Read what is typed, then go and click the wall.
             self.add_door = true;
@@ -3393,6 +3505,7 @@ mod tests {
                 inner_walls: vec![],
                 heights: Vec::new(),
                 areas: true,
+                look: Default::default(),
         }
     }
 
