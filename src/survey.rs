@@ -70,6 +70,31 @@ pub struct Saved {
     pub heights: Vec<String>,
     /// Draw the table of areas, perimeters and volumes.
     pub areas: bool,
+    /// Text style, layer colours and how the mouse measures are typed.
+    pub look: Look,
+}
+
+/// Choices of the options page that only change how the result looks or
+/// how the measures are typed (0.19).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Look {
+    /// Text style of the texts the plugin writes; empty = the drawing's
+    /// current one.
+    pub text_style: String,
+    /// Colour of the layer of the computed rooms, as `CadColor` writes it
+    /// (`3`, `255,128,0`).
+    pub room_color: String,
+    /// Colour of the layer of dimensions and tables.
+    pub notes_color: String,
+    /// Measures with the mouse: type the value on the command line instead
+    /// of in a small window.
+    pub mouse_cmdline: bool,
+}
+
+impl Default for Look {
+    fn default() -> Self {
+        Look { text_style: String::new(), room_color: "3".into(), notes_color: "2".into(), mouse_cmdline: false }
+    }
 }
 
 impl Saved {
@@ -96,6 +121,10 @@ impl Saved {
             "inner_walls": self.inner_walls,
             "heights": self.heights,
             "areas": self.areas,
+            "text_style": self.look.text_style,
+            "room_color": self.look.room_color,
+            "notes_color": self.look.notes_color,
+            "mouse_cmdline": self.look.mouse_cmdline,
         })
     }
 
@@ -132,6 +161,11 @@ impl Saved {
             inner_walls: rows("inner_walls"),
             heights: o.get("heights").and_then(|x| x.as_array()).map(|a| a.iter().map(|x| x.as_str().unwrap_or("").to_string()).collect()).unwrap_or_default(),
             areas: flag("areas", true),
+            look: {
+                let d = Look::default();
+                let or = |k: &str, d: String| Some(text(k)).filter(|t| !t.is_empty()).unwrap_or(d);
+                Look { text_style: text("text_style"), room_color: or("room_color", d.room_color), notes_color: or("notes_color", d.notes_color), mouse_cmdline: flag("mouse_cmdline", false) }
+            },
         })
     }
 }
@@ -1219,6 +1253,7 @@ mod tests {
             inner_walls: rows.clone(),
             heights: Vec::new(),
             areas: true,
+            look: Default::default(),
         };
         let err = s.parse(&saved, &num).unwrap_err();
         assert!(err.contains("1B–1C"), "{err}");
@@ -1274,6 +1309,7 @@ mod tests {
                 inner_walls: vec![],
                 heights: Vec::new(),
                 areas: true,
+                look: Default::default(),
         };
         let p = s.parse(&saved, &num).unwrap();
         assert_eq!(p.measures.iter().filter(|m| m.kind == Kind::Outer).count(), 12);
@@ -1336,7 +1372,7 @@ mod tests {
         others[0][3] = "5,0".into();
         others.push(vec!["1B-1C".into(), "2A".into(), "".into(), "0,30".into()]);
         others.push(vec!["1C".into(), "2a".into(), "".into(), "3,02".into()]);
-        let saved = Saved { sides, others, h: 0.2, tol: 0.02, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 0, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![], heights: vec![], areas: true };
+        let saved = Saved { sides, others, h: 0.2, tol: 0.02, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 0, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![], heights: vec![], areas: true, look: Default::default() };
         let m = s.parse(&saved, &num).unwrap().measures;
         assert_eq!(m.len(), 8 + 3);
         assert_eq!(m[8].kind, Kind::Diagonal);
@@ -1371,6 +1407,7 @@ mod tests {
                 inner_walls: vec![],
                 heights: Vec::new(),
                 areas: true,
+                look: Default::default(),
         };
         let e = s.parse(&saved, &num).unwrap_err();
         assert!(e.contains("1") && e.contains("\"A\""), "{e}");
@@ -1422,6 +1459,7 @@ mod tests {
                 inner_walls: vec![],
                 heights: Vec::new(),
                 areas: true,
+                look: Default::default(),
         };
         let p = s.parse(&saved, &num).unwrap();
         let kinds: Vec<Kind> = p.measures.iter().map(|m| m.kind).collect();
@@ -1464,7 +1502,16 @@ mod tests {
                 inner_walls: vec![],
                 heights: Vec::new(),
                 areas: true,
+                look: Default::default(),
         };
         assert!(s.parse(&saved, &num).unwrap_err().contains("P1"));
+    }
+
+    #[test]
+    fn the_look_goes_through_the_drawing_and_old_records_get_the_defaults() {
+        let mut saved = Saved::from_json(&serde_json::json!({})).unwrap();
+        assert_eq!(saved.look, Look::default());
+        saved.look = Look { text_style: "Arial".into(), room_color: "255,0,0".into(), notes_color: "5".into(), mouse_cmdline: true };
+        assert_eq!(Saved::from_json(&saved.to_json()).unwrap().look, saved.look);
     }
 }

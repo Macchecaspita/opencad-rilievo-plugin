@@ -199,6 +199,7 @@ mod tests {
             inner_walls: vec![],
             heights: vec!["2,70".into(), "".into()],
             areas: false,
+            look: Default::default(),
         };
         s.saved.insert("1A,2B".into(), saved.clone());
         s.output.insert("1A,2B".into(), vec![Handle::new(0x3F), Handle::new(0x40)]);

@@ -23,7 +23,7 @@ use ocs_plugin_api::dialog::{DialogControl, DialogDef, DialogResponse, DialogVal
 use ocs_plugin_api::host::codec;
 use ocs_plugin_api::host::codec::entities::AttachmentPoint;
 use ocs_plugin_api::host::codec::{EntityType, Handle};
-use ocs_plugin_api::host::{CommandStep, HostApi, InteractiveCommand, PluginRequestSender, PreviewWire};
+use ocs_plugin_api::host::{CommandStep, HostApi, InteractiveCommand, InteractiveInputKind, NumberKind, PluginRequestSender, PreviewWire};
 use ocs_plugin_api::ipc::protocol::PluginRequest;
 
 use crate::commands;
@@ -275,6 +275,8 @@ pub struct MouseTool {
     sender: Option<Arc<dyn PluginRequestSender>>,
     /// Handed over to a command that starts it again: keep the entities.
     handed: bool,
+    /// Command-line mode: `?` typed, the window asks this one measure.
+    window: bool,
 }
 
 impl Clone for MouseTool {
@@ -290,6 +292,7 @@ impl Clone for MouseTool {
             temp: self.temp.clone(),
             sender: self.sender.clone(),
             handed: false,
+            window: self.window,
         }
     }
 }
@@ -323,7 +326,7 @@ fn take_resume() -> Option<MouseTool> {
 impl MouseTool {
     pub fn new(handles: Vec<Handle>, survey: Survey, saved: Saved, z: f64) -> Self {
         let segs = segments(&survey, &saved);
-        MouseTool { handles, survey, saved, z, segs, phase: Phase::Pick, msg: None, temp: Vec::new(), sender: None, handed: false }
+        MouseTool { handles, survey, saved, z, segs, phase: Phase::Pick, msg: None, temp: Vec::new(), sender: None, handed: false, window: false }
     }
 
     /// Hand a copy of the tool to `verb`, which starts it again with host
@@ -332,6 +335,12 @@ impl MouseTool {
         self.handed = true;
         *RESUME.lock().unwrap_or_else(|e| e.into_inner()) = Some(next);
         tools::deferred(verb, String::new())
+    }
+
+    /// The measure of this step is typed on the command line (option of
+    /// the measures window), unless `?` asked for the window.
+    fn typing(&self) -> bool {
+        self.saved.look.mouse_cmdline && !self.window
     }
 
     fn dec(&self) -> usize {
@@ -414,7 +423,34 @@ impl MouseTool {
                 next.phase = Phase::Value(k);
                 self.hand_over(next, "RV_MISURELATO")
             }
+            Phase::Value(_) if self.typing() => {
+                // Typing: a click goes on to another segment.
+                self.phase = Phase::Pick;
+                self.pick(pt)
+            }
             Phase::Value(_) => CommandStep::NeedPoint,
+        }
+    }
+
+    /// The measure typed on the command line: `?` opens the window, a
+    /// number (the host has already worked out `=2*4`) is kept.
+    fn typed(&mut self, k: usize, text: &str) -> CommandStep {
+        let text = text.trim();
+        let mut next = self.clone();
+        if text == "?" {
+            next.window = true;
+            return self.hand_over(next, "RV_MISURELATO");
+        }
+        match next.set_measure(k, text) {
+            Ok(()) => {
+                next.phase = Phase::Pick;
+                next.msg = None;
+                self.hand_over(next, "RV_MISUREAPPLY")
+            }
+            Err(e) => {
+                self.msg = Some(e);
+                CommandStep::NeedPoint
+            }
         }
     }
 
@@ -553,6 +589,24 @@ impl InteractiveCommand for MouseTool {
                     format!("Dodatkowa przekątna od {from}: kliknij drugi narożnik. Enter, aby ją anulować"),
                 )
             }
+            Phase::Value(k) if self.typing() && k < self.segs.len() => {
+                let s = &self.segs[k];
+                let drawn = commands::fmt_num(s.len(), self.dec());
+                let name = &s.name;
+                let what = match s.kind {
+                    SegKind::Side => tr!(format!("Lato {name}"), format!("Side {name}"), format!("Lado {name}"), format!("Côté {name}"), format!("Kenar {name}"), format!("Lado {name}"), format!("Bok {name}")),
+                    SegKind::Other => tr!(format!("Diagonale {name}"), format!("Diagonal {name}"), format!("Diagonal {name}"), format!("Diagonale {name}"), format!("Köşegen {name}"), format!("Diagonal {name}"), format!("Przekątna {name}")),
+                };
+                tr!(
+                    format!("{what} (disegnato {drawn}): scrivi la misura e Invio (anche =2*4). ? = finestra, Invio da solo = salta, clic = altro lato"),
+                    format!("{what} (drawn {drawn}): type the measure and Enter (=2*4 too). ? = window, Enter alone = skip, click = another side"),
+                    format!("{what} (dibujado {drawn}): escriba la medida e Intro (también =2*4). ? = ventana, Intro solo = saltar, clic = otro lado"),
+                    format!("{what} (dessiné {drawn}) : saisissez la mesure et Entrée (=2*4 aussi). ? = fenêtre, Entrée seule = passer, clic = autre côté"),
+                    format!("{what} (çizilen {drawn}): ölçüyü yazıp Enter (=2*4 de olur). ? = pencere, yalnız Enter = atla, tıklama = başka kenar"),
+                    format!("{what} (desenhado {drawn}): escreva a medida e Enter (também =2*4). ? = janela, só Enter = saltar, clique = outro lado"),
+                    format!("{what} (narysowany {drawn}): wpisz pomiar i Enter (też =2*4). ? = okno, sam Enter = pomiń, klik = inny bok"),
+                )
+            }
             Phase::Value(_) => tr!(
                 "Misure col mouse: scrivi la misura nella finestra",
                 "Measures with the mouse: type the measure in the window",
@@ -603,8 +657,23 @@ impl InteractiveCommand for MouseTool {
         }
     }
 
+    fn input_kind(&self) -> InteractiveInputKind {
+        match self.phase {
+            Phase::Value(_) if self.typing() => InteractiveInputKind::Number(NumberKind::Real),
+            _ => InteractiveInputKind::Point,
+        }
+    }
+
+    fn on_text_input(&mut self, text: &str) -> CommandStep {
+        match self.phase {
+            Phase::Value(k) if self.typing() && k < self.segs.len() => self.typed(k, text),
+            _ => CommandStep::NeedPoint,
+        }
+    }
+
     fn modal_dialog(&self) -> Option<DialogDef> {
         match self.phase {
+            Phase::Value(_) if self.typing() => None,
             Phase::Value(k) if k < self.segs.len() => Some(self.value_dialog(k)),
             _ => None,
         }
@@ -616,6 +685,7 @@ impl InteractiveCommand for MouseTool {
             DialogResponse::Submitted(m) => {
                 let mut next = self.clone();
                 next.phase = Phase::Pick;
+                next.window = false;
                 next.msg = next.set_measure(k, &text_of(&m, "m")).err();
                 self.hand_over(next, "RV_MISUREAPPLY")
             }
@@ -623,6 +693,7 @@ impl InteractiveCommand for MouseTool {
                 // Cancelled: back to the drawing. A new extra diagonal left
                 // without a measure stays, brown, to be measured later.
                 self.phase = Phase::Pick;
+                self.window = false;
                 CommandStep::NeedPoint
             }
         }
@@ -632,6 +703,12 @@ impl InteractiveCommand for MouseTool {
         match self.phase {
             Phase::Line(_) => {
                 self.phase = Phase::Pick;
+                CommandStep::NeedPoint
+            }
+            Phase::Value(_) if self.typing() => {
+                // Enter alone: no measure for this one, on to the next.
+                self.phase = Phase::Pick;
+                self.msg = None;
                 CommandStep::NeedPoint
             }
             Phase::Value(_) => CommandStep::NeedPoint,
@@ -729,7 +806,7 @@ mod tests {
     use super::*;
 
     fn saved_with(sides: Vec<Vec<String>>, others: Vec<Vec<String>>) -> Saved {
-        Saved { sides, others, h: 0.2, tol: 0.01, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 0, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![], heights: vec![], areas: true }
+        Saved { sides, others, h: 0.2, tol: 0.01, dims: true, table: true, csv: false, csv_path: String::new(), constraints: vec![], openings: vec![], unit: 0, fill: true, replace: false, outer: String::new(), outer_t: String::new(), outer_walls: vec![], inner_walls: vec![], heights: vec![], areas: true, look: Default::default() }
     }
 
     fn square_room() -> (Survey, Saved) {
@@ -826,5 +903,45 @@ mod tests {
         let _ = tools::take_deferred("RV_MISURELATO");
         let mut next = next;
         next.handed = true;
+    }
+
+    #[test]
+    fn on_the_command_line_the_measure_is_typed_and_question_mark_opens_the_window() {
+        let (survey, mut saved) = square_room();
+        // The window, as before, unless the option says otherwise.
+        let mut t = MouseTool::new(vec![Handle::new(0x10)], survey.clone(), saved.clone(), 0.0);
+        t.phase = Phase::Value(0);
+        assert!(t.modal_dialog().is_some());
+        assert_eq!(t.input_kind(), InteractiveInputKind::Point);
+        t.handed = true;
+
+        saved.look.mouse_cmdline = true;
+        let mut t = MouseTool::new(vec![Handle::new(0x10)], survey, saved, 0.0);
+        let k = t.segs.iter().position(|s| s.name == "B–C").unwrap();
+        t.phase = Phase::Value(k);
+        assert!(t.modal_dialog().is_none());
+        assert_eq!(t.input_kind(), InteractiveInputKind::Number(NumberKind::Real));
+        assert!(t.prompt().contains("B–C"));
+        // Not a number: the step stays, with the reason.
+        assert!(matches!(t.on_text_input("abc"), CommandStep::NeedPoint));
+        assert!(t.msg.is_some());
+        // A number: kept, and the tool goes back to picking.
+        t.on_text_input("3,02");
+        let next = take_resume().unwrap();
+        assert_eq!(next.segs[k].measured(&next.saved), Some(3.02));
+        assert_eq!(next.phase, Phase::Pick);
+        let mut next = next;
+        next.handed = true;
+        // `?`: this one measure in the window.
+        t.handed = false;
+        t.on_text_input("?");
+        let mut w = take_resume().unwrap();
+        assert!(w.modal_dialog().is_some());
+        w.handed = true;
+        // Enter alone skips it.
+        t.phase = Phase::Value(k);
+        t.on_enter();
+        assert_eq!(t.phase, Phase::Pick);
+        t.handed = true;
     }
 }

@@ -9,8 +9,8 @@ repository = "Macchecaspita/opencad-rilievo-plugin"
 
 [opencad]
 # Must match API_VERSION exported by the linked ocs_plugin_api.
-# Open CAD Studio v2026.49 uses API 46.
-api_version = 46
+# Open CAD Studio development commit e878235 (next release after v2026.49) uses API 65.
+api_version = 65
 ribbon_order = 61
 command_prefixes = ["RV_"]
 xdata_apps = ["RILIEVO_VANI"]

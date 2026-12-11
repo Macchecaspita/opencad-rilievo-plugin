@@ -279,6 +279,7 @@ mod tests {
             inner_walls: vec![],
             heights: vec![],
             areas: true,
+            look: Default::default(),
         };
         let (sides, others) = survey.initial(3, &|v, d| format!("{v:.d$}"));
         saved.sides = sides;
