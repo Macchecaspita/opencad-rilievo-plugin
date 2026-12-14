@@ -12,6 +12,8 @@ del rilascio.
 
 ## [Non rilasciato]
 
+## [0.19.0] - 2026-12-14
+
 > Richiede **Open CAD Studio v2026.51** (Plugin API 66): con le versioni
 > precedenti questa versione non si carica.
 
