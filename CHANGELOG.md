@@ -12,8 +12,8 @@ del rilascio.
 
 ## [Non rilasciato]
 
-> Richiede la prossima versione di Open CAD Studio (dopo la v2026.49, Plugin
-> API 65): con la v2026.49 questa versione non si carica.
+> Richiede **Open CAD Studio v2026.51** (Plugin API 66): con le versioni
+> precedenti questa versione non si carica.
 
 ### Aggiunto
 - **Doppio clic su un vano rilevato**: apre subito «Modifica misure» di quel
@@ -34,7 +34,7 @@ del rilascio.
 ### Modificato
 - Il campo del file del libretto (CSV) è attivo solo quando «Salva libretto
   (CSV)» è spuntato.
-- Compilato per Open CAD Studio dopo la v2026.49 (Plugin API 65).
+- Compilato per **Open CAD Studio v2026.51** (Plugin API 66).
 
 ### Licenze
 - Ogni release allega `THIRD_PARTY_LICENSES.txt`, con le licenze e gli avvisi
