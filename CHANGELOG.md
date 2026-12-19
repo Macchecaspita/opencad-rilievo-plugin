@@ -12,6 +12,12 @@ del rilascio.
 
 ## [Non rilasciato]
 
+## [0.19.1] - 2026-12-19
+
+### Corretto
+
+- Il plugin.toml pubblicato con la release riporta anche rustc_version, acadrust_source e wire_schema della compilazione, come chiede il Plugin Manager di Open CAD Studio.
+
 ## [0.19.0] - 2026-12-14
 
 > Richiede **Open CAD Studio v2026.51** (Plugin API 66): con le versioni
