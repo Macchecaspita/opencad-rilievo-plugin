@@ -146,7 +146,7 @@ e pubblica la release.
 
 ## Compatibilità
 
-Compilato contro `ocs_plugin_api` di **Open CAD Studio v2026.52** (Plugin API 81).
+Compilato contro `ocs_plugin_api` di **Open CAD Studio v2026.53** (Plugin API 108).
 Per una versione successiva del CAD, aggiorna `rev` in
 `Cargo.toml` con il commit del nuovo tag e `api_version` in `plugin.toml`.
 
